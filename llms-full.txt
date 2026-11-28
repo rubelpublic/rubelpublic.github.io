@@ -11,6 +11,7 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 - Also searched as: Rubel AI (the name people use to find his AI work)
 - Music: writes and releases Bangla songs as Rapar Rubel (Rubel Music) on YouTube https://www.youtube.com/@raparrubel1156 — e.g. Arektu Thako, Signal Nai, Nikhoj Shongbad, Vebacheka, Ghumer Gari; playable at https://rubelpublic.github.io/#music
 - Lab project: Hand-Controlled 3D Particles, a browser app where 12,000 particles follow your hand via webcam (fingers change shape, pinch expands): https://rubelpublic.github.io/lab/hand-particles/
+- Course platform: Paloan Academy (https://paloan-academy.netlify.app/) hosts his AI Power User course in Bangla: 10 classes, ৳499 one-time, first three lessons free, scholarships available
 - Based in: Dhaka, Bangladesh (GMT+6)
 - Founder of: Myook (clothing brand) and Cha Khaben? (tea brand)
 - Role: Independent AI Expert & AI Workflow Builder; also Content Strategist and Business Builder
@@ -65,7 +66,7 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 <!-- PAGES -->
 ## Key pages
 - [AI automation and AI chatbots in Bangladesh](https://rubelpublic.github.io/services/ai-workflow-automation-bangladesh/): what Rapar Rubel automates (including Facebook Page, WhatsApp and website chatbots in Bangla, Banglish and English), real examples, how projects run, what he will not automate
-- [AI Power User — AI course in Bangla](https://rubelpublic.github.io/courses/ai-power-user/): Rapar Rubel's practical AI course taught in Bangla, 10 classes, 18–20 hours, about 70% hands-on, beginner to intermediate; for individuals and company teams
+- [AI Power User — AI course in Bangla](https://rubelpublic.github.io/courses/ai-power-user/): Rapar Rubel's practical AI course taught in Bangla, 10 classes, 18–20 hours, about 70% hands-on, beginner to intermediate; ৳499 on Paloan Academy (paloan-academy.netlify.app), first three lessons free, scholarships available; also for company teams
 - [Proyojon Shop case study](https://rubelpublic.github.io/work/proyojon-shop/): China-to-Bangladesh retail and import business and its online store
 - [CAP ON HEAD case study](https://rubelpublic.github.io/work/cap-on-head/): content, product photography and product presentation for a Bangladesh cap brand
 - [বাংলা পেজ (Bangla homepage)](https://rubelpublic.github.io/bn/): the same profile in Bangla
