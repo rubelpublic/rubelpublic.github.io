@@ -106,7 +106,7 @@ def page(path, *, lang='en', title, desc, og_type='website', graph, crumbs, body
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/thoughts/thoughts.css">
 <style>.t-nav a{{white-space:nowrap}}@media (max-width:420px){{.t-nav{{gap:12px}}}}</style>
-{extra_head}<script>try{{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
+{extra_head}<script>try{{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}}catch(e){{}}</script>
 <script type="application/ld+json">
 {ld}
 </script>

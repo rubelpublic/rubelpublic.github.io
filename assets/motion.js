@@ -21,30 +21,60 @@
       i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 1500);
   }
 
-  // ---------- 2. travelling logo ----------
-  const home = $('.hud .home'), band = $('#brands'), fly = $('.rr-fly'), ghosts = $$('.rr-ghost');
-  const flyOn = !!(home && band && fly) && !reduce;
-  let big = 300, g = [{ x: 0, y: 0, s: 0 }, { x: 0, y: 0, s: 0 }], bandVisible = false, wasUndocked = false, hr = { left: 0, top: 0, width: 34, height: 34 }, bandTop = 0, bandH = 0;
+  // ---------- 2. travelling logo: a journey down the page ----------
+  // The header badge undocks, lands in a spot in each section (Brands → Manifesto → Services → Approach → Paloan),
+  // travels between them with a different move each time (3D flip, wheel roll, swing), then flies home to the header.
+  const home = $('.hud .home'), fly = $('.rr-fly'), ghosts = $$('.rr-ghost');
+  const stops = $$('.rr-stop');
+  const flyOn = !!(home && fly && stops.length) && !reduce;
   const lite = matchMedia('(pointer: coarse), (max-width: 760px)').matches; // phones/tablets: fewer layers, no ghost trail
-  if (flyOn) new IntersectionObserver(([e]) => { bandVisible = e.isIntersecting; if (!bandVisible) dock(); kick(); }, { rootMargin: '100% 0px' }).observe(band);
+  const MOVES = ['flip', 'roll', 'swing', 'roll', 'flip', 'roll', 'flip'];
+  let big = 300, g = [{ x: 0, y: 0, s: 0 }, { x: 0, y: 0, s: 0 }], wasUndocked = false, hr = { left: 0, top: 0, width: 34, height: 34 }, range = [0, 0];
   function dock() { if (!wasUndocked) return; wasUndocked = false; fly.style.opacity = 0; ghosts.forEach(x => x.style.opacity = 0); home.style.opacity = ''; }
-  function measureBand() { if (!band) return; const r = band.getBoundingClientRect(); bandTop = r.top + scrollY; bandH = r.height; }
-  function flyFrame() {
-    const bc = bandTop - scrollY + bandH / 2, u = clamp(1 - Math.abs(bc - H * 0.5) / (H * 0.8)), e = smooth(clamp(u * 1.3));
-    if (e < 0.012) { dock(); return; }
+  const stopSize = el => el.dataset.stop === 'brands' ? big : lite ? 76 : Math.round(clamp(W * 0.12, 120, 190));
+  function measureJourney() {
+    if (!flyOn) return;
+    const sec = el => el.closest('section') || el;
+    const f = sec(stops[0]).getBoundingClientRect(), l = sec(stops[stops.length - 1]).getBoundingClientRect();
+    range = [f.top + scrollY - H * 1.3, l.top + scrollY + l.height + H * 0.8];
+  }
+  function journey() {
+    if (scrollY < range[0] || scrollY > range[1]) { dock(); return false; }
+    // layout reads first (a handful of 1px markers), then only transform writes
+    const pts = stops.map(el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, s: stopSize(el) }; });
+    const head = { x: hr.left + hr.width / 2, y: hr.top + hr.height / 2, s: hr.height }, mid = H * 0.5, n = pts.length;
+    let A, B, t, seg;
+    if (pts[0].y > H) { dock(); return false; }
+    if (pts[0].y > mid) { A = head; B = pts[0]; t = clamp((H - pts[0].y) / (H - mid)); seg = 0; }
+    else if (pts[n - 1].y < mid) { t = clamp((mid - pts[n - 1].y) / (H * 0.65)); if (t >= 0.999) { dock(); return false; } A = pts[n - 1]; B = head; seg = n; }
+    else { let k = 0; while (k < n - 1 && pts[k + 1].y <= mid) k++; A = pts[k]; B = pts[k + 1]; t = clamp((mid - A.y) / Math.max(1, B.y - A.y)); seg = k + 1; }
+    // rest at each stop, then travel: the middle 44% of the gap is the move
+    const e = (seg === 0 || seg === n) ? smooth(t) : smooth(clamp((t - 0.28) / 0.44));
+    if (e < 0.004 && seg === 0) { dock(); return false; }
     if (!wasUndocked) { wasUndocked = true; home.style.opacity = 0; fly.style.opacity = 1; }
-    const x = lerp(hr.left + hr.width / 2, W / 2, e), y = lerp(hr.top + hr.height / 2, bc, e), size = lerp(hr.height, big, e);
-    const k = size / big, ry = (bc / H) * -420, rx = Math.sin(bc / H * 3) * 14 * e;
-    fly.style.transform = `translate3d(${x - big / 2}px,${y - big / 2}px,0) scale(${k}) rotateX(${rx}deg) rotateY(${ry}deg)`;
-    // ghost trail: lags behind and only shows while the badge is moving fast
+    const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1, move = MOVES[seg % MOVES.length];
+    // curve the path, always bending toward the middle of the screen, and keep the badge fully on screen
+    let nx = -dy / len, ny = dx / len; const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+    if (nx * (W / 2 - mx) + ny * (H / 2 - my) < 0) { nx = -nx; ny = -ny; }
+    const arc = Math.sin(e * Math.PI) * Math.min(len * 0.22, W * 0.16);
+    let size = lerp(A.s, B.s, e);
+    const half = size * 0.62 + 8;
+    const x = clamp(lerp(A.x, B.x, e) + nx * arc, half, W - half), y = lerp(A.y, B.y, e) + ny * arc;
+    let rz = 0, ry = Math.sin(scrollY / 260) * 14 * (1 - Math.sin(e * Math.PI)), rx = 0;
+    if (move === 'roll') { const turns = Math.max(1, Math.round(len / (Math.PI * Math.max(40, (A.s + B.s) / 2)))); rz = e * turns * 360 * (dx >= 0 ? 1 : -1); }
+    else if (move === 'flip') { ry += e * 360; size *= 1 + 0.16 * Math.sin(e * Math.PI); }
+    else { rx = Math.sin(e * Math.PI) * 55; rz = Math.sin(e * Math.PI * 2) * 18; size *= 1 + 0.1 * Math.sin(e * Math.PI); }
+    const k = size / big;
+    fly.style.transform = `translate3d(${(x - big / 2).toFixed(1)}px,${(y - big / 2).toFixed(1)}px,0) scale(${k.toFixed(4)}) rotateZ(${rz.toFixed(1)}deg) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
     if (lite) return false;
+    // ghost trail: lags behind and only shows while the badge is moving fast
     let px = x, py = y, ps = k;
-    g.forEach((t, j) => { t.x += (px - t.x) * 0.32; t.y += (py - t.y) * 0.32; t.s += (ps - t.s) * 0.32;
-      const sp = Math.hypot(px - t.x, py - t.y) + Math.abs(ps - t.s) * 300;
-      ghosts[j].style.opacity = clamp(sp / 140) * (j ? 0.12 : 0.22);
-      ghosts[j].style.transform = `translate3d(${t.x - big / 2}px,${t.y - big / 2}px,0) scale(${t.s}) rotateY(${ry + (j + 1) * 18}deg)`;
-      px = t.x; py = t.y; ps = t.s; });
-    return Math.abs(g[1].x - x) + Math.abs(g[1].y - y) > 0.5; // still settling
+    g.forEach((q, j) => { q.x += (px - q.x) * 0.32; q.y += (py - q.y) * 0.32; q.s += (ps - q.s) * 0.32;
+      const sp = Math.hypot(px - q.x, py - q.y) + Math.abs(ps - q.s) * 300;
+      ghosts[j].style.opacity = (clamp(sp / 140) * (j ? 0.12 : 0.22)).toFixed(3);
+      ghosts[j].style.transform = `translate3d(${(q.x - big / 2).toFixed(1)}px,${(q.y - big / 2).toFixed(1)}px,0) scale(${q.s.toFixed(4)}) rotateZ(${rz.toFixed(1)}deg) rotateY(${(ry + (j + 1) * 18).toFixed(1)}deg)`;
+      px = q.x; py = q.y; ps = q.s; });
+    return Math.abs(g[1].x - x) + Math.abs(g[1].y - y) > 0.5; // trail still settling
   }
 
   // ---------- 3. shipped showcase ----------
@@ -127,7 +157,7 @@
   function frame(now) {
     raf = 0; let again = false, pose = null;
     if (guide && (poseDirty || now - lastPoseCheck > 150)) { poseDirty = false; lastPoseCheck = now; pose = poseFor(); } // at most one read (Approach step)
-    if (flyOn && bandVisible) again = flyFrame() || again;                              // one read, then writes
+    if (flyOn) again = journey() || again;                                              // reads, then writes
     if (sh && shVisible) shFrame();                                                     // writes
     if (pose) setPose(pose);                                                            // writes
     if (again) kick();
@@ -137,8 +167,8 @@
   function measure() { W = innerWidth; H = innerHeight; big = Math.round(Math.min(H * 0.46, W * 0.5));
     if (home) { const r = home.getBoundingClientRect(); hr = { left: r.left, top: r.top, width: r.width, height: r.height }; }
     if (fly) { fly.style.width = fly.style.height = big + 'px'; fly.style.setProperty('--d', (big * 0.011).toFixed(2) + 'px'); ghosts.forEach(x => { x.style.width = x.style.height = big + 'px'; }); }
-    measureBand(); measureShipped(); kick(); }
-  setInterval(() => { if (!document.hidden) { measureBand(); if (shPin) measureShipped(); } }, 3000); // layout above can change (lazy content)
+    measureJourney(); measureShipped(); kick(); }
+  setInterval(() => { if (!document.hidden) { measureJourney(); if (shPin) measureShipped(); } }, 3000); // layout above can change (lazy content)
   let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(measure, 150); });
   addEventListener('load', measure);
   measure();

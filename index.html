@@ -43,7 +43,7 @@
 <link rel="alternate" hreflang="bn" href="https://rubelpublic.github.io/bn/">
 <link rel="alternate" hreflang="x-default" href="https://rubelpublic.github.io/">
 <link rel="alternate" type="application/rss+xml" title="Thoughts by Rapar Rubel" href="https://rubelpublic.github.io/thoughts/feed.xml">
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){}</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -682,6 +682,17 @@
 @media (max-width:400px){.guide{height:58px;bottom:calc(62px + env(safe-area-inset-bottom,0px))}.g-bub{max-width:138px;font-size:11px;padding:6px 9px}}
 @media (max-height:500px) and (orientation:landscape){.guide{height:58px;bottom:calc(60px + env(safe-area-inset-bottom,0px))}.g-bub{max-width:200px;font-size:11px;padding:6px 9px}}
 @media (min-width:900px){.sh-card{flex-basis:min(56vw,860px,calc((100vh - 300px) * 1.6))}.sh-intro h2{font-size:clamp(40px,min(6.4vw,11vh),96px)}}
+
+/* logo journey: invisible 1px markers where the travelling badge rests */
+.rr-stop{position:absolute;width:1px;height:1px;pointer-events:none}
+#services,#approach,#paloan{position:relative}
+.brands .rr-stop{left:50%;top:50%}
+#portrait .rr-stop{left:9%;top:20%;z-index:5}
+#manifesto .rr-stop{right:11%;top:26%}
+#services .rr-stop{right:11%;top:clamp(150px,22vh,230px)}
+#approach .rr-stop{right:11%;top:clamp(150px,20vh,220px)}
+#paloan .rr-stop{right:7%;top:clamp(30px,6vh,60px)}
+@media (max-width:760px){#portrait .rr-stop{left:16%;top:12%}#manifesto .rr-stop{right:14%;top:12%}#services .rr-stop,#approach .rr-stop{right:12%;top:64px}#paloan .rr-stop{right:12%;top:28px}}
 /* ---------- Lab: hand-controlled particles ---------- */
 .hand-lab .hl-lede{margin:0;color:var(--muted);max-width:64ch;font-size:clamp(16px,1.3vw,19px)}
 .hl-stage{position:relative;height:min(68vh,600px);min-height:360px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#05080a;isolation:isolate}
@@ -1382,13 +1393,14 @@ img,svg,video{max-width:100%}
     </div>
   </section>
   <section class="brands" id="brands" aria-label="Brands Rapar Rubel has built and grown">
+    <i class="rr-stop" data-stop="brands" aria-hidden="true"></i>
     <p class="mono br-k">Brands I’ve built &amp; grown</p>
     <div class="marq"><ul class="marq-t"><li>Proyojon Shop</li><li>CAP ON HEAD</li><li>Myook</li><li>Cha Khaben?</li><li>Proyojon Vromon</li><li>Proyojon Abashon</li><li>MimAI</li><li>Paloan</li><li>The AB Wardrobe</li><li>Gaan Banai</li></ul><ul class="marq-t" aria-hidden="true"><li>Proyojon Shop</li><li>CAP ON HEAD</li><li>Myook</li><li>Cha Khaben?</li><li>Proyojon Vromon</li><li>Proyojon Abashon</li><li>MimAI</li><li>Paloan</li><li>The AB Wardrobe</li><li>Gaan Banai</li></ul></div>
   </section>
 
   <!-- Portrait -->
   <section class="scene" id="portrait" data-scene="The founder">
-    <div class="stick">
+    <div class="stick"><i class="rr-stop" data-stop="portrait" aria-hidden="true"></i>
       <figure class="frame"><img class="blur" data-same alt="" aria-hidden="true" width="1000" height="1250" loading="lazy" decoding="async"><img class="full" data-same alt="" aria-hidden="true" width="1000" height="1250" loading="lazy" decoding="async"><img class="main" id="portraitImg" src="assets/portrait.webp" srcset="assets/portrait-600.webp 600w, assets/portrait.webp 1000w" sizes="100vw" width="1000" height="1250" loading="lazy" decoding="async" alt="Rapar Rubel (Rubel Miah) laughing in a grey beanie and white-and-mustard hoodie, surrounded by five tiny cartoon versions of himself"></figure>
       <div class="p-side mono"><span>Still · Dhaka</span><span>The founder</span></div>
       <div class="pcap">
@@ -1402,7 +1414,7 @@ img,svg,video{max-width:100%}
 
   <!-- SC 02 -->
   <section class="scene" id="manifesto" data-scene="Manifesto">
-    <div class="stick">
+    <div class="stick"><i class="rr-stop" data-stop="manifesto" aria-hidden="true"></i>
       <p class="mono" data-scramble>The story so far</p>
       <p class="say" id="say">Retail that moves. Brands that speak locally. Travel stories people remember. Property decisions buyers can trust. Software that removes friction. AI that works in Bangla, Banglish and English. Different industries, same instinct: understand the need, then build the system.</p>
     </div>
@@ -1410,7 +1422,7 @@ img,svg,video{max-width:100%}
 
 
   <!-- Services -->
-  <section class="services" id="services" data-scene="What I do">
+  <section class="services" id="services" data-scene="What I do"><i class="rr-stop" data-stop="services" aria-hidden="true"></i>
     <p class="mono" data-scramble>What I do</p>
     <h2 class="formula" id="formula"><span>AI</span> <i>×</i> <span>Strategy</span> <i>×</i> <span>Content</span> <i>×</i> <span>Product</span> <i>×</i> <span>Business</span></h2>
     <p class="s-lede">I help founders, SMEs and teams in Bangladesh go from idea to execution with AI, strategy, product and content—every method tested first in my own ventures.</p>
@@ -1425,7 +1437,7 @@ img,svg,video{max-width:100%}
   </section>
 
   <!-- How I think -->
-  <section class="approach" id="approach" data-scene="How I think">
+  <section class="approach" id="approach" data-scene="How I think"><i class="rr-stop" data-stop="approach" aria-hidden="true"></i>
     <p class="mono" data-scramble>How I think · Content & audience psychology</p>
     <h2>Content starts in the audience’s head, not on the brand’s page.</h2>
     <p class="s-lede">I first learn how the audience thinks—their words, worries and triggers—then build content for that mind in Bangla, Banglish or English.</p>
@@ -1459,7 +1471,7 @@ img,svg,video{max-width:100%}
 
   <div class="ticker" aria-hidden="true"><div class="tick-track"><span>Speak their language—literally</span><i>✦</i><span>Trust before the sale</span><i>✦</i><span>One post, one idea</span><i>✦</i><span>Need beats luxury</span><i>✦</i><span>Show, don’t claim</span><i>✦</i><span>Systems over one-off posts</span><i>✦</i><span>Bangla · Banglish · English</span><i>✦</i><span>Speak their language—literally</span><i>✦</i><span>Trust before the sale</span><i>✦</i><span>One post, one idea</span><i>✦</i><span>Need beats luxury</span><i>✦</i><span>Show, don’t claim</span><i>✦</i><span>Systems over one-off posts</span><i>✦</i><span>Bangla · Banglish · English</span><i>✦</i></div></div>
 
-  <section class="paloan-sec" id="paloan" data-scene="Paloan">
+  <section class="paloan-sec" id="paloan" data-scene="Paloan"><i class="rr-stop" data-stop="paloan" aria-hidden="true"></i>
     <div class="paloan reveal">
       <div class="pa-orb" aria-hidden="true"><i></i><i></i><i></i><b>P</b></div>
       <div class="pa-copy">
@@ -2246,12 +2258,12 @@ img,svg,video{max-width:100%}
 })();
 </script>
 
-<script src="assets/mind.js?v=liquid4" defer></script>
+
 <div class="rr-ghost" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#rr-badge"/></svg></div>
 <div class="rr-ghost" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#rr-badge"/></svg></div>
 <div class="rr-fly" aria-hidden="true"><div class="rr-3d"><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg></div></div>
 <button type="button" class="guide" id="guide" aria-label="Ask Paloan, Rapar Rubel's AI agent"><span class="g-bub" id="g-bub" aria-hidden="true"></span><span class="g-bob"><img id="g-img" src="assets/me/welcome.webp" alt="" width="260" height="240" decoding="async"></span></button>
-<script src="assets/motion.js?v=8" defer></script>
+<script src="assets/motion.js?v=10" defer></script>
 
 
 <script>
