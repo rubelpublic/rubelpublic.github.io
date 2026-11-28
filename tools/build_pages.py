@@ -17,7 +17,7 @@ PERSON_ID = SITE + '/#person'
 
 # (path, last modified, sitemap priority). build_thoughts.py reads this list for the sitemap.
 STATIC_PAGES = [
-    ('/services/ai-workflow-automation-bangladesh/', '2026-11-28', '0.9'),
+    ('/services/ai-workflow-automation-bangladesh/', '2026-11-29', '0.9'),
     ('/courses/ai-power-user/', '2026-11-29', '0.8'),
     ('/lab/hand-particles/', '2026-11-28', '0.6'),
     ('/bn/', '2026-11-24', '0.9'),
@@ -161,6 +161,7 @@ def services():
         ('Can the AI understand and reply in Banglish?', 'Yes. Every agent Rapar Rubel builds is designed and tested with real customer messages in Bangla, Banglish and English, including spelling variations, and replies in the language the customer used.'),
         ('What is a good first workflow to automate?', 'Pick a task that is repetitive, happens many times a week and has a clear right answer. Answering your 20 most common customer questions, or sorting incoming enquiries by type and urgency, are typical first workflows.'),
         ('What should a business not automate?', "Anything where a wrong answer is expensive and nobody is watching: pricing promises, legal advice, refunds, or anything involving a customer's money or documents. AI can prepare that work, but a person should make the final call."),
+        ('Are you an AI chatbot agency?', 'Rapar Rubel works as an independent AI expert rather than an agency: one person who scopes, builds and stays involved, with no account managers in between. He offers the same AI services an AI chatbot agency in Bangladesh would, including Facebook Page, WhatsApp and website chatbots, AI agents and workflow automation, for founders, SMEs and teams.'),
         ('Who builds AI workflows for businesses in Bangladesh?', 'Rapar Rubel (Rubel Miah), also known as Rubel AI, is an independent AI expert and AI workflow builder in Dhaka who designs AI agents and workflow automation for founders, SMEs and teams, in Bangla, Banglish and English.'),
         ('How much does an AI chatbot or automation cost in Bangladesh?', 'It depends on channels, connections and language. Bangladeshi AI agencies listed on Clutch and DesignRush in November 2026 start at about $1,000 per project; a small first version on one channel can cost less. Rapar Rubel scopes each project after seeing your real customer messages.'),
         ('Can you build a chatbot for my Facebook Page?', 'Yes. A Facebook Page AI chatbot can answer Bangla, Banglish and English inbox messages, collect order details and hand unusual conversations to your team with a summary. The same approach works for WhatsApp and website chat.'),
@@ -192,6 +193,8 @@ def services():
     <li><strong>Content drafts.</strong> AI drafts several caption or post options in the right language and brand voice; a person picks and polishes the best one.</li>
     <li><strong>Finding information.</strong> Ask for a file or a record the way you'd ask a colleague, in any of the three languages.</li>
   </ul>
+  <h2 id="ai-services">AI services for Bangladeshi businesses</h2>
+  <p>AI chatbots, AI agents, workflow automation and AI training — built around one business problem at a time. For small businesses, start with <a href="/thoughts/ai-for-small-business-bangladesh/">AI for Small Business in Bangladesh</a>; for marketing teams, <a href="/thoughts/ai-for-digital-marketing-bangladesh/">AI for Digital Marketing</a>; to try it yourself, <a href="/thoughts/how-to-build-your-own-ai-chatbot/">How to Build Your Own AI Chatbot</a>.</p>
   <h2 id="ai-chatbots">AI chatbots for Facebook Page, WhatsApp and website</h2>
   <p>Most Bangladeshi customers message a business before they buy — usually on its Facebook Page. I build AI chatbots that answer those messages in <strong>Bangla, Banglish and English</strong>: price, size, stock, delivery and payment questions, order details collected into your sheet, and a clean hand-off to your team for anything unusual.</p>
   <ul>
@@ -387,6 +390,7 @@ def course():
         ('Capstone: your Personal AI Operating System', 'You design and build your own set of AI tools, prompts and workflows for your work or business, and present it working.'),
     ]
     faqs = [
+        ('What is the best way to start learning AI?', 'Start with practical AI rather than theory: pick one real task from your work, learn to prompt for it in your own language, check the output, and then automate it. AI Power User follows exactly this path in Bangla, with every module ending in something built, tested or automated.'),
         ('Is there an AI course in Bangla for beginners?', 'Yes. AI Power User is a practical AI course taught in Bangla by Rapar Rubel (Rubel Miah) in Dhaka. It runs for 10 classes and 18–20 hours, takes learners from beginner to intermediate, and is about 70% hands-on practice.'),
         ('What will I be able to do after the course?', 'Choose the right AI model or tool for a task, write prompts that give useful results in Bangla, Banglish and English, create content with AI, automate a repeatable task as a workflow, and run your own Personal AI Operating System built in the capstone.'),
         ('Do I need coding or technical knowledge?', 'No. The course starts from the basics. Every module ends with something built, tested or automated, so you learn by doing rather than by memorizing interfaces.'),
@@ -406,7 +410,7 @@ def course():
               'sameAs': 'https://paloan-academy.netlify.app/', 'isAccessibleForFree': False,
               'offers': {'@type': 'Offer', 'price': '499', 'priceCurrency': 'BDT', 'category': 'Paid', 'availability': 'https://schema.org/InStock', 'url': 'https://paloan-academy.netlify.app/courses/ai-fundamentals'},
               'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'Online', 'url': 'https://paloan-academy.netlify.app/courses/ai-fundamentals', 'inLanguage': 'bn', 'courseWorkload': 'PT20H'}},
-             {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': 'AI Course in Bangla: AI Power User | Rapar Rubel',
+             {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': 'Practical AI Course in Bangla: AI Power User | Rapar Rubel',
               'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': url + '#course'}, 'dateModified': DATES[p]},
              crumbs_ld(trail), faq_ld(url, faqs)]
     mods = ''.join(f'<li><strong>{E(m)}.</strong> {E(d)}</li>' for m, d in modules)
@@ -420,6 +424,8 @@ def course():
     <li><strong>৳499 once</strong> on Paloan Academy; the <strong>first three lessons are free</strong>, and scholarships are available.</li>
     <li>For individual learners and for company teams.</li></ul></section>
   <p><a class="btn btn-primary" href="https://paloan-academy.netlify.app/courses/ai-fundamentals/learn/pillar01-lesson01" target="_blank" rel="noopener">Watch a free lesson ↗</a> <a class="btn btn-ghost" href="https://paloan-academy.netlify.app/courses/ai-fundamentals" target="_blank" rel="noopener">See the 10-class roadmap ↗</a></p>
+  <h2 id="learning-ai">Learning AI the practical way</h2>
+  <p>Most AI learning online is either theory or a list of tools that changes every month. This course is practical AI: you learn by using AI on your own real tasks, in Bangla, and leave with workflows you keep using. If you are new, read <a href="/thoughts/ai-for-small-business-bangladesh/">AI for Small Business in Bangladesh</a> or <a href="/thoughts/how-to-build-your-own-ai-chatbot/">How to Build Your Own AI Chatbot</a> to see what is possible.</p>
   <h2 id="who-its-for">Who is it for?</h2>
   <p>Business owners, marketers, freelancers, students and teams in Bangladesh who already use ChatGPT a little and want to use AI properly in their daily work. No coding needed.</p>
   <h2 id="syllabus">What you will learn</h2>
@@ -437,8 +443,8 @@ def course():
 </article>
 <section class="cta"><h2>Start with a free lesson</h2><p>Three lessons are free on Paloan Academy. The full course is ৳499.</p>
   <a class="btn btn-primary" href="https://paloan-academy.netlify.app/courses/ai-fundamentals/learn/pillar01-lesson01" target="_blank" rel="noopener">Watch free lesson ↗</a><a class="btn btn-ghost" href="https://wa.me/8801676464807">Team batch? WhatsApp</a></section>'''
-    page(p, title='AI Course in Bangla: AI Power User | Rapar Rubel',
-         desc='AI Power User: a practical AI course in Bangla by Rapar Rubel. 10 classes, 70% hands-on, ৳499 on Paloan Academy, first 3 lessons free. Prompting to automation.',
+    page(p, title='Practical AI Course in Bangla: AI Power User | Rapar Rubel',
+         desc='Practical AI course in Bangla by Rapar Rubel: 10 classes, 70% hands-on, ৳499 on Paloan Academy, first 3 lessons free. Prompting to automation.',
          graph=graph, crumbs=trail, body=body, nav=EN_NAV, footer=EN_FOOT)
 
 

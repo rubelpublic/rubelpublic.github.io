@@ -74,6 +74,9 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 
 
 ## Thoughts (blog)
+- [How to Build Your Own AI Chatbot: A Step-by-Step Guide](https://rubelpublic.github.io/thoughts/how-to-build-your-own-ai-chatbot/): How to build your own AI chatbot step by step: pick one job, write its knowledge, choose a tool, test with real messages and launch safely.
+- [AI for Small Business in Bangladesh: 10 Practical Uses](https://rubelpublic.github.io/thoughts/ai-for-small-business-bangladesh/): How to use AI in a small business in Bangladesh: 10 practical uses for sales, customer messages, content and operations, and where to start this week.
+- [AI for Digital Marketing in Bangladesh: A Practical Guide](https://rubelpublic.github.io/thoughts/ai-for-digital-marketing-bangladesh/): How to use AI in digital marketing in Bangladesh: audience research, Bangla and Banglish content, ads, comments and reporting, without losing your brand voice.
 - [ফেসবুক পেজে এআই চ্যাটবট: বাংলিশ মেসেজের উত্তর দেবে কীভাবে](https://rubelpublic.github.io/thoughts/facebook-page-chatbot-bangla/): ফেসবুক পেজের ইনবক্সে বাংলা ও বাংলিশ মেসেজের উত্তর দিতে এআই চ্যাটবট কীভাবে কাজ করে, কী কী করতে পারে, আর ছোট ব্যবসা কীভাবে কম খরচে শুরু করবে।
 - [n8n vs Make vs Zapier: Which Should a Bangladeshi Business Use?](https://rubelpublic.github.io/thoughts/n8n-vs-make-vs-zapier-bangladesh/): n8n, Make or Zapier for a business in Bangladesh? How each one charges, which fits a small team, and when self-hosted n8n is worth it. 2026 guide.
 - [WhatsApp AI Chatbot for Businesses in Bangladesh (2026 Guide)](https://rubelpublic.github.io/thoughts/whatsapp-ai-chatbot-bangladesh/): How a WhatsApp AI chatbot works for a Bangladeshi business in 2026: what you need, what Meta charges per message, and how to make it understand Banglish.
@@ -82,12 +85,227 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 - [AI for Real Estate in Bangladesh: What Buyers Fear and Where AI Helps](https://rubelpublic.github.io/thoughts/ai-for-real-estate-bangladesh/): How AI helps real estate in Bangladesh: answering buyer questions on deeds and DAP, sorting enquiries and building trust. A Proyojon Abashon case.
 - [AI Agency or Freelancer? Choosing in Bangladesh](https://rubelpublic.github.io/thoughts/ai-agency-vs-freelancer-bangladesh/): Should a Bangladeshi business hire an AI automation agency, a Fiverr or Upwork freelancer, an independent AI builder, or do it in-house? A practical guide.
 - [What Does an AI Workflow Builder Do for a Small Business?](https://rubelpublic.github.io/thoughts/what-an-ai-workflow-builder-does/): What an AI workflow builder does for a small business: real examples, how to pick your first AI workflow, and what not to automate. By Rapar Rubel, Bangladesh.
-- [Paloan AI Agent by Rapar Rubel: What It Does, Try It Live](https://rubelpublic.github.io/thoughts/why-i-built-paloan-personal-ai-agent/): Paloan is Rapar Rubel’s personal AI agent. See what Paloan does — audience research, Bangla and English drafts, launch plans, workflows — and try it live.
+- [Paloan: Personal AI Agent by Rapar Rubel, Try It Live](https://rubelpublic.github.io/thoughts/why-i-built-paloan-personal-ai-agent/): Paloan is Rapar Rubel’s personal AI agent. See what Paloan does — audience research, Bangla and English drafts, launch plans, workflows — and try it live.
 - [Content Starts in the Audience's Head: My 5-Step Process](https://rubelpublic.github.io/thoughts/content-starts-in-the-audiences-head/): Rapar Rubel's 5-step content process (Listen, Decode, Frame, Create, Test) with real examples from fashion, property, travel and cap brands in Bangladesh.
-- [Building MimAI, a Bangla AI File Assistant, With Claude Code](https://rubelpublic.github.io/thoughts/building-mimai-with-claude-code/): How Rapar Rubel built MimAI, an AI file assistant for Google Drive that understands Bangla, Banglish and English, with Claude Code, and what he learned.
+- [Building MimAI, a Bangla AI File Assistant, With Claude Code](https://rubelpublic.github.io/thoughts/building-mimai-with-claude-code/): How Rapar Rubel built MimAI, a document AI and file assistant for Google Drive that understands Bangla, Banglish and English, with Claude Code.
 - [Banglish AI: Why I Build AI That Speaks Bangla and Banglish](https://rubelpublic.github.io/thoughts/ai-that-speaks-banglish/): Most AI tools fail Bangladeshi customers because they expect perfect English. Rapar Rubel explains why he builds AI that understands Banglish, and how.
 
 # Thoughts — full text
+
+## How to Build Your Own AI Chatbot: A Step-by-Step Guide
+URL: https://rubelpublic.github.io/thoughts/how-to-build-your-own-ai-chatbot/
+Published: 2026-11-29 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- A useful AI chatbot is mostly good knowledge and clear rules; the technology is the easy part.
+- Start with one job (for example answering your 20 most common questions) and one channel.
+- No-code tools let you build a working first version without programming; custom builds make sense when you need your own data, systems or Banglish accuracy.
+- Test with real customer messages, including Banglish and spelling mistakes, before the bot answers anyone alone.
+
+"Can I build my own AI?" — yes. Building a useful AI chatbot is less about code and more about knowing exactly what it should do. This guide walks through the steps I use, whether you build it yourself with no-code tools or have someone build it for you.
+
+## Step 1: Give it one job
+
+The most common mistake is asking a chatbot to "handle customers". Give it **one job** instead:
+
+- Answer the 20 questions customers ask most, or
+- Collect order details, or
+- Help your team find documents.
+
+One job is easy to test. "Everything" is impossible to test.
+
+## Step 2: Write its knowledge
+
+The AI is only as good as what you give it. Write down:
+
+- **The questions**, exactly as customers ask them — including Banglish and spelling variations (*dam koto, price koto, koto taka*). Why this matters: [Banglish AI](../ai-that-speaks-banglish/).
+- **The right answer** to each, in your brand's tone.
+- **Facts** it can use: products, prices, delivery rules, opening hours.
+
+Keep this in a simple document or sheet you can update without touching the bot.
+
+## Step 3: Write the rules
+
+Decide what the bot may **never** do alone: promise discounts, accept refunds, give legal or property advice, argue with an angry customer. Those go to a person, with a summary.
+
+## Step 4: Choose how to build it
+
+- **No-code chatbot builders** — fastest for a simple FAQ bot on a website or Facebook Page.
+- **Automation tools + an AI model** — n8n, Make or Zapier let you connect the AI to sheets, email, WhatsApp and more. I compare them in [n8n vs Make vs Zapier](../n8n-vs-make-vs-zapier-bangladesh/).
+- **A custom build** — when you need your own data, several systems, or high accuracy in Bangla and Banglish.
+
+For channels, see the guides for [Facebook Page](../facebook-page-ai-chatbot-bangladesh/) and [WhatsApp](../whatsapp-ai-chatbot-bangladesh/).
+
+## Step 5: Test with real messages
+
+Take 50 real messages from last month and run them through the bot. Mark each answer: right, wrong, or should have gone to a person. Fix the knowledge and rules, then test again. **Do not skip this step** — it is the difference between a bot that helps and one that embarrasses you.
+
+## Step 6: Launch in draft mode
+
+For the first one or two weeks, let the bot **suggest** replies and a person send them. Once it is reliably right on the common questions, let it answer those alone.
+
+## Step 7: Keep improving
+
+Read a sample of conversations every week. Add the new questions customers ask, fix answers that confused people, and update prices and stock.
+
+## What about a personal AI, just for you?
+
+The same steps work for a personal AI assistant: one job at a time, your own knowledge and rules, real tests. My own personal AI agent, [Paloan](../why-i-built-paloan-personal-ai-agent/), started exactly like that — research first, then drafts, then planning and workflows. In the [AI Power User course](/courses/ai-power-user/) the capstone is building your own "Personal AI Operating System".
+
+## Build it yourself or get help?
+
+Build it yourself if the job is simple and you have time to test. Get help when the bot must connect to your systems, handle money or orders, or understand mixed Bangla and Banglish reliably. Costs are in [How Much Does an AI Chatbot Cost in Bangladesh?](../ai-chatbot-cost-in-bangladesh/) — or [send me a short brief](/#brief).
+
+Quick answers:
+- Q: Can I build my own AI chatbot without coding?
+  A: Yes. No-code chatbot builders and automation tools such as n8n, Make or Zapier connected to an AI model let you build a working first version without programming. You still need to write good knowledge (your questions and answers) and clear rules about what the bot may answer.
+- Q: How long does it take to build an AI chatbot?
+  A: A simple first version that answers your most common questions on one channel can be built and tested in days. Connecting it to order systems, several channels or live stock takes longer, mostly for testing.
+- Q: What do I need to build my own AI?
+  A: One clear job for the AI, the knowledge it needs (questions, answers, product or service details), a tool or platform to run it, real examples to test it with, and a person who reviews its answers.
+- Q: Who can build a custom AI chatbot in Bangladesh?
+  A: Rapar Rubel (Rubel Miah), an independent AI expert and AI workflow builder in Dhaka, builds custom AI chatbots and agents that understand Bangla, Banglish and English, including his own personal AI agent Paloan.
+
+---
+
+## AI for Small Business in Bangladesh: 10 Practical Uses
+URL: https://rubelpublic.github.io/thoughts/ai-for-small-business-bangladesh/
+Published: 2026-11-29 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- AI helps a small business most where work repeats: answering customer messages, writing content, sorting orders and reporting.
+- In Bangladesh the biggest win is usually the Facebook Page or WhatsApp inbox, because customers write in Banglish and expect fast replies.
+- Start with one task, measure the time it saves, then add the next. Do not buy a big "AI system" first.
+- Keep a person in charge of anything about money, promises, legal matters or customer complaints.
+
+"AI" sounds like something for big companies with tech teams. In practice, the businesses that gain the most from AI are small ones — because every hour the owner gets back matters. Here are ten practical ways a small business in Bangladesh can use AI today, from the easiest to the most involved.
+
+## Where does AI help a small business most?
+
+AI is strongest where work **repeats**: the same questions, the same kinds of posts, the same reports. If someone in your business does a task more than ten times a week, it is a candidate.
+
+### Sales and customer messages
+
+1. **Answer common inbox questions** — price, size, stock, delivery — on your Facebook Page or WhatsApp, in Bangla, Banglish or English. This is the biggest win for most Bangladeshi shops. See [Facebook Page AI Chatbot for Banglish Messages](../facebook-page-ai-chatbot-bangladesh/) and the [WhatsApp guide](../whatsapp-ai-chatbot-bangladesh/).
+2. **Draft replies for your team** — even without a full chatbot, AI can suggest a reply that a staff member checks and sends in seconds.
+3. **Collect order details** from a chat into a sheet, so nobody retypes names and addresses.
+
+### Content and marketing
+
+4. **Write first drafts** of captions, product descriptions and ad copy — in the language your customers actually use. (More in [AI for Digital Marketing in Bangladesh](../ai-for-digital-marketing-bangladesh/).)
+5. **Turn one idea into many formats** — a post, a carousel outline, a short-video script, a WhatsApp broadcast.
+6. **Read your comments for you** — summarise what customers ask, praise and complain about each week.
+
+### Operations and admin
+
+7. **Daily or weekly reports** — AI summarises sales, orders or enquiries from a sheet into five lines you can read on your phone.
+8. **Documents and quotes** — first drafts of quotations, letters and simple agreements, which a person then checks.
+9. **Find information fast** — ask for a file or a past invoice in plain language. I built [MimAI](../building-mimai-with-claude-code/) for exactly this.
+10. **Automate hand-offs** — when an enquiry arrives, the right person gets notified with a summary. Tools like n8n, Make and Zapier do this; I compare them in [n8n vs Make vs Zapier](../n8n-vs-make-vs-zapier-bangladesh/).
+
+## How should a small business start with AI?
+
+Do not start by buying a big "AI system". Start with **one task**:
+
+1. Write down the tasks your team repeats every week and roughly how long each takes.
+2. Pick the one that is **repetitive, frequent and low-risk** — usually inbox replies or content drafts.
+3. Try it with a general AI assistant first. If it works, then automate it.
+4. Measure the time saved after two weeks. Then pick the next task.
+
+I explain how to choose and build that first workflow in [What Does an AI Workflow Builder Do for a Small Business?](../what-an-ai-workflow-builder-does/)
+
+## What should stay with a person?
+
+AI prepares; people decide. Keep a person in charge of prices and discounts, refunds, legal or property documents, and replies to unhappy customers. This one rule prevents most AI mistakes that cost money or trust.
+
+## Is AI worth it for a business your size?
+
+If your team spends more than a few hours a week on the same messages, posts or reports, yes. The cost of a first AI workflow is usually small next to the time it returns — see [How Much Does an AI Chatbot Cost in Bangladesh?](../ai-chatbot-cost-in-bangladesh/) for real numbers.
+
+Want to learn it yourself? The [AI Power User course](/courses/ai-power-user/) teaches practical AI in Bangla. Want it built for you? [Send me a short brief](/#brief) or see my [AI automation and chatbot services](/services/ai-workflow-automation-bangladesh/).
+
+Quick answers:
+- Q: How can a small business use AI in Bangladesh?
+  A: The most useful starting points are answering common customer messages in Bangla and Banglish, drafting social media posts and product descriptions, summarising orders and sales into a daily report, and creating first drafts of quotes, emails and documents. Each one saves hours every week without changing how the business runs.
+- Q: Is AI expensive for a small business?
+  A: Not to start. Many uses, such as drafting content or summarising documents, need only a general AI assistant subscription. Automations and chatbots cost more because they must be built and maintained; a small first version on one channel keeps the cost low.
+- Q: What should a small business not use AI for?
+  A: Do not let AI decide alone on prices, refunds, discounts, legal or property documents, or replies to angry customers. AI can prepare these, but a person should approve them.
+- Q: Who helps small businesses in Bangladesh use AI?
+  A: Rapar Rubel (Rubel Miah), an independent AI expert and AI workflow builder in Dhaka, helps small businesses choose their first AI workflow, builds AI chatbots and automations that understand Bangla, Banglish and English, and teaches the AI Power User course in Bangla.
+
+---
+
+## AI for Digital Marketing in Bangladesh: A Practical Guide
+URL: https://rubelpublic.github.io/thoughts/ai-for-digital-marketing-bangladesh/
+Published: 2026-11-29 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- AI is most useful in marketing for research and first drafts; the strategy and the final call should stay human.
+- For Bangladeshi audiences, AI content works only if it uses the words customers actually use, including Banglish.
+- The best uses: reading comments and inbox at scale, drafting posts and ad variations, repurposing content and summarising results.
+- Never publish AI output unchecked: wrong facts, generic tone and copied phrases cost trust faster than they save time.
+
+Most "AI marketing" advice is written for English-speaking markets. In Bangladesh, the audience comments in Bangla, Banglish and English — often in one sentence — and the inbox is where sales happen. Here is how AI actually helps a marketing team here, and where it does not.
+
+## Where does AI help digital marketing most?
+
+### 1. Audience research at scale
+
+The first step of my content process is to **listen**: collect the exact words people use in comments, inbox messages, reviews and searches ([Content Starts in the Audience's Head](../content-starts-in-the-audiences-head/)). AI makes this fast. Paste a few hundred comments and ask it to group them by need, fear and objection. You get in minutes what used to take a day.
+
+### 2. First drafts in the customer's language
+
+AI is a good first-draft writer — if you give it **context**: who the audience is, three real customer messages, the one angle for this post, and your brand's tone. Then ask for five options, not one. Pick the best and edit it like a human.
+
+### 3. Ad variations
+
+Ads need many versions: different hooks, different emotions, Bangla vs Banglish. AI can produce ten variations of one tested idea so you spend your budget testing, not writing.
+
+### 4. Repurposing
+
+One strong idea can become a Facebook post, a carousel outline, a 30-second Reel script, a WhatsApp broadcast and a blog section. AI does the reformatting; you check the message stays the same.
+
+### 5. Comments and inbox
+
+AI can draft replies to common questions and flag angry or urgent messages for a person. On a busy Page this is often the fastest return — see [Facebook Page AI Chatbot for Banglish Messages](../facebook-page-ai-chatbot-bangladesh/).
+
+### 6. Reporting
+
+Instead of reading ten dashboards, ask AI to summarise last week's results in five lines: what worked, what did not, what to test next.
+
+## What should stay human?
+
+- **The angle.** Which fear or hope this post answers is a judgement call.
+- **The brand's voice.** AI drifts towards generic; you pull it back.
+- **Facts and offers.** Prices, claims and promises must be checked by a person.
+- **Sensitive topics.** Property, money, health and legal content need extra care — AI can sound confident and be wrong.
+
+## A simple AI marketing workflow you can start this week
+
+1. Export last month's comments and inbox questions.
+2. Ask AI to group them into needs, fears and objections.
+3. Pick one fear. Write one post that answers it.
+4. Ask AI for five hook variations in Bangla and Banglish; choose and edit one.
+5. Publish, then ask AI to summarise the replies a week later.
+
+That loop — listen, decode, frame, create, test — is the same with or without AI. AI just makes each step faster.
+
+## Want help?
+
+If you want your team to do this themselves, the [AI Power User course](/courses/ai-power-user/) teaches practical AI in Bangla, including content and automation. If you want the workflows built for you, see [AI for Small Business in Bangladesh](../ai-for-small-business-bangladesh/) or [send me a short brief](/#brief).
+
+Quick answers:
+- Q: How can AI be used in digital marketing?
+  A: AI can research what an audience says and worries about by summarising comments, reviews and inbox messages; draft posts, captions, scripts and ad variations; repurpose one idea into many formats; and summarise campaign results. A marketer still sets the strategy and approves what goes live.
+- Q: Can AI write good Bangla and Banglish marketing content?
+  A: It can write useful first drafts if you give it real examples of how your customers write, a clear angle and your brand's tone. Without that context, AI copy in Bangla tends to sound stiff and translated, so always edit before publishing.
+- Q: Will AI replace digital marketers in Bangladesh?
+  A: AI replaces repetitive parts of the job, such as first drafts and reports. It does not replace knowing what an audience fears and hopes, choosing the angle, or judging what fits a brand. Marketers who use AI well will replace those who do not.
+- Q: Who helps Bangladeshi brands use AI in marketing?
+  A: Rapar Rubel (Rubel Miah), an AI expert and content strategist in Dhaka, combines audience psychology with AI workflows for brands in fashion, property, travel and retail, and teaches practical AI in Bangla through the AI Power User course.
+
+---
 
 ## ফেসবুক পেজে এআই চ্যাটবট: বাংলিশ মেসেজের উত্তর দেবে কীভাবে
 URL: https://rubelpublic.github.io/thoughts/facebook-page-chatbot-bangla/
@@ -631,7 +849,7 @@ Quick answers:
 
 ---
 
-## Paloan AI Agent by Rapar Rubel: What It Does, Try It Live
+## Paloan: Personal AI Agent by Rapar Rubel, Try It Live
 URL: https://rubelpublic.github.io/thoughts/why-i-built-paloan-personal-ai-agent/
 Published: 2026-10-10 · Author: Rapar Rubel (Rubel Miah)
 

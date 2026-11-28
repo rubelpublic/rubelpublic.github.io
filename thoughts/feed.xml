@@ -7,6 +7,48 @@
   <description>AI agents, Banglish AI, audience-first content and building with AI — by Rapar Rubel (Rubel Miah), AI expert and AI workflow builder in Bangladesh.</description>
   <language>en</language>
   <item>
+    <title>How to Build Your Own AI Chatbot: A Step-by-Step Guide</title>
+    <link>https://rubelpublic.github.io/thoughts/how-to-build-your-own-ai-chatbot/</link>
+    <guid isPermaLink="true">https://rubelpublic.github.io/thoughts/how-to-build-your-own-ai-chatbot/</guid>
+    <pubDate>Sun, 29 Nov 2026 09:00:00 +0000</pubDate>
+    <dc:creator>Rapar Rubel (Rubel Miah)</dc:creator>
+    <description>How to build your own AI chatbot step by step: pick one job, write its knowledge, choose a tool, test with real messages and launch safely.</description>
+    <category>build your own AI chatbot</category>
+    <category>creating AI chatbot</category>
+    <category>building an AI chatbot</category>
+    <category>your own AI</category>
+    <category>personal AI</category>
+    <category>no-code chatbot</category>
+  </item>
+  <item>
+    <title>AI for Small Business in Bangladesh: 10 Practical Uses</title>
+    <link>https://rubelpublic.github.io/thoughts/ai-for-small-business-bangladesh/</link>
+    <guid isPermaLink="true">https://rubelpublic.github.io/thoughts/ai-for-small-business-bangladesh/</guid>
+    <pubDate>Sun, 29 Nov 2026 09:00:00 +0000</pubDate>
+    <dc:creator>Rapar Rubel (Rubel Miah)</dc:creator>
+    <description>How to use AI in a small business in Bangladesh: 10 practical uses for sales, customer messages, content and operations, and where to start this week.</description>
+    <category>AI for small business</category>
+    <category>AI in business</category>
+    <category>business AI</category>
+    <category>artificial intelligence in business</category>
+    <category>SME Bangladesh</category>
+    <category>AI automation</category>
+  </item>
+  <item>
+    <title>AI for Digital Marketing in Bangladesh: A Practical Guide</title>
+    <link>https://rubelpublic.github.io/thoughts/ai-for-digital-marketing-bangladesh/</link>
+    <guid isPermaLink="true">https://rubelpublic.github.io/thoughts/ai-for-digital-marketing-bangladesh/</guid>
+    <pubDate>Sun, 29 Nov 2026 09:00:00 +0000</pubDate>
+    <dc:creator>Rapar Rubel (Rubel Miah)</dc:creator>
+    <description>How to use AI in digital marketing in Bangladesh: audience research, Bangla and Banglish content, ads, comments and reporting, without losing your brand voice.</description>
+    <category>AI for digital marketing</category>
+    <category>digital marketing with AI</category>
+    <category>AI in marketing</category>
+    <category>AI content Bangladesh</category>
+    <category>Banglish copywriting</category>
+    <category>social media marketing</category>
+  </item>
+  <item>
     <title>ফেসবুক পেজে এআই চ্যাটবট: বাংলিশ মেসেজের উত্তর দেবে কীভাবে</title>
     <link>https://rubelpublic.github.io/thoughts/facebook-page-chatbot-bangla/</link>
     <guid isPermaLink="true">https://rubelpublic.github.io/thoughts/facebook-page-chatbot-bangla/</guid>
@@ -117,7 +159,7 @@
     <category>Dhaka</category>
   </item>
   <item>
-    <title>Paloan AI Agent by Rapar Rubel: What It Does, Try It Live</title>
+    <title>Paloan: Personal AI Agent by Rapar Rubel, Try It Live</title>
     <link>https://rubelpublic.github.io/thoughts/why-i-built-paloan-personal-ai-agent/</link>
     <guid isPermaLink="true">https://rubelpublic.github.io/thoughts/why-i-built-paloan-personal-ai-agent/</guid>
     <pubDate>Sat, 10 Oct 2026 09:00:00 +0000</pubDate>
@@ -149,7 +191,7 @@
     <guid isPermaLink="true">https://rubelpublic.github.io/thoughts/building-mimai-with-claude-code/</guid>
     <pubDate>Sat, 10 Oct 2026 09:00:00 +0000</pubDate>
     <dc:creator>Rapar Rubel (Rubel Miah)</dc:creator>
-    <description>How Rapar Rubel built MimAI, an AI file assistant for Google Drive that understands Bangla, Banglish and English, with Claude Code, and what he learned.</description>
+    <description>How Rapar Rubel built MimAI, a document AI and file assistant for Google Drive that understands Bangla, Banglish and English, with Claude Code.</description>
     <category>MimAI</category>
     <category>Claude Code</category>
     <category>AI product</category>

@@ -1,9 +1,9 @@
 ---
-title: Paloan AI Agent by Rapar Rubel: What It Does, Try It Live
+title: Paloan: Personal AI Agent by Rapar Rubel, Try It Live
 slug: why-i-built-paloan-personal-ai-agent
 description: Paloan is Rapar Rubel’s personal AI agent. See what Paloan does — audience research, Bangla and English drafts, launch plans, workflows — and try it live.
 date: 2026-10-10
-updated: 2026-11-21
+updated: 2026-11-29
 tags: Paloan, personal AI agent, AI agents, productivity, AI workflow, Bangladesh
 tldr: Paloan is the personal AI agent I am building to work alongside me across my ventures.
 tldr: It helps with audience research, content drafts in Bangla, Banglish and English, launch planning and repeatable workflows.
