@@ -21,8 +21,8 @@ STATIC_PAGES = [
     ('/courses/ai-power-user/', '2026-11-29', '0.8'),
     ('/lab/hand-particles/', '2026-11-28', '0.6'),
     ('/bn/', '2026-11-24', '0.9'),
-    ('/work/proyojon-shop/', '2026-11-24', '0.7'),
-    ('/work/cap-on-head/', '2026-11-24', '0.7'),
+    ('/work/proyojon-shop/', '2026-11-29', '0.7'),
+    ('/work/cap-on-head/', '2026-11-29', '0.7'),
 ]
 DATES = {p: d for p, d, _ in STATIC_PAGES}
 E = html.escape
@@ -239,13 +239,18 @@ def case(slug, name, title, desc, h1, lede, facts, sections, site_url, faqs):
     graph = [PERSON,
              {'@type': 'Article', '@id': url + '#article', 'headline': h1, 'description': desc, 'url': url, 'mainEntityOfPage': url,
               'author': {'@id': PERSON_ID}, 'publisher': {'@id': PERSON_ID}, 'datePublished': DATES[p], 'dateModified': DATES[p],
-              'inLanguage': 'en', 'image': SITE + '/assets/og-image.jpg', 'about': {'@type': 'Organization', 'name': name, 'url': site_url}},
+              'inLanguage': 'en', 'image': SITE + (f'/assets/work/{slug}.webp' if os.path.exists(os.path.join(ROOT, 'assets', 'work', slug + '.webp')) else '/assets/og-image.jpg'), 'about': {'@type': 'Organization', 'name': name, 'url': site_url}},
              crumbs_ld(trail), faq_ld(url, faqs)]
     facts_html = ''.join(f'<li><b>{E(k)}:</b> {v}</li>' for k, v in facts)
+    shot = os.path.exists(os.path.join(ROOT, 'assets', 'work', slug + '.webp'))
+    host = site_url.split('//')[-1].strip('/')
+    fig = (f'<figure class="case-shot"><a href="{site_url}" target="_blank" rel="noopener"><img src="/assets/work/{slug}.webp" alt="{E(name)} website homepage" width="1200" height="750" loading="lazy" decoding="async"></a>'
+           f'<figcaption>{E(name)} live at <a href="{site_url}" target="_blank" rel="noopener">{E(host)}</a></figcaption></figure>') if shot else ''
     body = f'''<article class="post">
   <h1>{E(h1)}</h1>
   <p class="meta">Case study by <b><a href="/" rel="author">Rapar Rubel</a></b> (Rubel Miah)</p>
   <p class="lede">{lede}</p>
+  {fig}
   <section class="tldr" aria-labelledby="tldr-h"><h2 id="tldr-h">At a glance</h2><ul>{facts_html}</ul></section>
   {sections}
   {faq_html(faqs)}
@@ -264,7 +269,7 @@ def case_studies():
          'Proyojon Shop sells toys, stationery, bags and accessories sourced in China across Bangladesh. It is one of my own ventures, and the place where I learned to make the commercial logic add up before scaling anything.',
          [('Business', 'Retail and import — toys, stationery, bags and accessories'), ('Market', 'Bangladesh, sourced from China'),
           ('My role', 'Business model, pricing logic, category strategy, product content and creative'),
-          ('Website', '<a href="https://www.proyojon.shop">proyojon.shop</a>')],
+          ('Website', '<a href="https://proyojon.shop">proyojon.shop</a>')],
          '''<h2 id="the-job">What was the job?</h2>
   <p>An import business lives or dies on its numbers. A product that looks cheap at the factory can lose money once shipping, duties, packaging and delivery are added. The job was to build a retail operation where every product's real cost is known — and an online store where customers can find and trust those products.</p>
   <h2 id="what-i-did">What did I do?</h2>
@@ -272,11 +277,11 @@ def case_studies():
     <li><strong>Costing from factory to shelf.</strong> Every product is costed and tracked from the factory price to the shelf, so pricing decisions are based on the full cost, not the purchase price.</li>
     <li><strong>Category strategy.</strong> Toys, stationery, bags and accessories organised the way Bangladeshi shoppers look for them.</li>
     <li><strong>Product content and creative.</strong> Product content, creative QA and campaign assets for the store and social media.</li>
-    <li><strong>The online store.</strong> <a href="https://www.proyojon.shop">proyojon.shop</a> brings the categories, product content and pricing logic together in one place.</li>
+    <li><strong>The online store.</strong> <a href="https://proyojon.shop">proyojon.shop</a> brings the categories, product content and pricing logic together in one place.</li>
   </ul>
   <h2 id="what-it-taught-me">What did it teach me?</h2>
   <p>Proyojon Shop (with its retail arm, Proyojon 360) is the proof behind my strategy work: business models, pricing, offers and operating plans that add up <em>before</em> execution scales.</p>''',
-         'https://www.proyojon.shop',
+         'https://proyojon.shop',
          [('What is Proyojon Shop?', 'Proyojon Shop is a retail and import business in Bangladesh selling toys, stationery, bags and accessories sourced in China, with an online store at proyojon.shop. It was built by Rapar Rubel (Rubel Miah).'),
           ('What did Rapar Rubel do for Proyojon Shop?', 'He built the business and its online store: product costing from factory price to shelf, pricing logic, category strategy, product content, creative QA and campaign assets.')])
 
