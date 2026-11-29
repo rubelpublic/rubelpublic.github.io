@@ -50,8 +50,9 @@
   const lite = matchMedia('(pointer: coarse), (max-width: 760px)').matches; // phones/tablets: fewer layers, no ghost trail
   const MOVES = ['flip', 'roll', 'swing', 'roll', 'flip', 'roll', 'flip'];
   let big = 300, g = [{ x: 0, y: 0, s: 0 }, { x: 0, y: 0, s: 0 }], wasUndocked = false, hr = { left: 0, top: 0, width: 34, height: 34 }, range = [0, 0];
-  function dock() { if (!wasUndocked) return; wasUndocked = false; fly.style.opacity = 0; ghosts.forEach(x => x.style.opacity = 0); home.style.opacity = ''; }
-  const stopSize = el => el.dataset.stop === 'brands' ? big : lite ? 76 : Math.round(clamp(W * 0.12, 120, 190));
+  const S = { on: false, t: 0 }; // eased logo state: the badge chases its scroll target, so it glides instead of stepping
+  function dock() { S.on = false; if (!wasUndocked) return; wasUndocked = false; fly.style.opacity = 0; ghosts.forEach(x => x.style.opacity = 0); home.style.opacity = ''; }
+  const stopSize = el => el.dataset.stop === 'brands' ? (lite ? Math.round(clamp(W * 0.36, 120, 170)) : Math.round(clamp(W * 0.15, 170, 240))) : lite ? 64 : Math.round(clamp(W * 0.1, 110, 160));
   function measureJourney() {
     if (!flyOn) return;
     const sec = el => el.closest('section') || el;
@@ -84,17 +85,23 @@
     if (move === 'roll') { const turns = Math.max(1, Math.round(len / (Math.PI * Math.max(40, (A.s + B.s) / 2)))); rz = e * turns * 360 * (dx >= 0 ? 1 : -1); }
     else if (move === 'flip') { ry += e * 360; size *= 1 + 0.16 * Math.sin(e * Math.PI); }
     else { rx = Math.sin(e * Math.PI) * 55; rz = Math.sin(e * Math.PI * 2) * 18; size *= 1 + 0.1 * Math.sin(e * Math.PI); }
-    const k = size / big;
-    fly.style.transform = `translate3d(${(x - big / 2).toFixed(1)}px,${(y - big / 2).toFixed(1)}px,0) scale(${k.toFixed(4)}) rotateZ(${rz.toFixed(1)}deg) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
-    if (lite) return false;
+    // ease toward the target (frame-rate independent); the first frame after undocking snaps
+    const now = performance.now(), dt = Math.min(64, now - (S.t || now)); S.t = now;
+    const T = { x, y, size, rz, rx, ry };
+    if (!S.on) { Object.assign(S, T); S.on = true; }
+    else { const a = 1 - Math.exp(-dt / 55); for (const key in T) S[key] += (T[key] - S[key]) * a; }
+    const settling = Math.abs(T.x - S.x) + Math.abs(T.y - S.y) + Math.abs(T.size - S.size) + (Math.abs(T.rz - S.rz) + Math.abs(T.ry - S.ry)) * 0.2 > 0.4;
+    const k = S.size / big;
+    fly.style.transform = `translate3d(${(S.x - big / 2).toFixed(1)}px,${(S.y - big / 2).toFixed(1)}px,0) scale(${k.toFixed(4)}) rotateZ(${S.rz.toFixed(1)}deg) rotateX(${S.rx.toFixed(1)}deg) rotateY(${S.ry.toFixed(1)}deg)`;
+    if (lite) return settling;
     // ghost trail: lags behind and only shows while the badge is moving fast
-    let px = x, py = y, ps = k;
+    let px = S.x, py = S.y, ps = k; const rzS = S.rz, ryS = S.ry;
     g.forEach((q, j) => { q.x += (px - q.x) * 0.32; q.y += (py - q.y) * 0.32; q.s += (ps - q.s) * 0.32;
       const sp = Math.hypot(px - q.x, py - q.y) + Math.abs(ps - q.s) * 300;
       ghosts[j].style.opacity = (clamp(sp / 140) * (j ? 0.12 : 0.22)).toFixed(3);
-      ghosts[j].style.transform = `translate3d(${(q.x - big / 2).toFixed(1)}px,${(q.y - big / 2).toFixed(1)}px,0) scale(${q.s.toFixed(4)}) rotateZ(${rz.toFixed(1)}deg) rotateY(${(ry + (j + 1) * 18).toFixed(1)}deg)`;
+      ghosts[j].style.transform = `translate3d(${(q.x - big / 2).toFixed(1)}px,${(q.y - big / 2).toFixed(1)}px,0) scale(${q.s.toFixed(4)}) rotateZ(${rzS.toFixed(1)}deg) rotateY(${(ryS + (j + 1) * 18).toFixed(1)}deg)`;
       px = q.x; py = q.y; ps = q.s; });
-    return Math.abs(g[1].x - x) + Math.abs(g[1].y - y) > 0.5; // trail still settling
+    return settling || Math.abs(g[1].x - S.x) + Math.abs(g[1].y - S.y) > 0.5; // badge or trail still settling
   }
 
   // ---------- 3. shipped showcase ----------
