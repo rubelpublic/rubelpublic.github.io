@@ -5,7 +5,9 @@
 //  3. "Shipped." showcase: pinned horizontal gallery on desktop (swipe carousel on phones) with stamp pop-ins.
 //  4. Guide: a tiny Rapar Rubel that changes pose and says a line for each section; click it to ask Paloan.
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = reduceMQ.matches;
+  let calm = reduce; // flips live if the visitor turns on 'reduce motion' while the page is open
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = x => x * x * (3 - 2 * x), lerp = (a, b, t) => a + (b - a) * t;
   let W = innerWidth, H = innerHeight;
@@ -15,7 +17,8 @@
   if (reel && !reduce) {
     const imgs = $$('img', reel); let i = 0, vis = true;
     new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(reel);
-    setInterval(() => { if (!vis || document.hidden) return;
+    let hover = false; reel.addEventListener('pointerenter', () => { hover = true; }); reel.addEventListener('pointerleave', () => { hover = false; });
+    setInterval(() => { if (!vis || document.hidden || hover || calm) return;
       imgs[i].classList.remove('on'); imgs[i].classList.add('off'); const old = imgs[i];
       setTimeout(() => old.classList.remove('off'), 600);
       i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 1500);
@@ -39,7 +42,7 @@
     range = [f.top + scrollY - H * 1.3, l.top + scrollY + l.height + H * 0.8];
   }
   function journey() {
-    if (scrollY < range[0] || scrollY > range[1]) { dock(); return false; }
+    if (calm || scrollY < range[0] || scrollY > range[1]) { dock(); return false; }
     // layout reads first (a handful of 1px markers), then only transform writes
     const pts = stops.map(el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, s: stopSize(el) }; });
     const head = { x: hr.left + hr.width / 2, y: hr.top + hr.height / 2, s: hr.height }, mid = H * 0.5, n = pts.length;
@@ -163,6 +166,11 @@
     if (again) kick();
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  // accessible-animation: react to the OS setting live, not only at load
+  try { reduceMQ.addEventListener('change', e => { calm = e.matches; if (calm && typeof dock === 'function') dock(); kick(); }); } catch (_) {}
+  // 60fps: pause looping CSS animations in sections that are off-screen
+  const offIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('anim-off', !e.isIntersecting)), { rootMargin: '25% 0px' });
+  $$('main > section').forEach(sec => offIO.observe(sec));
   addEventListener('scroll', kick, { passive: true });
   function measure() { W = innerWidth; H = innerHeight; big = Math.round(Math.min(H * 0.46, W * 0.5));
     if (home) { const r = home.getBoundingClientRect(); hr = { left: r.left, top: r.top, width: r.width, height: r.height }; }
