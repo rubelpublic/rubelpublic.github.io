@@ -23,6 +23,7 @@ STATIC_PAGES = [
     ('/bn/', '2026-11-24', '0.9'),
     ('/work/proyojon-shop/', '2026-11-29', '0.7'),
     ('/work/cap-on-head/', '2026-11-29', '0.7'),
+    ('/credit/', '2026-11-29', '0.4'),
 ]
 DATES = {p: d for p, d, _ in STATIC_PAGES}
 E = html.escape
@@ -453,6 +454,72 @@ def course():
          graph=graph, crumbs=trail, body=body, nav=EN_NAV, footer=EN_FOOT)
 
 
+CREDIT_CSS = '''<style>
+.badges{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.badges figure{margin:0;padding:16px;border:1px solid var(--line);border-radius:14px;flex:1 1 240px;text-align:center}
+.badges .on-dark{background:#0D1B1E}.badges .on-light{background:#F6F1E7}
+.badges figcaption{font:12px var(--mono);color:var(--muted);margin-top:8px}
+.snip{position:relative;margin:12px 0 20px}
+.snip pre{margin:0;padding:14px 16px;padding-right:76px;border:1px solid var(--line);border-radius:12px;overflow-x:auto;font:13px/1.55 var(--mono);white-space:pre-wrap;word-break:break-all}
+.snip button{position:absolute;top:8px;right:8px;font:600 12px var(--body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--ink);color:var(--paper);cursor:pointer}
+</style>
+'''
+
+
+def credit():
+    """Copy-paste credit badges and links for sites Rapar Rubel built, so each one links back here."""
+    p = '/credit/'
+    url = SITE + p
+    badge = SITE + '/assets/badge/built-by-rapar-rubel-{}.svg'
+    tip = 'Rapar Rubel, AI workflow builder in Bangladesh'
+    snippets = [
+        ('Badge for dark footers',
+         f'<a href="{SITE}/" title="{tip}"><img src="{badge.format("dark")}" alt="Built by Rapar Rubel" width="210" height="40" loading="lazy"></a>'),
+        ('Badge for light footers',
+         f'<a href="{SITE}/" title="{tip}"><img src="{badge.format("light")}" alt="Built by Rapar Rubel" width="210" height="40" loading="lazy"></a>'),
+        ('Text link', f'Website by <a href="{SITE}/" title="{tip}">Rapar Rubel</a>'),
+        ('Text link in Bangla', f'ওয়েবসাইট তৈরি করেছেন <a href="{SITE}/bn/" title="{tip}">রাপার রুবেল</a>'),
+        ('Markdown (GitHub READMEs, docs)', f'[![Built by Rapar Rubel]({badge.format("dark")})]({SITE}/)'),
+    ]
+    snips = ''.join(
+        f'<h3 id="s{i}">{E(n)}</h3><div class="snip"><pre><code id="c{i}">{E(code)}</code></pre>'
+        f'<button type="button" data-copy="c{i}">Copy</button></div>' for i, (n, code) in enumerate(snippets))
+    trail = [('Rapar Rubel', SITE + '/'), ('Credit badge', url)]
+    graph = [PERSON,
+             {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': 'Credit badge and link | Rapar Rubel',
+              'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': PERSON_ID}, 'dateModified': DATES[p]},
+             crumbs_ld(trail)]
+    body = f'''<article class="post">
+  <h1>Credit Badge for Sites I Built</h1>
+  <p class="lede">If I designed, built or automated your website, app or store, you can credit the work with a small badge or a one-line link in the footer. Copy one of the snippets below.</p>
+  <div class="badges">
+    <figure class="on-dark"><img src="/assets/badge/built-by-rapar-rubel-dark.svg" alt="Built by Rapar Rubel badge, dark" width="210" height="40"><figcaption>dark</figcaption></figure>
+    <figure class="on-light"><img src="/assets/badge/built-by-rapar-rubel-light.svg" alt="Built by Rapar Rubel badge, light" width="210" height="40"><figcaption>light</figcaption></figure>
+  </div>
+  <h2 id="snippets">Snippets</h2>
+  {snips}
+  <h2 id="how-to-use">How to use it</h2>
+  <ul>
+    <li>Put it in the site footer, once. One credit per site is plenty.</li>
+    <li>Paste it as it is. A plain link with no <code>rel="nofollow"</code> is the normal way to credit the person who built a site.</li>
+    <li>The badge image is hosted here, so it stays up to date. You can also download the <a href="/assets/badge/built-by-rapar-rubel-dark.svg" download>dark</a> or <a href="/assets/badge/built-by-rapar-rubel-light.svg" download>light</a> SVG and host it yourself.</li>
+    <li>Client sites: the credit is always optional and yours to remove.</li>
+  </ul>
+  {AUTHOR}
+</article>
+<section class="cta"><h2>Need a site, store or AI workflow?</h2><p>Tell me what you want to build.</p>
+  <a class="btn btn-primary" href="/#brief">Send a brief →</a><a class="btn btn-ghost" href="/#projects">See my work</a></section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){{b.addEventListener('click',function(){{
+  var t=document.getElementById(b.dataset.copy).textContent,done=function(){{b.textContent='Copied';setTimeout(function(){{b.textContent='Copy'}},1500)}};
+  if(navigator.clipboard){{navigator.clipboard.writeText(t).then(done,function(){{}})}}
+}})}});
+</script>'''
+    page(p, title='Credit Badge and Link | Rapar Rubel',
+         desc='Copy a "Built by Rapar Rubel" badge or text link for the footer of a website, app or store that Rapar Rubel designed, built or automated.',
+         graph=graph, crumbs=trail, body=body, nav=EN_NAV, footer=EN_FOOT, extra_head=CREDIT_CSS)
+
+
 def update_llms():
     p = os.path.join(ROOT, 'llms.txt')
     s = open(p, encoding='utf-8').read()
@@ -470,5 +537,6 @@ if __name__ == '__main__':
     course()
     case_studies()
     bangla_home()
+    credit()
     update_llms()
     print('Now run: python tools/build_thoughts.py  (sitemap + llms-full.txt)')

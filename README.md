@@ -15,6 +15,18 @@ Live: https://rubelpublic.github.io/
 | `robots.txt`, `sitemap.xml` | Search engine crawling |
 | `llms.txt` | Plain-text profile for AI answer engines (GEO) |
 | `site.webmanifest`, `404.html` | App install metadata and the not-found page |
+| `credit/`, `assets/badge/` | "Built by Rapar Rubel" badge and copy-paste credit links for sites I built (built by `tools/build_pages.py`) |
+
+## Credit badge
+
+Sites I build can link back here from their footer. Copy a snippet from
+[rubelpublic.github.io/credit/](https://rubelpublic.github.io/credit/), or use:
+
+```html
+<a href="https://rubelpublic.github.io/" title="Rapar Rubel, AI workflow builder in Bangladesh"><img src="https://rubelpublic.github.io/assets/badge/built-by-rapar-rubel-dark.svg" alt="Built by Rapar Rubel" width="210" height="40" loading="lazy"></a>
+```
+
+[![Built by Rapar Rubel](https://rubelpublic.github.io/assets/badge/built-by-rapar-rubel-dark.svg)](https://rubelpublic.github.io/)
 
 ## Updating
 
