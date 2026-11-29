@@ -9,6 +9,9 @@
 <meta name="keywords" content="Rubel AI, Rapar Rubel, Rubel Miah, Rubel Public, Paloan, Paloan AI agent, AI expert Bangladesh, AI workflow builder Bangladesh, AI builder Bangladesh, AI workflow automation, AI specialist Dhaka, AI agent developer Bangladesh, Bangla AI, AI automation Bangladesh, AI consultant Dhaka, Paloan, content strategist Bangladesh">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://rubelpublic.github.io/">
+<link rel="preload" as="image" href="assets/hero/rubel.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero/rubel-m.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero/plate.webp">
 <meta name="geo.region" content="BD-13">
 <meta name="geo.placename" content="Dhaka, Bangladesh">
 <meta name="geo.position" content="23.8103;90.4125">
@@ -43,7 +46,7 @@
 <link rel="alternate" hreflang="bn" href="https://rubelpublic.github.io/bn/">
 <link rel="alternate" hreflang="x-default" href="https://rubelpublic.github.io/">
 <link rel="alternate" type="application/rss+xml" title="Thoughts by Rapar Rubel" href="https://rubelpublic.github.io/thoughts/feed.xml">
-<script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){}</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -701,6 +704,69 @@
 .btn:active,.nav-cta:active,.theme-btn:active{scale:.96}
 .guide:active img{scale:.93;transition:scale .12s}
 @media (prefers-reduced-motion:reduce){.btn:active,.nav-cta:active,.theme-btn:active,.guide:active img{scale:1}}
+
+/* ---------- Hero: dimensional layers (scroll-craft) ----------
+   back to front: city plate + glow / headline (between planes) / subject cutout / foreground lights / fog.
+   One shared scroll value (--p, 0..1 over the pinned span) and a pointer value (--mx/--my) drive every plane. */
+#opening{height:172vh}
+#opening .stick{display:block;padding:0;overflow:hidden;isolation:isolate}
+#opening .open-copy{transform:none!important;position:absolute;inset:0;max-width:none;display:block;text-align:left;z-index:2;pointer-events:none}
+#opening .open-copy a,#opening .open-copy .btn{pointer-events:auto}
+.hx{position:absolute;inset:0;z-index:0}
+.hx-glow{position:absolute;left:50%;bottom:-10vh;width:min(110vh,1100px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%) translateY(calc(var(--p,0) * -4vh));
+  background:radial-gradient(circle,color-mix(in srgb,var(--marigold) 26%,transparent),transparent 62%);opacity:.85}
+.hx-plate,.hx-subject{position:absolute;bottom:0;left:50%;height:min(92%,calc(100% - 64px));aspect-ratio:4/5;transform-origin:50% 100%}
+.hx-plate{z-index:0;transform:translateX(-50%) translate(calc(var(--mx,0) * -10px),calc(var(--p,0) * -3vh)) scale(calc(1 - var(--p,0) * .05));
+  -webkit-mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent),linear-gradient(transparent,#000 22%);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent) intersect,linear-gradient(transparent,#000 22%)}
+.hx-plate img,.hx-subject img{display:block;width:100%;height:100%;object-fit:cover}
+.hx-subject{z-index:3;transform:translateX(-50%) translate(calc(var(--mx,0) * 7px),0) scale(calc(1 + var(--p,0) * .12))}
+.hx-subject img{filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.js #opening:not(.hx-ready) .hx-plate,.js #opening:not(.hx-ready) .hx-subject{opacity:0}
+.hx-plate,.hx-subject{transition:opacity .9s ease}
+.hx-top{position:absolute;left:var(--gut);top:calc(84px + env(safe-area-inset-top,0px));margin:0;color:var(--muted);opacity:calc(1 - var(--p,0) * 2.4)}
+#opening h1.word{position:absolute;left:0;right:0;top:42%;margin:0;display:block;height:0;font-size:clamp(56px,min(calc((50vw - 21vh - var(--gut)) / 2.9),24vh),220px);line-height:.86;letter-spacing:-.05em}
+.hx-w{position:absolute;top:0;white-space:nowrap;transform:translateY(-50%)}
+.hx-w1{right:calc(50% + 19vh);transform:translateY(-50%) translateX(calc(var(--p,0) * -18vw + var(--mx,0) * -4px));opacity:calc(1 - var(--p,0) * 1.15)}
+.hx-w2{left:calc(50% + 19vh);transform:translateY(-50%) translateX(calc(var(--p,0) * 18vw + var(--mx,0) * -4px));opacity:calc(1 - var(--p,0) * 1.15)}
+.hx-left{position:absolute;left:var(--gut);bottom:9vh;width:min(29vw,430px);display:grid;gap:22px;transform:translateY(calc(var(--p,0) * -7vh));opacity:calc(1 - var(--p,0) * 2.2)}
+#opening .hx-left .line{font-size:clamp(22px,min(2.5vw,4.6vh),38px);text-align:left;margin:0}
+#opening .hero-cta{justify-content:flex-start;opacity:1}
+#opening .hx-right{position:absolute;right:var(--gut);top:calc(40% + 11vh);width:min(24vw,340px);margin:0;font-size:14.5px;line-height:1.6;max-width:none;transform:translateY(calc(var(--p,0) * -7vh));opacity:calc(1 - var(--p,0) * 2.2)}
+@media (min-width:761px) and (max-height:820px){#opening .hx-right{top:calc(42% + 7vh);font-size:13px;line-height:1.5;width:min(27vw,360px)}}
+.hx-front{position:absolute;inset:0;z-index:4;pointer-events:none}
+.hx-front i{position:absolute;border-radius:50%;opacity:.32;transform:translate(calc(var(--mx,0) * 22px),calc(var(--p,0) * -38vh)) scale(calc(1 + var(--p,0) * .5))}
+.hx-front i:nth-child(1){left:6%;bottom:-6%;width:24vh;height:24vh;background:radial-gradient(circle,rgba(240,168,48,.55),transparent 66%)}
+.hx-front i:nth-child(2){right:9%;top:16%;width:12vh;height:12vh;background:radial-gradient(circle,rgba(156,140,255,.5),transparent 66%)}
+.hx-front i:nth-child(3){left:31%;top:9%;width:7vh;height:7vh;background:radial-gradient(circle,rgba(237,230,216,.45),transparent 66%)}
+.hx-front i:nth-child(4){right:24%;bottom:4%;width:16vh;height:16vh;background:radial-gradient(circle,rgba(70,211,170,.35),transparent 66%)}
+.hx-cap{position:absolute;z-index:7;left:50%;bottom:6vh;transform:translate(-50%,calc((1 - var(--p,0)) * 14px));margin:0;color:var(--paper);opacity:clamp(0,calc((var(--p,0) - .42) * 2.6),1);white-space:nowrap;
+  padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--ink) 70%,transparent)}
+.hx-fog{position:absolute;inset:auto 0 0 0;height:42vh;z-index:6;pointer-events:none;background:linear-gradient(transparent,var(--ink));opacity:calc(.35 + var(--p,0) * .9)}
+:root[data-theme="light"] .hx-plate{filter:brightness(1.35) saturate(.9)}
+/* phones: their own composition, text on top, Rubel below, short travel */
+@media (max-width:760px){
+  #opening{height:auto}
+  #opening .stick{position:relative;height:auto;min-height:100svh;display:flex;flex-direction:column}
+  #opening .open-copy{position:relative;inset:auto;display:flex;flex-direction:column;gap:16px;padding:calc(84px + env(safe-area-inset-top,0px)) var(--gut) 0;z-index:4}
+  .hx-top{position:static;opacity:1}
+  #opening h1.word{position:static;height:auto;font-size:clamp(60px,19vw,96px);display:grid}
+  .hx-w{position:static;transform:none!important;opacity:1!important}
+  .hx-left{position:static;width:auto;transform:none;opacity:1}
+  #opening .hx-right{display:none}
+  .hx{position:absolute;inset:auto 0 0 0;height:60svh}
+  .hx-plate,.hx-subject{height:58svh;transform:translateX(-50%) translateY(calc(var(--p,0) * -3vh))}
+  .hx-subject{position:absolute;bottom:0;transform:translateX(-50%) scale(calc(1 + var(--p,0) * .06))}
+  #opening .stick::after{content:"";flex:1 0 50svh}
+  .hx-front i{opacity:.22}
+  .hx-cap{display:none}
+}
+/* motion off: a complete static composition, depth kept, no pinned scroll */
+.still #opening{height:auto}
+.still #opening .stick{position:relative;height:100vh;min-height:620px}
+.still .hx-w,.still .hx-left,.still #opening .hx-right,.still .hx-top{opacity:1!important}
+.still .hx-cap{display:none}
+@media (prefers-reduced-motion:reduce){.hx-plate,.hx-subject{transition:none}}
 /* ---------- Lab: hand-controlled particles ---------- */
 .hand-lab .hl-lede{margin:0;color:var(--muted);max-width:64ch;font-size:clamp(16px,1.3vw,19px)}
 .hl-stage{position:relative;height:min(68vh,600px);min-height:360px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#05080a;isolation:isolate}
@@ -813,8 +879,8 @@ html{scroll-behavior:smooth}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 
 /* ---------- SC 01 Opening ---------- */
-#opening{height:112vh;--p:0}
-#opening .stick{display:grid;place-items:center;padding-inline:var(--gut)}
+#opening{--p:0}
+
 .sun{position:absolute;left:50%;top:50%;width:min(90vw,820px);aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle at 50% 50%, rgba(240,168,48,.55), rgba(240,168,48,.12) 45%, transparent 70%);
   transform:translate(-50%, calc(-10% - var(--p) * 70%)) scale(calc(1 + var(--p) * .5));filter:blur(8px)}
@@ -1384,20 +1450,23 @@ img,svg,video{max-width:100%}
   <!-- SC 01 -->
   <section class="scene" id="opening" data-scene="Opening">
     <div class="stick">
-      <div class="sun" aria-hidden="true"></div>
-      <div class="river" aria-hidden="true">
-        <i style="--x:8%;--y:30%;--w:22%;--s:-14"></i><i style="--x:52%;--y:44%;--w:30%;--s:10"></i>
-        <i style="--x:24%;--y:58%;--w:16%;--s:18"></i><i style="--x:66%;--y:20%;--w:20%;--s:-8"></i>
-        <i style="--x:38%;--y:12%;--w:26%;--s:6"></i>
+      <div class="hx" aria-hidden="true">
+        <div class="hx-glow"></div>
+        <div class="hx-plate"><img src="assets/hero/plate.webp" alt="" width="640" height="800" decoding="async" fetchpriority="high"></div>
       </div>
-      <div class="open-copy">
-        <img class="hero-mark" src="assets/mark.png" alt="" width="97" height="74"><p class="eyebrow mono">AI Expert · AI Workflow Builder · Dhaka, Bangladesh</p>
-        <h1 class="word">Rapar Rubel</h1>
-        <p class="line">I turn AI into <span class="h-reel" aria-hidden="true"><img src="assets/work/proyojon-shop-thumb.webp" alt="" width="336" height="210" decoding="async" class=on><img src="assets/work/mimai-thumb.webp" alt="" width="336" height="210" decoding="async"><img src="assets/work/proyojon-abashon-thumb.webp" alt="" width="336" height="210" decoding="async"><img src="assets/work/proyojon-vromon-thumb.webp" alt="" width="336" height="210" decoding="async"><img src="assets/work/cap-on-head-thumb.webp" alt="" width="336" height="210" decoding="async"><img src="assets/work/paloan-academy-thumb.webp" alt="" width="336" height="210" decoding="async"><img src="assets/work/hand-particles-thumb.webp" alt="" width="336" height="210" decoding="async"><img src="assets/work/myook-thumb.webp" alt="" width="336" height="210" decoding="async"></span> <em>real business growth</em>—more customers, less busywork, faster results.</p>
-        <p class="lede">I’m Rubel Miah—Rapar Rubel online—an independent AI expert and AI workflow builder from Dhaka, Bangladesh. I help businesses grow with AI: agents that talk to customers in Bangla and Banglish, automations that cut hours of manual work, and AI-powered content that brings in buyers. No theory—every system here was proven inside my own businesses first. <strong>Scroll to see what AI can do for yours.</strong></p>
-        <div class="hero-cta"><a class="btn btn-primary" href="Rubel-Miah-Rapar-Rubel-CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CV</a><a class="btn btn-ghost" href="#contact">Let’s talk →</a></div>
-        <span class="cue mono"><span></span>Scroll to roll</span>
+      <div class="open-copy hx-copy">
+        <p class="eyebrow mono hx-top">AI Expert · AI Workflow Builder · Dhaka, Bangladesh</p>
+        <h1 class="word"><span class="hx-w hx-w1">Rapar</span> <span class="hx-w hx-w2">Rubel</span></h1>
+        <div class="hx-left">
+          <p class="line">I turn AI into <span class="h-reel" aria-hidden="true"><img src="assets/work/proyojon-shop-thumb.webp" alt="" width="336" height="210" decoding="async" class=on><img src="assets/work/mimai-thumb.webp" alt="" width="336" height="210" decoding="async"><img src="assets/work/proyojon-abashon-thumb.webp" alt="" width="336" height="210" decoding="async"><img src="assets/work/proyojon-vromon-thumb.webp" alt="" width="336" height="210" decoding="async"><img src="assets/work/cap-on-head-thumb.webp" alt="" width="336" height="210" decoding="async"><img src="assets/work/paloan-academy-thumb.webp" alt="" width="336" height="210" decoding="async"><img src="assets/work/hand-particles-thumb.webp" alt="" width="336" height="210" decoding="async"><img src="assets/work/myook-thumb.webp" alt="" width="336" height="210" decoding="async"></span> <em>real business growth</em>: more customers, less busywork, faster results.</p>
+          <div class="hero-cta"><a class="btn btn-primary" href="Rubel-Miah-Rapar-Rubel-CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CV</a><a class="btn btn-ghost" href="#contact">Let’s talk →</a></div>
+        </div>
+        <p class="lede hx-right">I’m Rubel Miah (Rapar Rubel online), an independent AI expert and AI workflow builder from Dhaka, Bangladesh. I help businesses grow with AI: agents that talk to customers in Bangla and Banglish, automations that cut hours of manual work, and AI-powered content that brings in buyers. No theory. Every system here was proven inside my own businesses first. <strong>Here is what AI can do for yours.</strong></p>
       </div>
+      <div class="hx-subject" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="assets/hero/rubel-m.webp"><img src="assets/hero/rubel.webp" alt="" width="960" height="1200" decoding="async" fetchpriority="high"></picture></div>
+      <div class="hx-front" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="hx-cap mono" aria-hidden="true">Rubel Miah · Dhaka, Bangladesh</p>
+      <div class="hx-fog" aria-hidden="true"></div>
     </div>
   </section>
   <section class="brands" id="brands" aria-label="Brands Rapar Rubel has built and grown">
@@ -2271,7 +2340,7 @@ img,svg,video{max-width:100%}
 <div class="rr-ghost" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#rr-badge"/></svg></div>
 <div class="rr-fly" aria-hidden="true"><div class="rr-3d"><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg></div></div>
 <button type="button" class="guide" id="guide" aria-label="Ask Paloan, Rapar Rubel's AI agent"><span class="g-bub" id="g-bub" aria-hidden="true"></span><span class="g-bob"><img id="g-img" src="assets/me/welcome.webp" alt="" width="260" height="240" decoding="async"></span></button>
-<script src="assets/motion.js?v=11" defer></script>
+<script src="assets/motion.js?v=12" defer></script>
 
 
 <script>

@@ -24,6 +24,23 @@
       i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 1500);
   }
 
+  // ---------- 1b. layered hero: show plate + subject together, then subtle pointer depth ----------
+  const op = $('#opening');
+  if (op) {
+    const layers = $$('.hx-plate img, .hx-subject img', op);
+    const ready = () => op.classList.add('hx-ready');
+    Promise.all(layers.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(ready);
+    setTimeout(ready, 2500); // never leave the hero empty
+    if (!reduce && matchMedia('(pointer: fine)').matches) {
+      let tx = 0, ty = 0, cx = 0, cy = 0, praf = 0, inView = true;
+      new IntersectionObserver(([e]) => { inView = e.isIntersecting; }).observe(op);
+      const step = () => { praf = 0; cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+        op.style.setProperty('--mx', cx.toFixed(3)); op.style.setProperty('--my', cy.toFixed(3));
+        if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002) praf = requestAnimationFrame(step); };
+      addEventListener('pointermove', e => { if (!inView || calm) return; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; if (!praf) praf = requestAnimationFrame(step); }, { passive: true });
+    }
+  }
+
   // ---------- 2. travelling logo: a journey down the page ----------
   // The header badge undocks, lands in a spot in each section (Brands → Manifesto → Services → Approach → Paloan),
   // travels between them with a different move each time (3D flip, wheel roll, swing), then flies home to the header.
