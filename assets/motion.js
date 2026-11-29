@@ -48,10 +48,11 @@
   const stops = $$('.rr-stop');
   const flyOn = !!(home && fly && stops.length) && !reduce;
   const lite = matchMedia('(pointer: coarse), (max-width: 760px)').matches; // phones/tablets: fewer layers, no ghost trail
-  const MOVES = ['flip', 'roll', 'swing', 'roll', 'flip', 'roll', 'flip'];
-  let big = 300, g = [{ x: 0, y: 0, s: 0 }, { x: 0, y: 0, s: 0 }], wasUndocked = false, hr = { left: 0, top: 0, width: 34, height: 34 }, range = [0, 0];
-  const S = { on: false, t: 0 }; // eased logo state: the badge chases its scroll target, so it glides instead of stepping
-  function dock() { S.on = false; if (!wasUndocked) return; wasUndocked = false; fly.style.opacity = 0; ghosts.forEach(x => x.style.opacity = 0); home.style.opacity = ''; }
+    let big = 300, g = [{ x: 0, y: 0, s: 0 }, { x: 0, y: 0, s: 0 }], wasUndocked = false, hr = { left: 0, top: 0, width: 34, height: 34 }, range = [0, 0];
+  const S = { on: false, t: 0, off: 0, parked: false, parkRz: 0, idleRz: null }; // eased logo state: the badge chases its scroll target
+  let lastScrollT = 0, idleT = 0; const IDLE = 1100; // scroll stops -> the badge rolls home to the header; scroll again -> it rolls back out
+  addEventListener('scroll', () => { lastScrollT = performance.now(); clearTimeout(idleT); idleT = setTimeout(() => kick(), IDLE + 40); }, { passive: true });
+  function dock() { S.on = false; S.parked = false; if (!wasUndocked) return; wasUndocked = false; fly.style.opacity = 0; ghosts.forEach(x => x.style.opacity = 0); home.style.opacity = ''; }
   const stopSize = el => el.dataset.stop === 'brands' ? (lite ? Math.round(clamp(W * 0.36, 120, 170)) : Math.round(clamp(W * 0.15, 170, 240))) : lite ? 64 : Math.round(clamp(W * 0.1, 110, 160));
   function measureJourney() {
     if (!flyOn) return;
@@ -70,26 +71,44 @@
     else if (pts[n - 1].y < mid) { t = clamp((mid - pts[n - 1].y) / (H * 0.65)); if (t >= 0.999) { dock(); return false; } A = pts[n - 1]; B = head; seg = n; }
     else { let k = 0; while (k < n - 1 && pts[k + 1].y <= mid) k++; A = pts[k]; B = pts[k + 1]; t = clamp((mid - A.y) / Math.max(1, B.y - A.y)); seg = k + 1; }
     // rest at each stop, then travel: the middle 44% of the gap is the move
-    const e = (seg === 0 || seg === n) ? smooth(t) : smooth(clamp((t - 0.28) / 0.44));
+    const ease = x => 0.5 - 0.5 * Math.cos(Math.PI * x); // sine in-out: no snap at either end
+    const e = (seg === 0 || seg === n) ? ease(t) : ease(clamp((t - 0.2) / 0.6));
     if (e < 0.004 && seg === 0) { dock(); return false; }
+    const now = performance.now(), idle = lastScrollT > 0 && now - lastScrollT > IDLE;
+    if (S.parked && idle) return false;
     if (!wasUndocked) { wasUndocked = true; home.style.opacity = 0; fly.style.opacity = 1; }
-    const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1, move = MOVES[seg % MOVES.length];
-    // curve the path, always bending toward the middle of the screen, and keep the badge fully on screen
+    const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1;
+    // one gentle arc (no zig-zag), bending toward the middle of the screen; keep the badge on screen
     let nx = -dy / len, ny = dx / len; const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
     if (nx * (W / 2 - mx) + ny * (H / 2 - my) < 0) { nx = -nx; ny = -ny; }
-    const arc = Math.sin(e * Math.PI) * Math.min(len * 0.22, W * 0.16);
-    let size = lerp(A.s, B.s, e);
+    const arc = Math.sin(e * Math.PI) * Math.min(len * 0.12, W * 0.08);
+    let size = lerp(A.s, B.s, e) * (1 + 0.05 * Math.sin(e * Math.PI));
     const half = size * 0.62 + 8;
-    const x = clamp(lerp(A.x, B.x, e) + nx * arc, half, W - half), y = lerp(A.y, B.y, e) + ny * arc;
-    let rz = 0, ry = Math.sin(scrollY / 260) * 14 * (1 - Math.sin(e * Math.PI)), rx = 0;
-    if (move === 'roll') { const turns = Math.max(1, Math.round(len / (Math.PI * Math.max(40, (A.s + B.s) / 2)))); rz = e * turns * 360 * (dx >= 0 ? 1 : -1); }
-    else if (move === 'flip') { ry += e * 360; size *= 1 + 0.16 * Math.sin(e * Math.PI); }
-    else { rx = Math.sin(e * Math.PI) * 55; rz = Math.sin(e * Math.PI * 2) * 18; size *= 1 + 0.1 * Math.sin(e * Math.PI); }
+    const x = clamp(lerp(A.x, B.x, e) + nx * arc, half, W - half), y = clamp(lerp(A.y, B.y, e) + ny * arc, half + 56, H - half - (W > 760 ? 200 : 170)); // rides along on screen, above the Paloan button
+    // a real wheel: rotation = distance rolled / radius, carried over from stop to stop (it never unwinds)
+    const R = 58, legs = [head, ...pts, head];
+    let rolled = 0; for (let i = 0; i < seg; i++) { const p0 = legs[i], p1 = legs[i + 1]; rolled += Math.hypot(p1.x - p0.x, p1.y - p0.y) * (p1.x >= p0.x ? 1 : -1); }
+    rolled += e * len * (dx >= 0 ? 1 : -1);
+    const rz = rolled / R * 57.2958, rx = 0, ry = Math.sin(e * Math.PI) * 10 * (dx >= 0 ? 1 : -1); // slight lean into the roll
     // ease toward the target (frame-rate independent); the first frame after undocking snaps
-    const now = performance.now(), dt = Math.min(64, now - (S.t || now)); S.t = now;
-    const T = { x, y, size, rz, rx, ry };
-    if (!S.on) { Object.assign(S, T); S.on = true; }
-    else { const a = 1 - Math.exp(-dt / 55); for (const key in T) S[key] += (T[key] - S[key]) * a; }
+    const dt = Math.min(64, now - (S.t || now)); S.t = now;
+    let T = { x, y, size, rz, rx, ry }, tau = 55;
+    if (!S.on) {
+      if (S.parked) { // leaving the header again: start at the badge and roll out to where the reader is
+        const d = Math.hypot(T.x - head.x, T.y - head.y);
+        S.off = S.parkRz - T.rz + d / R * 57.2958 * (T.x >= head.x ? 1 : -1);
+        Object.assign(S, { x: head.x, y: head.y, size: head.s, rz: S.parkRz, rx: 0, ry: 0 });
+        S.outUntil = now + 900; // roll out a little slower than it rides
+      } else { Object.assign(S, T); S.off = 0; S.rz = T.rz; }
+      S.on = true; S.parked = false; S.idleRz = null;
+    }
+    if (idle) { // scrolling stopped: roll back home and land upright
+      if (S.idleRz == null) { const d = Math.hypot(head.x - S.x, head.y - S.y); S.idleRz = Math.round((S.rz + d / R * 57.2958 * (head.x >= S.x ? 1 : -1)) / 360) * 360; }
+      T = { x: head.x, y: head.y, size: head.s, rz: S.idleRz, rx: 0, ry: 0 }; tau = 130;
+    } else { S.idleRz = null; T.rz += S.off; if (now < (S.outUntil || 0)) tau = 110; }
+    { const a = 1 - Math.exp(-dt / tau); for (const key in T) S[key] += (T[key] - S[key]) * a; }
+    if (idle && Math.abs(S.x - head.x) + Math.abs(S.y - head.y) < 1.5 && Math.abs(S.rz - S.idleRz) < 2) { // home: hand back to the real header badge
+      const prz = S.idleRz; dock(); S.parked = true; S.parkRz = prz; return false; }
     const settling = Math.abs(T.x - S.x) + Math.abs(T.y - S.y) + Math.abs(T.size - S.size) + (Math.abs(T.rz - S.rz) + Math.abs(T.ry - S.ry)) * 0.2 > 0.4;
     const k = S.size / big;
     fly.style.transform = `translate3d(${(S.x - big / 2).toFixed(1)}px,${(S.y - big / 2).toFixed(1)}px,0) scale(${k.toFixed(4)}) rotateZ(${S.rz.toFixed(1)}deg) rotateX(${S.rx.toFixed(1)}deg) rotateY(${S.ry.toFixed(1)}deg)`;
@@ -190,6 +209,28 @@
     if (again) kick();
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  // ---------- weighted scrolling: wheel input is slowed and eased; touch, keys and links stay native ----------
+  if (matchMedia('(pointer: fine)').matches) {
+    let target = scrollY, cur = scrollY, run = false, last = 0;
+    const root = document.documentElement, maxY = () => root.scrollHeight - innerHeight;
+    const ownScroll = (el, dy) => { for (; el && el !== document.body && el !== root; el = el.parentElement) {
+      if (el.scrollHeight > el.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowY) && (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0)) return true; } return false; };
+    const step = now => { const dt = Math.min(48, now - (last || now)); last = now;
+      cur += (target - cur) * (1 - Math.exp(-dt / 150));
+      if (Math.abs(target - cur) < 0.6) { cur = target; run = false; last = 0; }
+      scrollTo({ top: cur, behavior: 'instant' });
+      if (run) requestAnimationFrame(step); };
+    addEventListener('wheel', e => {
+      if (calm || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || ownScroll(e.target, e.deltaY)) return;
+      e.preventDefault();
+      if (!run) target = cur = scrollY;
+      const d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
+      // 0.62x speed, and never more than ~0.9 screen ahead: a hard flick can't skip the animation
+      target = clamp(target + d * 0.62, Math.max(0, cur - innerHeight * 0.9), Math.min(maxY(), cur + innerHeight * 0.9));
+      if (!run) { run = true; requestAnimationFrame(step); }
+    }, { passive: false });
+    addEventListener('scroll', () => { if (!run) target = cur = scrollY; }, { passive: true });
+  }
   // accessible-animation: react to the OS setting live, not only at load
   try { reduceMQ.addEventListener('change', e => { calm = e.matches; if (calm && typeof dock === 'function') dock(); kick(); }); } catch (_) {}
   // 60fps: pause looping CSS animations in sections that are off-screen

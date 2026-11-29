@@ -696,7 +696,13 @@
 #services .rr-stop{right:11%;top:clamp(150px,22vh,230px)}
 #approach .rr-stop{right:11%;top:clamp(150px,20vh,220px)}
 #paloan .rr-stop{right:9%;top:clamp(40px,8vh,80px)}
-@media (max-width:760px){#portrait .rr-stop{left:16%;top:12%}#manifesto .rr-stop{right:14%;top:12%}#services .rr-stop,#approach .rr-stop{right:12%;top:64px}#paloan .rr-stop{right:12%;top:28px}}
+#projects,#music,#thoughts,#faq,#contact{position:relative}
+#projects .rr-stop,#thoughts .rr-stop{right:9%;top:clamp(70px,10vh,120px)}
+#course .rr-stop{right:8%;top:16%;z-index:5}
+#music .rr-stop{left:50%;top:clamp(60px,8vh,96px)}
+#faq .rr-stop{right:12%;top:clamp(70px,10vh,120px)}
+#contact .rr-stop{right:12%;top:clamp(48px,8vh,90px)}
+@media (max-width:760px){#projects .rr-stop,#thoughts .rr-stop,#faq .rr-stop,#music .rr-stop,#contact .rr-stop{right:10%;left:auto;top:40px}#course .rr-stop{right:10%;top:70px}#portrait .rr-stop{left:16%;top:12%}#manifesto .rr-stop{right:14%;top:12%}#services .rr-stop,#approach .rr-stop{right:12%;top:64px}#paloan .rr-stop{right:12%;top:28px}}
 
 /* motion polish (60fps + accessible-animation + micro-interaction skills) */
 .anim-off *,.anim-off::before,.anim-off::after{animation-play-state:paused!important}
@@ -791,6 +797,7 @@
 .still .hx-w,.still .hx-left,.still #opening .hx-right,.still .hx-top{opacity:1!important}
 .still .hx-cap{display:none}
 @media (prefers-reduced-motion:reduce){.hx-plate,.hx-subject{transition:none}}
+.sh-meta .st-open{color:var(--marigold);white-space:nowrap}
 /* ---------- Lab: hand-controlled particles ---------- */
 .hand-lab .hl-lede{margin:0;color:var(--muted);max-width:64ch;font-size:clamp(16px,1.3vw,19px)}
 .hl-stage{position:relative;height:min(68vh,600px);min-height:360px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#05080a;isolation:isolate}
@@ -1755,6 +1762,33 @@ img,svg,video{max-width:100%}
         <div class="sh-meta"><h3><a href="https://proyojon.shop/" target="_blank" rel="noopener">Proyojon Shop</a></h3><p class="mono">E-commerce · Retail · Website</p><p>Online store for Bangladeshi families: kids’ stationery and toys, baby care, beauty, food and health, with cash on delivery across 64 districts.</p></div>
       </article>
       <article class="sh-card">
+        <a class="sh-shot" href="/studio/#women" data-studio="women" aria-label="Open the Virtual Women’s Clothing Creative Studio in a new tab">
+          <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">AI Creative Studio</b></span>
+          <img class="sh-desk" src="assets/work/studio-women.webp" alt="Virtual Women’s Clothing Creative Studio: a plain product photo turned into a post-ready fashion image" width="1200" height="750" loading="lazy" decoding="async">
+          <img class="sh-phone" src="assets/work/studio-women-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
+          <span class="stamp" aria-hidden="true">TRY IT.</span>
+        </a>
+        <div class="sh-meta"><h3><a href="/studio/#women" data-studio="women">Virtual Women’s Clothing Creative Studio</a></h3><p class="mono">AI tool · Fashion · Product photos</p><p>Drop in any plain product photo of a dress, kurti or top and get an elegant, social-ready fashion shot in seconds. <a class="st-open" href="/studio/#women" data-studio="women">Open the studio ↗</a></p></div>
+      </article>
+      <article class="sh-card">
+        <a class="sh-shot" href="/studio/#men" data-studio="men" aria-label="Open the Virtual Men’s Clothing Creative Studio in a new tab">
+          <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">AI Creative Studio</b></span>
+          <img class="sh-desk" src="assets/work/studio-men.webp" alt="Virtual Men’s Clothing Creative Studio: a plain product photo turned into a post-ready fashion image" width="1200" height="750" loading="lazy" decoding="async">
+          <img class="sh-phone" src="assets/work/studio-men-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
+          <span class="stamp" aria-hidden="true">TRY IT.</span>
+        </a>
+        <div class="sh-meta"><h3><a href="/studio/#men" data-studio="men">Virtual Men’s Clothing Creative Studio</a></h3><p class="mono">AI tool · Menswear · Product photos</p><p>Upload a shirt, panjabi or jacket photo and get a sharp, post-ready menswear image for Facebook, Instagram or your shop. <a class="st-open" href="/studio/#men" data-studio="men">Open the studio ↗</a></p></div>
+      </article>
+      <article class="sh-card">
+        <a class="sh-shot" href="https://blood-connect-d3289.web.app/" target="_blank" rel="noopener" aria-label="BloodConnect">
+          <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">BloodConnect</b></span>
+          <img class="sh-desk" src="assets/work/blood-connect.webp" alt="BloodConnect, a real-time blood donor app for Bangladesh" width="1200" height="750" loading="lazy" decoding="async">
+          <img class="sh-phone" src="assets/work/blood-connect-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
+          <span class="stamp" aria-hidden="true">SHIPPED.</span>
+        </a>
+        <div class="sh-meta"><h3><a href="https://blood-connect-d3289.web.app/" target="_blank" rel="noopener">BloodConnect</a></h3><p class="mono">Public service · Health · Web app</p><p>Free, real-time blood donor matching for Bangladesh: post a request and NID-verified donors within 5 km are alerted by GPS. <a class="st-open" href="/work/blood-connect/">Case study →</a></p></div>
+      </article>
+      <article class="sh-card">
         <a class="sh-shot" href="https://mimai.onrender.com/" target="_blank" rel="noopener" aria-label="MimAI">
           <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">mimai.onrender.com</b></span>
           <img class="sh-desk" src="assets/work/mimai.webp" alt="MimAI website" width="1200" height="750" loading="lazy" decoding="async">
@@ -1821,7 +1855,7 @@ img,svg,video{max-width:100%}
     </div>
   </section>
 
-  <section class="project-index" id="projects" data-scene="Selected projects">
+  <section class="project-index" id="projects" data-scene="Selected projects"><i class="rr-stop" data-stop="projects" aria-hidden="true"></i>
     <p class="mono" data-scramble>Selected projects · beyond the reel</p>
     <h2>Building across categories, not inside one box.</h2>
     <div class="pfilter" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All<span class="ct"></span></button><button type="button" data-f="content" aria-pressed="false">Content<span class="ct"></span></button><button type="button" data-f="ai" aria-pressed="false">AI<span class="ct"></span></button><button type="button" data-f="commerce" aria-pressed="false">Commerce<span class="ct"></span></button><button type="button" data-f="web" aria-pressed="false">Websites<span class="ct"></span></button><button type="button" data-f="property" aria-pressed="false">Property<span class="ct"></span></button></div>
@@ -1836,6 +1870,9 @@ img,svg,video{max-width:100%}
       <article class="reveal project-card" data-cat="web"><span class="num mono">08 · Digital ecosystem</span><h3>3D City / Human-Necessity Ecosystem</h3><p>An interactive 3D city where essential services become explorable buildings.</p><p class="mini mono">3D web concept · interaction · product storytelling</p></article>
       <article class="reveal project-card" data-cat="ai"><span class="num mono">09 · Personal AI agent</span><h3>Paloan</h3><p>My personal AI agent; a guide version answers your questions right here.</p><p class="mini mono">AI agent · workflows · in development</p><a class="go" href="#paloan">Meet Paloan →</a></article>
       <article class="reveal project-card" data-cat="ai web"><span class="num mono">10 · Lab · hand-tracking</span><h3>Hand-Controlled 3D Particles</h3><p>A universe of 12,000 particles you steer with your bare hand through the webcam: fingers change the shape, a pinch expands it.</p><p class="mini mono">THREE.JS · MEDIAPIPE HANDS · COMPUTER VISION</p><a class="go" href="#hand-lab">Try it live ↓</a></article>
+      <article class="reveal project-card" data-cat="ai content commerce"><span class="num mono">11 · AI tool · women’s fashion</span><h3>Virtual Women’s Clothing Creative Studio</h3><p>Turns a plain product photo into an elegant, social-ready fashion image: styled set, light and a post-ready crop.</p><p class="mini mono">Gemini app · AI image workflow · fashion commerce</p><a class="go" href="/studio/#women" data-studio="women">Open the studio ↗</a></article>
+      <article class="reveal project-card" data-cat="ai content commerce"><span class="num mono">12 · AI tool · men’s fashion</span><h3>Virtual Men’s Clothing Creative Studio</h3><p>Shirts, panjabis and jackets from a plain photo to a sharp menswear shot, ready to post.</p><p class="mini mono">Gemini app · AI image workflow · menswear</p><a class="go" href="/studio/#men" data-studio="men">Open the studio ↗</a></article>
+      <article class="reveal project-card" data-cat="web"><span class="num mono">13 · Public service · blood donation</span><h3>BloodConnect</h3><p>Free, real-time blood donor matching for Bangladesh: NID-verified donors within 5 km, alerted by GPS. “Give 1, Take 2.”</p><p class="mini mono">Web app · GPS matching · open for everyone</p><a class="go" href="/work/blood-connect/">Case study →</a> <a class="go" href="https://blood-connect-d3289.web.app/" target="_blank" rel="noopener">Find a donor ↗</a></article>
     </div>
   </section>
 
@@ -1858,7 +1895,7 @@ img,svg,video{max-width:100%}
 
   <!-- SC 04 -->
   <section class="scene" id="course" data-scene="The course">
-    <div class="stick">
+    <div class="stick"><i class="rr-stop" data-stop="course" aria-hidden="true"></i>
       <div class="c-head">
         <p class="mono" data-scramble>Teaching</p>
         <h2>AI Power User<small>Working title · taught in Bangla</small></h2>
@@ -1929,7 +1966,7 @@ img,svg,video{max-width:100%}
   </section>
 
 
-  <section class="project-index music" id="music" data-scene="Rubel Music">
+  <section class="project-index music" id="music" data-scene="Rubel Music"><i class="rr-stop" data-stop="music" aria-hidden="true"></i>
     <p class="mono" data-scramble>Rubel Music · Rapar Rubel on YouTube</p>
     <h2>Bangla songs, made with heart and a little AI.</h2>
     <p class="mu-lede">I write and release Bangla songs as Rapar Rubel: sad songs, pop hip-hop, ukulele covers and animated, AI-assisted music videos. Press play, or pick a track.</p>
@@ -1971,7 +2008,7 @@ img,svg,video{max-width:100%}
   </section>
   <!-- THOUGHTS:END -->
 
-  <section class="faq" id="faq" data-scene="FAQ">
+  <section class="faq" id="faq" data-scene="FAQ"><i class="rr-stop" data-stop="faq" aria-hidden="true"></i>
     <p class="mono" data-scramble>FAQ · Quick answers</p>
     <h2>Questions people ask about Rapar Rubel.</h2>
     <p class="s-lede">Short, direct answers about who I am, what I do and how to work with me.</p>
@@ -1993,7 +2030,7 @@ img,svg,video{max-width:100%}
     </div>
   </section>
 
-  <section class="contact" id="contact" data-scene="Contact">
+  <section class="contact" id="contact" data-scene="Contact"><i class="rr-stop" data-stop="contact" aria-hidden="true"></i>
     <div class="c-left">
       <img class="avatar" data-same alt="Rapar Rubel" width="84" height="84" loading="lazy" decoding="async">
       <p class="mono" data-scramble>Next scene</p>
@@ -2320,6 +2357,11 @@ img,svg,video{max-width:100%}
   }
 
   // ---- decode effect: section labels scramble, then lock into the real text ----
+
+  // AI Creative Studio: open the Gemini app in a new tab (its address is never printed in the page)
+  (function(){var K={"women":"VlFpSnpkNFpiWFBnL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA==","men":"TGFIOEZwM3JkdWNhL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA=="};
+    document.addEventListener('click',function(e){var a=e.target.closest('[data-studio]');if(!a||!K[a.dataset.studio]||e.ctrlKey||e.metaKey||e.shiftKey)return;
+      e.preventDefault();var u=atob(K[a.dataset.studio]).split('').reverse().join('');var w=window.open(u,'_blank','noopener');if(w)try{w.opener=null}catch(_){}});})();
   const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+/<>=';
   function decode(el){
     const final=el.textContent;if(root.classList.contains('still'))return;
@@ -2367,7 +2409,7 @@ img,svg,video{max-width:100%}
 <div class="rr-ghost" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#rr-badge"/></svg></div>
 <div class="rr-fly" aria-hidden="true"><div class="rr-3d"><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg></div></div>
 <button type="button" class="guide" id="guide" aria-label="Ask Paloan, Rapar Rubel's AI agent"><span class="g-bub" id="g-bub" aria-hidden="true"></span><span class="g-bob"><img id="g-img" src="assets/me/welcome.webp" alt="" width="260" height="240" decoding="async"></span></button>
-<script src="assets/motion.js?v=13" defer></script>
+<script src="assets/motion.js?v=15" defer></script>
 
 
 <script>

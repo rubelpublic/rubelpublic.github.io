@@ -20,6 +20,8 @@ STATIC_PAGES = [
     ('/services/ai-workflow-automation-bangladesh/', '2026-11-29', '0.9'),
     ('/courses/ai-power-user/', '2026-11-29', '0.8'),
     ('/lab/hand-particles/', '2026-11-28', '0.6'),
+    ('/studio/', '2026-11-30', '0.7'),
+    ('/work/blood-connect/', '2026-11-30', '0.8'),
     ('/bn/', '2026-11-24', '0.9'),
     ('/work/proyojon-shop/', '2026-11-29', '0.7'),
     ('/work/cap-on-head/', '2026-11-29', '0.7'),
@@ -146,7 +148,7 @@ def page(path, *, lang='en', title, desc, og_type='website', graph, crumbs, body
 EN_NAV = ('<a href="/services/ai-workflow-automation-bangladesh/" class="hide-sm">Services</a><a href="/thoughts/">Thoughts</a>'
           '<a href="/bn/" lang="bn" hreflang="bn">বাংলা</a><a href="/#contact" class="cta">Contact</a>')
 EN_FOOT = '''<p>© 2026 Rubel Miah · Rapar Rubel · Rubel Public — AI expert &amp; AI workflow builder, Dhaka, Bangladesh</p>
-  <p><a href="/">Portfolio</a> · <a href="/services/ai-workflow-automation-bangladesh/">AI workflow automation</a> · <a href="/courses/ai-power-user/">AI course in Bangla</a> · <a href="/work/proyojon-shop/">Proyojon Shop case study</a> · <a href="/work/cap-on-head/">CAP ON HEAD case study</a> · <a href="/thoughts/">Thoughts</a> · <a href="/bn/" lang="bn">বাংলা</a> · <a href="/#contact">Contact</a></p>'''
+  <p><a href="/">Portfolio</a> · <a href="/services/ai-workflow-automation-bangladesh/">AI workflow automation</a> · <a href="/courses/ai-power-user/">AI course in Bangla</a> · <a href="/studio/">AI Creative Studio</a> · <a href="/work/blood-connect/">BloodConnect</a> · <a href="/work/proyojon-shop/">Proyojon Shop case study</a> · <a href="/work/cap-on-head/">CAP ON HEAD case study</a> · <a href="/thoughts/">Thoughts</a> · <a href="/bn/" lang="bn">বাংলা</a> · <a href="/#contact">Contact</a></p>'''
 AUTHOR = ('<aside class="author" aria-labelledby="author-h"><img src="/assets/portrait-600.webp" alt="Rapar Rubel (Rubel Miah)" width="72" height="72" loading="lazy">'
           '<div><h2 id="author-h">Rapar Rubel <span class="mono" style="color:var(--muted)">· Rubel Miah</span></h2><p>Independent AI expert and AI workflow builder in Dhaka, '
           'Bangladesh. I build AI agents, automation and AI-powered content that work in Bangla, Banglish and English — and test them inside my own ventures.</p>'
@@ -307,6 +309,43 @@ def case_studies():
          [('Who does content and product photography for CAP ON HEAD?', 'Rapar Rubel (Rubel Miah), an AI expert and content strategist in Dhaka, runs content, product photography and product presentation for CAP ON HEAD on social media and caponhead.com.'),
           ('What is CAP ON HEAD?', 'CAP ON HEAD is a cap brand in Bangladesh that sells caps through social media and its website, caponhead.com.')])
 
+    case('blood-connect', 'BloodConnect',
+         'BloodConnect: Find a Blood Donor in Bangladesh Fast | Rapar Rubel',
+         'BloodConnect by Rapar Rubel is a free, real-time blood donor app for Bangladesh: post a request, get NID-verified donors within 5 km by GPS, track them to the hospital.',
+         'BloodConnect: A Free, Real-Time Way to Find a Blood Donor in Bangladesh',
+         'BloodConnect (রক্তের সংযোগ) connects patients who need blood with verified donors nearby, in real time. I built it because I learned from my own life what a single bag of blood is worth, and how much running around a family goes through to find one at the wrong hour. It is open and free for everyone.',
+         [('What it is', 'A free web app that matches blood requests with nearby, verified donors'), ('Where', 'Bangladesh, live in Dhaka, Chittagong and Sylhet'),
+          ('Who it helps', 'Patients, families and hospitals that need blood; people who want to donate'),
+          ('My role', 'Idea, product design, build and launch'),
+          ('Use it', '<a href="https://blood-connect-d3289.web.app/" target="_blank" rel="noopener">BloodConnect web app</a>, free, no app store needed')],
+         '''<h2 id="the-problem">What problem does it solve?</h2>
+  <p>When someone needs blood in Bangladesh, the family usually starts calling: relatives, Facebook groups, friends of friends, phone numbers on old posts. It takes hours, often at night, while the patient waits. Many willing donors are close by, but nobody knows who they are or whether they can come right now.</p>
+  <h2 id="how-it-works">How does BloodConnect work?</h2>
+  <ol>
+    <li><strong>Post a request.</strong> Choose the blood group, the hospital and how urgent it is. It takes under a minute.</li>
+    <li><strong>Nearby donors are alerted.</strong> Available, verified donors within about 5 km of the hospital get the request instantly, matched by GPS.</li>
+    <li><strong>A donor confirms and comes.</strong> You are notified as soon as a donor accepts, and you can follow their journey to the hospital.</li>
+  </ol>
+  <h2 id="trust">How does it keep donors and patients safe?</h2>
+  <ul>
+    <li><strong>NID-verified donors.</strong> Donors are verified with their National Identity Card.</li>
+    <li><strong>Digital donor ID cards.</strong> Every registered donor gets a unique, scannable ID card.</li>
+    <li><strong>Ratings after each donation.</strong> Patients and donors rate each other, so trust builds over time.</li>
+    <li><strong>Emergency or scheduled.</strong> Request blood right now for a critical case, or weeks ahead for a planned operation.</li>
+  </ul>
+  <h2 id="give-one-take-two">What is “Give 1, Take 2”?</h2>
+  <p>BloodConnect runs on reciprocity: donate one bag of blood and you earn the right to request up to two bags when you or your family need it. It turns one-off help into a community that keeps itself going.</p>
+  <h2 id="why-i-built-it">Why did I build it?</h2>
+  <p>I have felt how much one drop of blood is worth. BloodConnect is my way of making that search faster and calmer for the next family. It is free and open to everyone: find the group you need, donate when you can, and help someone else do the same.</p>
+  <p lang="bn"><strong>বাংলায়:</strong> রক্তের সংযোগ, জীবনের সংযোগ। জরুরি রক্ত দরকার হলে BloodConnect-এ রক্তের গ্রুপ, হাসপাতাল আর জরুরিতা দিয়ে অনুরোধ করুন; কাছের যাচাই করা (NID) রক্তদাতারা সঙ্গে সঙ্গে জানতে পারবেন। সম্পূর্ণ ফ্রি, সবার জন্য উন্মুক্ত।</p>''',
+         'https://blood-connect-d3289.web.app/',
+         [('How can I find a blood donor quickly in Bangladesh?', 'Post a request on BloodConnect (blood-connect-d3289.web.app) with the blood group, hospital and urgency. Available, NID-verified donors within about 5 km are alerted at once by GPS, and you are notified as soon as one accepts. It is free.'),
+          ('Is BloodConnect free?', 'Yes. BloodConnect is free for everyone, for people who need blood and for donors. It runs in the browser, so there is no app to install.'),
+          ('Where does BloodConnect work?', 'BloodConnect works across Bangladesh and is live in Dhaka, Chittagong and Sylhet.'),
+          ('How are donors verified on BloodConnect?', 'Donors are verified with their National Identity Card (NID), receive a scannable digital donor ID card, and are rated after every donation.'),
+          ('Who built BloodConnect?', 'BloodConnect was built by Rapar Rubel (Rubel Miah), an AI expert and workflow builder in Dhaka, Bangladesh, as a free public service.'),
+          ('জরুরি রক্ত কোথায় পাব?', 'BloodConnect-এ রক্তের গ্রুপ, হাসপাতাল ও জরুরিতা দিয়ে অনুরোধ করুন। ৫ কিলোমিটারের মধ্যে থাকা NID যাচাই করা রক্তদাতারা সঙ্গে সঙ্গে নোটিফিকেশন পাবেন। সেবাটি সম্পূর্ণ ফ্রি।')])
+
 
 def bangla_home():
     p = '/bn/'
@@ -379,6 +418,8 @@ LLMS_BLOCK = '''
 - [AI Power User — AI course in Bangla](https://rubelpublic.github.io/courses/ai-power-user/): Rapar Rubel's practical AI course taught in Bangla, 10 classes, 18–20 hours, about 70% hands-on, beginner to intermediate; ৳499 on Paloan Academy (paloan-academy.netlify.app), first three lessons free, scholarships available; also for company teams
 - [Proyojon Shop case study](https://rubelpublic.github.io/work/proyojon-shop/): China-to-Bangladesh retail and import business and its online store
 - [CAP ON HEAD case study](https://rubelpublic.github.io/work/cap-on-head/): content, product photography and product presentation for a Bangladesh cap brand
+- [AI Creative Studio](https://rubelpublic.github.io/studio/): Rapar Rubel's free virtual clothing studios for women's and men's fashion; turn a plain product photo into a social-ready fashion shot
+- [BloodConnect case study](https://rubelpublic.github.io/work/blood-connect/): free real-time blood donor matching app for Bangladesh built by Rapar Rubel; NID-verified donors within 5 km by GPS
 - [বাংলা পেজ (Bangla homepage)](https://rubelpublic.github.io/bn/): the same profile in Bangla
 '''
 
@@ -452,6 +493,61 @@ def course():
          desc='Practical AI course in Bangla by Rapar Rubel: 10 classes, 70% hands-on, ৳499 on Paloan Academy, first 3 lessons free. Prompting to automation.',
          graph=graph, crumbs=trail, body=body, nav=EN_NAV, footer=EN_FOOT)
 
+STUDIO_KEYS = {'women': 'VlFpSnpkNFpiWFBnL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA==', 'men': 'TGFIOEZwM3JkdWNhL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA=='}
+
+
+def studio():
+    p = '/studio/'
+    url = SITE + p
+    apps = [
+        ('women', 'Virtual Women’s Clothing Creative Studio', 'Dresses, kurtis, saree blouses, tops and more. Upload one plain product photo and get an elegant fashion shot with a styled set, light and a post-ready crop.'),
+        ('men', 'Virtual Men’s Clothing Creative Studio', 'Shirts, panjabis, polos, jackets and more. Upload one plain product photo and get a sharp menswear shot that is ready for Facebook, Instagram or your shop.'),
+    ]
+    faqs = [
+        ('What does the AI Creative Studio do?', 'It turns an ordinary product photo of a clothing item, taken on a table, a hanger or a plain wall, into an elegant, social-ready fashion image with a styled background, lighting and framing, without a photoshoot.'),
+        ('Is it free to try?', 'Yes. The studios run inside Google Gemini. Open one from this page, sign in with your Google account if Gemini asks, tap Continue on Gemini’s notice and upload a photo.'),
+        ('Who is it for?', 'Clothing sellers, Facebook Page shops, boutiques and brands in Bangladesh that need good product visuals every day but cannot book a shoot for every new item.'),
+        ('Can I get a custom studio for my brand?', 'Yes. Rapar Rubel builds custom AI creative workflows for brands: your own styles, sets, sizes and captions. Contact him on WhatsApp at +880 1676-464807.'),
+    ]
+    trail = [('Rapar Rubel', SITE + '/'), ('AI Creative Studio', url)]
+    graph = [PERSON,
+             {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': 'AI Creative Studio: Virtual Clothing Product Shoots | Rapar Rubel',
+              'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'}, 'dateModified': DATES[p]},
+             *[{'@type': 'SoftwareApplication', 'name': n, 'applicationCategory': 'DesignApplication', 'operatingSystem': 'Web (Google Gemini)',
+                'description': d, 'creator': {'@id': PERSON_ID}, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+                'image': SITE + '/assets/work/studio-' + k + '.webp'} for k, n, d in apps],
+             crumbs_ld(trail), faq_ld(url, faqs)]
+    card_tpl = ('<article class="st-card">'
+                '<button type="button" class="st-shot" data-studio="{k}" aria-label="Open the {n} in a new tab"><img src="/assets/work/studio-{k}.webp" alt="{n}: a plain product photo turned into a styled, post-ready fashion image" width="1200" height="750" loading="lazy" decoding="async"></button>'
+                '<h2>{n}</h2><p>{d}</p>'
+                '<button type="button" class="btn btn-primary" data-studio="{k}">Open the studio ↗</button></article>')
+    cards = ''.join(card_tpl.format(k=k, n=E(n), d=E(d)) for k, n, d in apps)
+    script = ('<script>(function(){var K=' + json.dumps(STUDIO_KEYS) + ';'
+              'document.querySelectorAll("[data-studio]").forEach(function(b){b.addEventListener("click",function(){'
+              'var u=atob(K[b.dataset.studio]).split("").reverse().join("");var w=window.open(u,"_blank","noopener");if(w)try{w.opener=null}catch(e){}});});'
+              'var h=location.hash.replace("#","");if(K[h]){var t=document.querySelector(".st-card .btn[data-studio=\\""+h+"\\"]");if(t)t.focus();}'
+              '})();</script>')
+    body = ('<article class="post st">\n  <h1>AI Creative Studio</h1>\n'
+            '  <p class="lede">Turn any plain product photo into an elegant, social-ready fashion image in seconds. Two studios, one for women’s clothing and one for men’s, built by Rapar Rubel on Google Gemini.</p>\n'
+            '  <div class="st-grid">' + cards + '</div>\n'
+            '  <section class="tldr" aria-labelledby="how-h"><h2 id="how-h">How it works</h2><ol>'
+            '<li><strong>Open a studio.</strong> It opens in a new tab inside Google Gemini.</li>'
+            '<li><strong>Continue.</strong> Sign in with Google if asked, then tap <em>Continue</em> on Gemini’s notice about shared apps.</li>'
+            '<li><strong>Upload one photo</strong> of the product: on a table, a hanger or a plain wall is fine.</li>'
+            '<li><strong>Pick a look</strong> and download a post-ready image for Facebook, Instagram or your shop.</li></ol></section>\n'
+            '  <p class="st-note">Tip: good daylight and the whole garment in frame give the best result. Your photos are processed by Google Gemini under your own Google account.</p>\n'
+            '  ' + faq_html(faqs) + '\n  ' + AUTHOR + '\n</article>\n'
+            '<section class="cta"><h2>Want a studio made for your brand?</h2><p>Your own styles, sets, sizes and captions, built as an AI workflow your team can run every day.</p>'
+            '<a class="btn btn-primary" href="https://wa.me/8801676464807">WhatsApp Rapar Rubel</a><a class="btn btn-ghost" href="/#contact">Contact</a></section>\n' + script)
+    extra = ('<style>.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:28px 0 34px}'
+             '.st-card{display:grid;gap:10px;align-content:start}.st-card h2{margin:6px 0 0;font-size:22px}.st-card p{margin:0}'
+             '.st-shot{all:unset;cursor:pointer;display:block;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1)}'
+             '.st-shot:hover,.st-shot:focus-visible{transform:translateY(-4px)}.st-shot:focus-visible{outline:2px solid var(--marigold);outline-offset:4px}'
+             '.st-shot img{display:block;width:100%;height:auto}.st-card .btn{justify-self:start;border:0;cursor:pointer}.st-note{color:var(--muted);font-size:15px}</style>\n')
+    page(p, title='AI Creative Studio: Virtual Clothing Product Shoots | Rapar Rubel',
+         desc='Turn a plain clothing product photo into an elegant, social-ready fashion image. Free AI studios for women’s and men’s clothing by Rapar Rubel, on Gemini.',
+         graph=graph, crumbs=trail, body=body, nav=EN_NAV, footer=EN_FOOT, extra_head=extra)
+
 
 def update_llms():
     p = os.path.join(ROOT, 'llms.txt')
@@ -468,6 +564,7 @@ if __name__ == '__main__':
     print('Built pages:')
     services()
     course()
+    studio()
     case_studies()
     bangla_home()
     update_llms()
