@@ -703,6 +703,7 @@
 #faq .rr-stop{right:12%;top:clamp(70px,10vh,120px)}
 #contact .rr-stop{right:12%;top:clamp(48px,8vh,90px)}
 @media (max-width:760px){#projects .rr-stop,#thoughts .rr-stop,#faq .rr-stop,#music .rr-stop,#contact .rr-stop{right:10%;left:auto;top:40px}#course .rr-stop{right:10%;top:70px}#portrait .rr-stop{left:16%;top:12%}#manifesto .rr-stop{right:14%;top:12%}#services .rr-stop,#approach .rr-stop{right:12%;top:64px}#paloan .rr-stop{right:12%;top:28px}}
+@media (max-width:760px){.vo-stage .rr-stop{left:50%;top:50%;right:auto}}
 
 /* motion polish (60fps + accessible-animation + micro-interaction skills) */
 .anim-off *,.anim-off::before,.anim-off::after{animation-play-state:paused!important}
@@ -798,6 +799,38 @@
 .still .hx-cap{display:none}
 @media (prefers-reduced-motion:reduce){.hx-plate,.hx-subject{transition:none}}
 .sh-meta .st-open{color:var(--marigold);white-space:nowrap}
+
+/* ---------- Voice agent: call my AI ---------- */
+.voice-sec{position:relative;padding:clamp(40px,8vh,100px) var(--gut);max-width:1320px;margin-inline:auto}
+.vo{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,72px);align-items:center;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,56px);background:radial-gradient(90% 120% at 100% 50%,color-mix(in srgb,var(--marigold) 13%,transparent),transparent 60%),var(--ink-2);overflow:hidden}
+.vo-eye{display:flex;align-items:center;gap:10px;color:var(--marigold);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+.vo-dot{width:8px;height:8px;border-radius:50%;background:var(--marigold);box-shadow:0 0 0 0 var(--marigold)}
+.vo.live .vo-dot{background:#E5484D;animation:vo-ping 1.4s ease-out infinite}
+@keyframes vo-ping{0%{box-shadow:0 0 0 0 rgba(229,72,77,.6)}100%{box-shadow:0 0 0 10px rgba(229,72,77,0)}}
+.vo h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.2vw,72px);line-height:.98;letter-spacing:-.02em;margin:0 0 18px}
+.vo h2 em{font-style:normal;color:var(--marigold);display:inline-block}
+.vo-copy>p{max-width:56ch;color:color-mix(in srgb,var(--paper) 82%,transparent)}
+.vo-ctl{display:flex;align-items:center;gap:16px;margin-top:22px}
+.vo-call{padding:15px 24px;font-size:15px}
+.vo.live .vo-call{background:#E5484D;box-shadow:0 8px 24px -10px #E5484D;color:#fff}
+.vo.live .vo-call svg{transform:rotate(135deg)}
+.vo-call svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.vo-time{font-size:13px;color:var(--muted);opacity:0;transition:opacity .3s}
+.vo.live .vo-time{opacity:1}
+.vo-note{font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
+.vo-note a{color:var(--marigold)}
+.vo-stage{position:relative;margin:0;aspect-ratio:1;width:min(100%,520px);justify-self:center;display:grid;place-items:center}
+.vo-cv{position:absolute;inset:0;width:100%;height:100%}
+.vo-stage .rr-stop{left:50%;top:50%}
+.vo-badge{position:relative;width:clamp(110px,10vw,160px);height:auto;aspect-ratio:1;transform:scale(var(--vs,1));transition:transform .08s linear;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
+.vo-state{position:absolute;left:0;right:0;top:calc(50% + clamp(110px,10vw,160px)/2 + 18%);text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0}
+.vo-sub{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:min(118%,560px);text-align:center;pointer-events:none}
+.vo-line{display:inline;padding:.18em .5em;line-height:1.75;font:500 clamp(14px,1.25vw,17px)/1.75 var(--body);color:#F4EBDC;background:rgba(0,0,0,.72);-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px;transition:opacity .25s}
+.vo-line.you{color:#BFD3D0;font-style:italic}
+.vo-line:empty{display:none}
+@media (max-width:900px){.vo{grid-template-columns:1fr}.vo-stage{width:min(100%,400px);order:-1}}
+@media (max-width:760px){.vo-badge{width:64px}.vo-state{top:calc(50% + 32px + 16%)}.vo-sub{width:100%;bottom:-8px}.vo-ctl{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.vo.live .vo-dot{animation:none}.vo-badge{transition:none}}
 /* ---------- Lab: hand-controlled particles ---------- */
 .hand-lab .hl-lede{margin:0;color:var(--muted);max-width:64ch;font-size:clamp(16px,1.3vw,19px)}
 .hl-stage{position:relative;height:min(68vh,600px);min-height:360px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#05080a;isolation:isolate}
@@ -1370,7 +1403,7 @@ img,svg,video{max-width:100%}
 
 /* perf: pause looping animations while off screen; static grain on phones */
 .paused,.paused *{animation-play-state:paused!important}
-.services,.approach,.project-index,.faq,.contact,.paloan-sec{content-visibility:auto;contain-intrinsic-size:auto 1000px}
+.services,.approach,.project-index,.faq,.contact,.paloan-sec,.voice-sec{content-visibility:auto;contain-intrinsic-size:auto 1000px}
 .flat .panel{content-visibility:auto;contain-intrinsic-size:auto 820px}
 
 @media (max-width:760px){.grain{animation:none}}
@@ -1593,6 +1626,30 @@ img,svg,video{max-width:100%}
         <p class="pa-note">A guide version of Paloan lives on this site. Ask it anything about my work, or read <a href="/thoughts/why-i-built-paloan-personal-ai-agent/">what Paloan is and why I’m building it</a>.</p>
         <button type="button" class="btn btn-primary" data-open-paloan>Ask Paloan →</button>
       </div>
+    </div>
+  </section>
+
+
+  <section class="voice-sec" id="voice" data-scene="Voice">
+    <div class="vo reveal">
+      <div class="vo-copy">
+        <p class="mono vo-eye"><span class="vo-dot" aria-hidden="true"></span>Live voice agent · বাংলা + English</p>
+        <h2>Don’t just read about me. <em>Call me.</em></h2>
+        <p>This is my AI voice agent, built on ElevenLabs. It speaks Bangla and English in real time, knows my ventures (Myook, Cha Khaben?, Proyojon, Odotrmg) and talks about marketing the way I do. Press call, allow the microphone and just talk.</p>
+        <ul class="chips"><li>Real-time voice</li><li>Bangla + English</li><li>ElevenLabs Agents</li><li>Built by me</li></ul>
+        <div class="vo-ctl">
+          <button type="button" class="btn btn-primary vo-call" data-vo-call aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Start a call</span></button>
+          <span class="vo-time mono" aria-hidden="true">00:00</span>
+        </div>
+        <p class="vo-note mono">Uses your microphone. The call runs on ElevenLabs. Headphones work best.</p>
+      </div>
+      <figure class="vo-stage">
+        <canvas class="vo-cv" aria-hidden="true"></canvas>
+        <i class="rr-stop" data-stop="voice" aria-hidden="true"></i>
+        <svg class="vo-badge rr-badge" viewBox="0 0 200 200" aria-hidden="true"><use href="#rr-badge"/></svg>
+        <p class="vo-state mono" role="status">Tap call to talk</p>
+        <figcaption class="vo-sub" aria-live="polite"><span class="vo-line">“Hello, Assalamu alaikum.”</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -2362,6 +2419,74 @@ img,svg,video{max-width:100%}
   (function(){var K={"women":"VlFpSnpkNFpiWFBnL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA==","men":"TGFIOEZwM3JkdWNhL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA=="};
     document.addEventListener('click',function(e){var a=e.target.closest('[data-studio]');if(!a||!K[a.dataset.studio]||e.ctrlKey||e.metaKey||e.shiftKey)return;
       e.preventDefault();var u=atob(K[a.dataset.studio]).split('').reverse().join('');var w=window.open(u,'_blank','noopener');if(w)try{w.opener=null}catch(_){}});})();
+
+  // Voice agent: a live call with my ElevenLabs agent. The SDK loads only when someone presses call.
+  (function(){
+    var root=document.querySelector('.vo'); if(!root) return;
+    var AGENT='agent_2501k8pkk04gfjrbc2wfasens6fr', SDK='https://esm.sh/@elevenlabs/client@1.39.1';
+    var FALLBACK='https://elevenlabs.io/app/talk-to?agent_id='+AGENT;
+    var btn=root.querySelector('[data-vo-call]'), label=btn.querySelector('span'), stateEl=root.querySelector('.vo-state'),
+        line=root.querySelector('.vo-line'), timeEl=root.querySelector('.vo-time'), badge=root.querySelector('.vo-badge'),
+        cv=root.querySelector('.vo-cv'), ctx=cv.getContext('2d');
+    var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var heard=false, conv=null, mode='idle', t0=0, tick=0, raf=0, inView=false, N=84, bars=new Float32Array(N), last=0;
+    function setState(s,txt){mode=s;stateEl.textContent=txt;root.classList.toggle('live',s==='listening'||s==='speaking'||s==='connecting');
+      btn.setAttribute('aria-pressed',String(s!=='idle'));label.textContent=s==='idle'?'Start a call':(s==='connecting'?'Connecting…':'End call');loop();}
+    function say(text,you){line.textContent=text;line.classList.toggle('you',!!you);}
+    function fmt(s){s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+    function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);draw(performance.now(),true);}
+    function col(v){return getComputedStyle(root).getPropertyValue(v).trim()||'#F0A830';}
+    function draw(now,force){
+      var W=cv.width,H=cv.height,cx=W/2,cy=H/2,br=badge.getBoundingClientRect().width*(W/cv.getBoundingClientRect().width||1)/2;
+      var r0=br+W*.035, maxL=Math.min(W,H)/2-r0-W*.02, s=now/1000, src=null, vin=0;
+      if(conv&&mode==='speaking'){try{src=conv.getOutputByteFrequencyData()}catch(_){}}
+      if(conv&&mode==='listening'){try{vin=conv.getInputVolume()}catch(_){}}
+      var loud=0;
+      for(var i=0;i<N;i++){
+        var k=i<N/2?i:N-1-i, target;
+        if(src&&src.length){var bin=Math.floor(4+k/(N/2)*Math.min(96,src.length-5));target=Math.pow(src[bin]/255,1.4);}
+        else if(mode==='listening'){target=.05+Math.min(1,vin*2.2)*(.45+.55*Math.abs(Math.sin(i*1.7+s*6)));}
+        else if(mode==='connecting'){var a=((i/N)-s*.8)%1;a=a<0?a+1:a;target=.04+.5*Math.pow(1-a,6);}
+        else{target=calm?.08:.06+.05*(1+Math.sin(s*1.3+i*.3))*(1+Math.sin(s*.7-i*.11));}
+        bars[i]+=(target-bars[i])*(force?1:.28); loud+=bars[i];
+      }
+      loud/=N;
+      ctx.clearRect(0,0,W,H);
+      var hot=mode==='speaking', c=hot?col('--marigold'):col('--paper');
+      ctx.lineCap='round';ctx.lineWidth=Math.max(2,W*.0085);ctx.strokeStyle=c;
+      for(var j=0;j<N;j++){var ang=j/N*Math.PI*2-Math.PI/2,L=W*.012+bars[j]*maxL,cs=Math.cos(ang),sn=Math.sin(ang);
+        ctx.globalAlpha=.35+.65*Math.min(1,bars[j]*2.2);
+        ctx.beginPath();ctx.moveTo(cx+cs*r0,cy+sn*r0);ctx.lineTo(cx+cs*(r0+L),cy+sn*(r0+L));ctx.stroke();}
+      ctx.globalAlpha=.18;ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r0+maxL+W*.012,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+      if(!calm) badge.style.setProperty('--vs',(1+(mode==='speaking'||mode==='listening'?loud*.35:0)).toFixed(3));
+      if(mode!=='idle'&&t0){var sec=(now-t0)/1000;if(Math.floor(sec)!==tick){tick=Math.floor(sec);timeEl.textContent=fmt(sec);}}
+    }
+    function frame(now){raf=0;if(!inView&&mode==='idle')return;draw(now);if(calm&&mode==='idle')return;raf=requestAnimationFrame(frame);}
+    function loop(){if(!raf)raf=requestAnimationFrame(frame);}
+    new IntersectionObserver(function(e){inView=e[0].isIntersecting;if(inView){size();loop();}},{rootMargin:'100px'}).observe(cv);
+    addEventListener('resize',function(){if(inView)size();},{passive:true});
+    async function start(){
+      heard=false;setState('connecting','Connecting…');say('');
+      try{
+        var stream=await navigator.mediaDevices.getUserMedia({audio:true});stream.getTracks().forEach(function(x){x.stop()});
+      }catch(e){setState('idle','Microphone blocked');say('Allow the microphone in your browser to talk, then press call again.');return;}
+      try{
+        var mod=await import(SDK);
+        conv=await mod.Conversation.startSession({agentId:AGENT,
+          onConnect:function(){t0=performance.now();tick=-1;setState('listening','Listening');},
+          onDisconnect:function(d){conv=null;t0=0;if(d&&d.reason!=='user'&&!heard){busy();return;}setState('idle','Call ended');},
+          onModeChange:function(m){if(!conv)return;setState(m.mode==='speaking'?'speaking':'listening',m.mode==='speaking'?'Speaking':'Listening');},
+          onMessage:function(m){if(m&&m.message){heard=true;}if(m&&m.message)say(m.message,m.role==='user'||m.source==='user');},
+          onError:function(m,x){console.warn('voice agent',m,x||'');}
+        });
+      }catch(e){conv=null;busy();}
+    }
+    function busy(){setState('idle','Line busy');line.textContent='My voice agent is busy right now. ';line.classList.remove('you');
+      var a=document.createElement('a');a.href=FALLBACK;a.target='_blank';a.rel='noopener';a.textContent='Try it on ElevenLabs ↗';a.style.color='inherit';line.appendChild(a);}
+    async function stop(){var c=conv;conv=null;if(c){try{await c.endSession()}catch(_){}}t0=0;setState('idle','Call ended');}
+    btn.addEventListener('click',function(){if(mode==='idle')start();else if(mode!=='connecting')stop();});
+    addEventListener('pagehide',function(){if(conv)try{conv.endSession()}catch(_){}});
+  })();
   const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+/<>=';
   function decode(el){
     const final=el.textContent;if(root.classList.contains('still'))return;
