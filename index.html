@@ -1808,7 +1808,7 @@ img,svg,video{max-width:100%}
     <div class="sh-stick">
       <div class="sh-track">
         <div class="sh-intro"><p class="mono" data-scramble>Already shipped</p><h2 id="shipped-h">Live and<br>working.</h2>
-          <p>Eight things I built that you can open right now, and what each one does.</p><p class="mono sh-hint">Scroll <span>→</span></p></div>
+          <p>Twelve things I built that you can open right now, and what each one does.</p><p class="mono sh-hint">Scroll <span>→</span></p></div>
       <article class="sh-card">
         <a class="sh-shot" href="https://proyojon.shop/" target="_blank" rel="noopener" aria-label="Proyojon Shop">
           <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">proyojon.shop</b></span>
@@ -1835,6 +1835,15 @@ img,svg,video{max-width:100%}
           <span class="stamp" aria-hidden="true">TRY IT.</span>
         </a>
         <div class="sh-meta"><h3><a href="/studio/#men" data-studio="men">Virtual Men’s Clothing Creative Studio</a></h3><p class="mono">AI tool · Menswear · Product photos</p><p>Upload a shirt, panjabi or jacket photo and get a sharp, post-ready menswear image for Facebook, Instagram or your shop. <a class="st-open" href="/studio/#men" data-studio="men">Open the studio ↗</a></p></div>
+      </article>
+      <article class="sh-card">
+        <a class="sh-shot" href="#shipped" data-studio="chef" aria-label="Open DeshiChef AI in a new tab">
+          <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">DeshiChef AI</b></span>
+          <img class="sh-desk" src="assets/work/deshichef.webp" alt="DeshiChef AI: ingredients from your kitchen turned into a Bangladeshi recipe, step by step in Bangla" width="1200" height="750" loading="lazy" decoding="async">
+          <img class="sh-phone" src="assets/work/deshichef-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
+          <span class="stamp" aria-hidden="true">TRY IT.</span>
+        </a>
+        <div class="sh-meta"><h3><a href="#shipped" data-studio="chef">DeshiChef AI</a></h3><p class="mono">AI app · Food · Bangla recipes</p><p>Tell it what’s in your kitchen and get a deshi recipe you can cook tonight, step by step in Bangla. <a class="st-open" href="#shipped" data-studio="chef">Open the app ↗</a></p></div>
       </article>
       <article class="sh-card">
         <a class="sh-shot" href="https://blood-connect-d3289.web.app/" target="_blank" rel="noopener" aria-label="BloodConnect">
@@ -1930,6 +1939,7 @@ img,svg,video{max-width:100%}
       <article class="reveal project-card" data-cat="ai content commerce"><span class="num mono">11 · AI tool · women’s fashion</span><h3>Virtual Women’s Clothing Creative Studio</h3><p>Turns a plain product photo into an elegant, social-ready fashion image: styled set, light and a post-ready crop.</p><p class="mini mono">Gemini app · AI image workflow · fashion commerce</p><a class="go" href="/studio/#women" data-studio="women">Open the studio ↗</a></article>
       <article class="reveal project-card" data-cat="ai content commerce"><span class="num mono">12 · AI tool · men’s fashion</span><h3>Virtual Men’s Clothing Creative Studio</h3><p>Shirts, panjabis and jackets from a plain photo to a sharp menswear shot, ready to post.</p><p class="mini mono">Gemini app · AI image workflow · menswear</p><a class="go" href="/studio/#men" data-studio="men">Open the studio ↗</a></article>
       <article class="reveal project-card" data-cat="web"><span class="num mono">13 · Public service · blood donation</span><h3>BloodConnect</h3><p>Free, real-time blood donor matching for Bangladesh: NID-verified donors within 5 km, alerted by GPS. “Give 1, Take 2.”</p><p class="mini mono">Web app · GPS matching · open for everyone</p><a class="go" href="/work/blood-connect/">Case study →</a> <a class="go" href="https://blood-connect-d3289.web.app/" target="_blank" rel="noopener">Find a donor ↗</a></article>
+      <article class="reveal project-card" data-cat="ai content"><span class="num mono">14 · AI app · food</span><h3>DeshiChef AI</h3><p>An AI kitchen helper for Bangladeshi home cooking: tell it what you have, get a deshi recipe step by step in Bangla.</p><p class="mini mono">Gemini app · free to try</p><a class="go" href="#shipped" data-studio="chef">Open the app ↗</a></article>
     </div>
   </section>
 
@@ -2416,7 +2426,7 @@ img,svg,video{max-width:100%}
   // ---- decode effect: section labels scramble, then lock into the real text ----
 
   // AI Creative Studio: open the Gemini app in a new tab (its address is never printed in the page)
-  (function(){var K={"women":"VlFpSnpkNFpiWFBnL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA==","men":"TGFIOEZwM3JkdWNhL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA=="};
+  (function(){var K={"women":"VlFpSnpkNFpiWFBnL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA==","men":"TGFIOEZwM3JkdWNhL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA==","chef":"dGU2SUU4NUZkRmdjL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA=="};
     document.addEventListener('click',function(e){var a=e.target.closest('[data-studio]');if(!a||!K[a.dataset.studio]||e.ctrlKey||e.metaKey||e.shiftKey)return;
       e.preventDefault();var u=atob(K[a.dataset.studio]).split('').reverse().join('');var w=window.open(u,'_blank','noopener');if(w)try{w.opener=null}catch(_){}});})();
 
