@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The World I Build: a scroll flight through Rapar Rubel's work</title>
-<meta name="description" content="Scroll to fly through the five places behind Rapar Rubel's work in Bangladesh: the creator desk, the Myook clothing studio, the Cha Khaben? tea stall, Proyojon Abashon by the lake and Proyojon Vromon on the river.">
+<title>The World I Build: a scroll flight through everything Rapar Rubel makes</title>
+<meta name="description" content="Scroll to fly through the miniature world behind Rapar Rubel's work in Bangladesh: Paloan, Myook and the AI clothing studios, Cha Khaben?, Proyojon Abashon, Proyojon Vromon, DeshiChef AI, Proyojon.shop, CAP ON HEAD, BloodConnect, MimAI, the 3D City and the hand-tracking lab.">
 <meta name="author" content="Rapar Rubel (Rubel Miah)">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://rubelpublic.github.io/world/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rapar Rubel">
 <meta property="og:title" content="The World I Build | Rapar Rubel">
-<meta property="og:description" content="A scroll-driven flight through five miniature worlds: a creator desk, a clothing studio, a tea stall, a lakeside land project and a river trip.">
+<meta property="og:description" content="One continuous scroll flight through every project and brand Rapar Rubel has built.">
 <meta property="og:url" content="https://rubelpublic.github.io/world/">
 <meta property="og:image" content="https://rubelpublic.github.io/assets/world/s1.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,6 +22,7 @@
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" as="fetch" href="/assets/world/frames.json" crossorigin>
 <link rel="preload" as="image" href="/assets/world/s1.webp" media="(min-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="/assets/world/s1-m.webp" media="(max-aspect-ratio: 1/1)">
 <style>
@@ -35,72 +36,69 @@ a{color:inherit}
 .skip{position:absolute;left:-999px;top:8px;background:var(--marigold);color:#1A1405;padding:8px 12px;z-index:50}
 .skip:focus{left:8px}
 
-/* Stage: fixed film behind the scroll */
-.stage{position:fixed;inset:0;overflow:hidden;background:var(--ink)}
-.stage video,.stage .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stage .still{opacity:0;transition:opacity .45s ease;will-change:opacity}
+/* Stage: one canvas for the flight, one stack of sharp stills for the stops. Nothing here repaints except the canvas. */
+.stage{position:fixed;inset:0;overflow:hidden;background:var(--ink);contain:strict}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}
 .stage .still.on{opacity:1}
-.stage video{transform:scale(var(--zoom,1.04));transition:transform .2s linear}
 .scrim{position:absolute;inset:0;pointer-events:none;background:
  linear-gradient(90deg,rgba(13,27,30,.78) 0%,rgba(13,27,30,.35) 38%,rgba(13,27,30,0) 62%),
- linear-gradient(0deg,rgba(13,27,30,.7) 0%,rgba(13,27,30,0) 40%),
- radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%)}
-.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
- animation:grain 1s steps(4) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-5%)}75%{transform:translate(-2%,-2%)}}
+ linear-gradient(0deg,rgba(13,27,30,.7) 0%,rgba(13,27,30,0) 40%)}
+/* Static film grain: a fixed texture, no animation, no blend mode, so it costs nothing per frame */
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* Top bar */
 .bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px var(--gut);pointer-events:none}
-.bar a,.bar button{pointer-events:auto}
+.bar a{pointer-events:auto}
 .home{font-family:var(--display);font-size:18px;text-decoration:none;display:inline-flex;gap:10px;align-items:center}
 .home span{opacity:.6;transition:transform .3s}
 .home:hover span{transform:translateX(-4px);opacity:1}
-.load{color:var(--muted)}
+.load{color:var(--muted);display:flex;align-items:center;gap:10px}
+.load i{display:block;width:64px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.load i b{position:absolute;inset:0;background:var(--marigold);transform-origin:left;transform:scaleX(var(--l,0));transition:transform .2s}
+.load.done{opacity:0;transition:opacity .6s 1s}
 
-/* Route rail: the signature. Five stops on a hand-drawn path, the dot rides your scroll */
-.rail{position:fixed;right:var(--gut);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:22px;align-items:flex-end}
-.rail::before{content:"";position:absolute;right:5px;top:6px;bottom:6px;width:1px;background:var(--line)}
-.rail .fill{position:absolute;right:5px;top:6px;width:1px;height:calc((100% - 12px) * var(--p,0));background:var(--marigold);transform-origin:top}
+.rail{position:fixed;right:var(--gut);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:16px;align-items:flex-end;transition:opacity .4s}
 .rail.gone{opacity:0;pointer-events:none}
-.rail{transition:opacity .4s}
+.rail::before{content:"";position:absolute;right:5px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.rail .fill{position:absolute;right:5px;top:6px;width:1px;height:calc(100% - 12px);background:var(--marigold);transform-origin:top;transform:scaleY(var(--p,0))}
 .rail button{position:relative;display:flex;gap:12px;align-items:center;background:none;border:0;color:var(--muted);cursor:pointer;padding:0;font:inherit}
+.rail button[hidden]{display:none}
 .rail button i{width:11px;height:11px;border-radius:50%;border:1px solid var(--muted);background:var(--ink);transition:.3s}
 .rail button b{font-weight:400;opacity:0;transform:translateX(6px);transition:.3s;white-space:nowrap}
 .rail button:hover b,.rail button:focus-visible b,.rail button.on b{opacity:1;transform:none}
 .rail button.on{color:var(--paper)}
 .rail button.on i{background:var(--marigold);border-color:var(--marigold);box-shadow:0 0 0 5px rgba(240,168,48,.18)}
 
-/* Chapters: text panels pinned over the film */
-.chap{position:fixed;left:var(--gut);bottom:max(9vh,64px);z-index:10;width:min(500px,calc(100vw - var(--gut)*2 - 40px));opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .5s ease,transform .7s cubic-bezier(.16,1,.3,1),visibility 0s .5s}
-.chap.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .7s cubic-bezier(.16,1,.3,1),visibility 0s}
+.chap{position:fixed;left:var(--gut);bottom:max(9vh,64px);z-index:10;width:min(520px,calc(100vw - var(--gut)*2 - 40px));opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s ease,transform .6s cubic-bezier(.16,1,.3,1),visibility 0s .45s}
+.chap.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.16,1,.3,1),visibility 0s}
 .chap .eb{color:var(--marigold);margin-bottom:14px;display:block}
-.chap h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,5.4vw,72px);line-height:.98;letter-spacing:-.02em;margin-bottom:16px;text-wrap:balance}
-.chap p{font-size:clamp(15px,1.25vw,18px);line-height:1.55;color:rgba(237,230,216,.86);max-width:44ch;text-wrap:pretty}
-.chap .tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.chap .tags li{list-style:none;border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:var(--muted);background:rgba(13,27,30,.35);backdrop-filter:blur(6px)}
-.chap .go{display:inline-flex;gap:10px;align-items:center;margin-top:22px;padding:12px 18px;border-radius:99px;background:var(--marigold);color:#1A1405;text-decoration:none;font-weight:500;transition:transform .25s,background .25s}
-.chap .go:hover{background:#F4B54A;transform:translateY(-2px)}
+.chap h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,5.2vw,70px);line-height:.98;letter-spacing:-.02em;margin-bottom:16px;text-wrap:balance}
+.chap p{font-size:clamp(15px,1.2vw,18px);line-height:1.55;color:rgba(237,230,216,.88);max-width:46ch;text-wrap:pretty}
+.chap .tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.chap .tags li{list-style:none;border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:var(--paper);background:rgba(13,27,30,.55)}
+.chap .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chap .go{display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border-radius:99px;background:var(--marigold);color:#1A1405;text-decoration:none;font-weight:500;transition:transform .25s,background .25s}
+.chap .go.ghost{background:rgba(13,27,30,.55);color:var(--paper);border:1px solid var(--line)}
+.chap .go:hover{transform:translateY(-2px)}
 .chap .go:focus-visible,.rail button:focus-visible,.home:focus-visible,.end a:focus-visible{outline:2px solid var(--marigold);outline-offset:4px}
 
-/* Intro + hint */
-.intro{position:fixed;left:var(--gut);top:22vh;z-index:10;max-width:760px;transition:opacity .5s,transform .6s}
+.intro{position:fixed;left:var(--gut);top:22vh;z-index:10;max-width:780px;transition:opacity .5s,transform .6s}
 .intro.off{opacity:0;transform:translateY(-20px);pointer-events:none}
 .intro h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,8.2vw,120px);line-height:.92;letter-spacing:-.03em}
 .intro h1 em{font-style:normal;color:var(--marigold)}
-.intro p{margin-top:18px;color:rgba(237,230,216,.8);max-width:40ch;font-size:clamp(15px,1.3vw,19px);line-height:1.5}
+.intro p{margin-top:18px;color:rgba(237,230,216,.85);max-width:42ch;font-size:clamp(15px,1.3vw,19px);line-height:1.5}
 .hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:10;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .4s}
 .hint i{width:1px;height:38px;background:linear-gradient(var(--marigold),transparent);animation:drop 1.6s ease-in-out infinite;transform-origin:top}
 @keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 .hint.off{opacity:0}
+.hint.off i{animation:none}
 
-/* Scroll track and the ending */
-.track{position:relative;height:calc(100vh + 4 * 150vh)}
-.track .stop{position:absolute;left:0;width:1px;height:1px}
+.track{position:relative;height:calc(100vh + 4 * 140vh)}
 .end{position:relative;z-index:15;background:var(--ink);padding:18vh var(--gut) 10vh;border-top:1px solid var(--line)}
-.end h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,104px);line-height:.95;letter-spacing:-.03em;max-width:14ch}
+.end h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,104px);line-height:.95;letter-spacing:-.03em;max-width:14ch;margin-top:16px}
 .end h2 em{font-style:normal;color:var(--marigold)}
-.end p{margin-top:20px;color:rgba(237,230,216,.8);max-width:48ch;line-height:1.55;font-size:18px}
+.end p{margin-top:20px;color:rgba(237,230,216,.85);max-width:48ch;line-height:1.55;font-size:18px}
 .end .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .end .row a{padding:13px 20px;border-radius:99px;border:1px solid var(--line);text-decoration:none;transition:.25s}
 .end .row a:first-child{background:var(--marigold);color:#1A1405;border-color:var(--marigold)}
@@ -108,22 +106,23 @@ a{color:inherit}
 .end small{display:block;margin-top:12vh;color:var(--muted)}
 
 @media (max-width:760px){
- .rail{top:auto;bottom:auto;top:76px;right:var(--gut);transform:none;flex-direction:row;gap:14px}
+ .rail{top:70px;right:var(--gut);transform:none;flex-direction:row;gap:10px}
  .rail::before{left:6px;right:6px;top:5px;bottom:auto;width:auto;height:1px}
- .rail .fill{left:6px;right:auto;top:5px;height:1px;width:calc((100% - 12px) * var(--p,0))}
+ .rail .fill{left:6px;right:auto;top:5px;width:calc(100% - 12px);height:1px;transform-origin:left;transform:scaleX(var(--p,0))}
  .rail button b{display:none}
- .chap{bottom:max(7vh,40px)}
- .scrim{background:linear-gradient(0deg,rgba(13,27,30,.9) 0%,rgba(13,27,30,.5) 42%,rgba(13,27,30,0) 68%),linear-gradient(180deg,rgba(13,27,30,.55) 0%,rgba(13,27,30,0) 22%)}
- .intro{top:auto;bottom:20vh}
+ .rail button i{width:9px;height:9px}
+ .chap{bottom:max(6vh,36px)}
+ .chap .tags{display:none}
+ .scrim{background:linear-gradient(0deg,rgba(13,27,30,.92) 0%,rgba(13,27,30,.55) 45%,rgba(13,27,30,0) 70%),linear-gradient(180deg,rgba(13,27,30,.55) 0%,rgba(13,27,30,0) 22%)}
+ .intro{top:auto;bottom:22vh}
 }
 
-/* Reduced motion: no scrubbing, a calm stack of stills */
 @media (prefers-reduced-motion: reduce){
- .stage video,.grain,.hint,.rail,.track{display:none}
- .stage{position:relative;height:auto;inset:auto}
- .stage .still{position:relative;opacity:1;height:100vh}
- .intro,.chap{position:relative;inset:auto;opacity:1;visibility:visible;transform:none;padding:12vh var(--gut);width:auto;max-width:640px}
- .stage .scrim{display:none}
+ .stage canvas,.hint,.rail,.track{display:none}
+ .stage{position:relative;inset:auto;contain:none;height:auto}
+ .stage .still,.stage .scrim,.stage .grain{display:none}
+ .rm{display:block;width:100%;height:70vh;object-fit:cover}
+ .intro,.chap{position:relative;inset:auto;opacity:1;visibility:visible;transform:none;padding:8vh var(--gut) 12vh;width:auto;max-width:680px}
 }
 </style>
 </head>
@@ -131,84 +130,117 @@ a{color:inherit}
 <a class="skip" href="#end">Skip the flight</a>
 
 <div class="stage" aria-hidden="true">
-  <video id="film" muted playsinline preload="auto" disablepictureinpicture></video>
-  <img class="still on" id="still" alt="" src="/assets/world/s1.webp" decoding="async" fetchpriority="high">
+  <canvas id="cv"></canvas>
+  <div id="stills"></div>
   <div class="scrim"></div>
   <div class="grain"></div>
 </div>
 
 <header class="bar">
   <a class="home" href="/"><span>←</span> Rapar Rubel</a>
-  <span class="load mono" id="load" aria-live="polite">Loading the flight…</span>
+  <span class="load mono" id="load" aria-hidden="true"><i><b></b></i><span>Loading</span></span>
 </header>
 
-<nav class="rail" id="rail" aria-label="Chapters">
-  <span class="fill"></span>
-  <button type="button" data-i="0"><b class="mono">The desk</b><i></i></button>
-  <button type="button" data-i="1"><b class="mono">The studio</b><i></i></button>
-  <button type="button" data-i="2"><b class="mono">The tea stall</b><i></i></button>
-  <button type="button" data-i="3"><b class="mono">The land</b><i></i></button>
-  <button type="button" data-i="4"><b class="mono">The river</b><i></i></button>
-</nav>
+<nav class="rail" id="rail" aria-label="Chapters"><span class="fill"></span></nav>
 
 <main id="main">
   <section class="intro" id="intro">
     <h1>The world <em>I build</em>.</h1>
-    <p>Five small places in Bangladesh, one continuous flight. Scroll to fly from my desk to the river.</p>
+    <p>Every brand, app and experiment I’ve made, as one small Bangladesh you can fly through. Scroll to start at my desk.</p>
   </section>
 
-  <article class="chap" data-i="0">
+  <article class="chap" data-label="The desk">
     <span class="eb mono">01 · The desk</span>
     <h2>Where every project starts.</h2>
-    <p>A desk in Dhaka with a camera, two screens and too many plants. Websites, AI apps, content and campaigns get built here.</p>
-    <ul class="tags mono"><li>Web</li><li>AI apps</li><li>Content</li></ul>
-    <a class="go" href="/#projects">See what I built <span aria-hidden="true">→</span></a>
+    <p>A desk in Dhaka with two screens and a camera. Paloan, my personal AI agent, lives here, along with the character and prompt systems I use to keep AI video consistent.</p>
+    <ul class="tags mono"><li>Paloan AI agent</li><li>AI video systems</li><li>Content</li></ul>
+    <div class="links"><a class="go" href="/#paloan">Ask Paloan <span aria-hidden="true">→</span></a></div>
   </article>
 
-  <article class="chap" data-i="1">
+  <article class="chap" data-label="The studio">
     <span class="eb mono">02 · The clothing studio</span>
-    <h2>Product shoots, without the shoot.</h2>
-    <p>Myook and other fashion brands need fresh product photos every week. I build AI studios that turn one plain photo into a post-ready fashion image.</p>
-    <ul class="tags mono"><li>Myook</li><li>AI product photos</li></ul>
-    <a class="go" href="/studio/">Try the clothing studios <span aria-hidden="true">→</span></a>
+    <h2>Myook, and shoots without the shoot.</h2>
+    <p>Myook is the clothing brand I founded. For it and for brands like The AB Wardrobe, I built AI studios that turn one plain product photo into a post-ready fashion image, for women’s and men’s wear.</p>
+    <ul class="tags mono"><li>Myook</li><li>Women’s studio</li><li>Men’s studio</li></ul>
+    <div class="links"><a class="go" href="/studio/">Try the AI studios <span aria-hidden="true">→</span></a><a class="go ghost" href="https://www.facebook.com/myookclothing" target="_blank" rel="noopener">Myook ↗</a></div>
   </article>
 
-  <article class="chap" data-i="2">
+  <article class="chap" data-label="The tea stall">
     <span class="eb mono">03 · The tea stall</span>
     <h2>Cha Khaben?</h2>
-    <p>Bangladesh's oldest question, asked from a roadside stall. My tea brand is about the cup, the bench and the conversation that happens around it.</p>
-    <ul class="tags mono"><li>Tea brand</li><li>Dhaka street culture</li></ul>
-    <a class="go" href="/#brands">Meet the brands <span aria-hidden="true">→</span></a>
+    <p>Bangladesh’s oldest question, asked from a roadside stall. My tea brand is about the cup, the bench and the conversation that happens around it.</p>
+    <ul class="tags mono"><li>Tea brand</li><li>Street culture</li></ul>
+    <div class="links"><a class="go" href="/#brands">Meet the brands <span aria-hidden="true">→</span></a></div>
   </article>
 
-  <article class="chap" data-i="3">
+  <article class="chap" data-label="The land">
     <span class="eb mono">04 · The land</span>
-    <h2>Proyojon Abashon.</h2>
-    <p>Land share and property management for Dhaka, with a buyer-awareness series on deeds, DAP and home loans so people buy with clear eyes.</p>
-    <ul class="tags mono"><li>Land share</li><li>Property</li><li>Buyer awareness</li></ul>
-    <a class="go" href="https://proyojonabashon.com" target="_blank" rel="noopener">proyojonabashon.com <span aria-hidden="true">↗</span></a>
+    <h2>Proyojon Abashon & Green Vista.</h2>
+    <p>Land share and property management for Dhaka, including the G+9 lake-view Green Vista project, with a buyer-awareness series on deeds, DAP and home loans.</p>
+    <ul class="tags mono"><li>Land share</li><li>Green Vista</li><li>Buyer awareness</li></ul>
+    <div class="links"><a class="go" href="https://www.proyojonabashon.com" target="_blank" rel="noopener">proyojonabashon.com ↗</a></div>
   </article>
 
-  <article class="chap" data-i="4">
+  <article class="chap" data-label="The river">
     <span class="eb mono">05 · The river</span>
     <h2>Proyojon Vromon.</h2>
-    <p>A travel brand for Bangla-reading travellers: stories, hotels, tickets and a travel shop, built on the idea that a trip is a need, not a luxury.</p>
+    <p>A travel brand and booking site for Bangla-reading travellers: stories, hotels, tickets and a travel shop, built on the idea that a trip is a need, not a luxury.</p>
     <ul class="tags mono"><li>Travel</li><li>Bookings</li><li>Stories</li></ul>
-    <a class="go" href="https://proyojonvromon.com" target="_blank" rel="noopener">proyojonvromon.com <span aria-hidden="true">↗</span></a>
+    <div class="links"><a class="go" href="https://proyojonvromon.com/" target="_blank" rel="noopener">proyojonvromon.com ↗</a></div>
+  </article>
+
+  <article class="chap" data-label="The kitchen">
+    <span class="eb mono">06 · The kitchen</span>
+    <h2>DeshiChef AI.</h2>
+    <p>Tell it what’s in your kitchen and get a deshi recipe you can cook tonight, step by step in Bangla. An AI helper for Bangladeshi home cooking.</p>
+    <ul class="tags mono"><li>AI app</li><li>Food</li><li>Bangla</li></ul>
+    <div class="links"><a class="go" href="/#shipped">Try DeshiChef <span aria-hidden="true">→</span></a></div>
+  </article>
+
+  <article class="chap" data-label="The bazaar">
+    <span class="eb mono">07 · The bazaar</span>
+    <h2>Proyojon.shop & CAP ON HEAD.</h2>
+    <p>An online store with its own category strategy, product content and campaigns, and the content, product photography and presentation behind a Bangladesh cap brand.</p>
+    <ul class="tags mono"><li>E-commerce</li><li>Product photos</li><li>Campaigns</li></ul>
+    <div class="links"><a class="go" href="/work/proyojon-shop/">Proyojon.shop <span aria-hidden="true">→</span></a><a class="go ghost" href="/work/cap-on-head/">CAP ON HEAD →</a></div>
+  </article>
+
+  <article class="chap" data-label="The camp">
+    <span class="eb mono">08 · The donation camp</span>
+    <h2>BloodConnect.</h2>
+    <p>Free, real-time blood donor matching for Bangladesh: NID-verified donors within 5 km, alerted by GPS. Give 1, take 2.</p>
+    <ul class="tags mono"><li>Public service</li><li>Real-time matching</li></ul>
+    <div class="links"><a class="go" href="/work/blood-connect/">See BloodConnect <span aria-hidden="true">→</span></a></div>
+  </article>
+
+  <article class="chap" data-label="The city">
+    <span class="eb mono">09 · The night city</span>
+    <h2>The 3D City & MimAI.</h2>
+    <p>A city where every essential service becomes a building you can explore, and MimAI, an AI assistant for your own Google Drive files in Bangla, Banglish and English.</p>
+    <ul class="tags mono"><li>3D ecosystem</li><li>AI file assistant</li></ul>
+    <div class="links"><a class="go" href="https://mimai.onrender.com" target="_blank" rel="noopener">Open MimAI ↗</a><a class="go ghost" href="/#projects">All projects →</a></div>
+  </article>
+
+  <article class="chap" data-label="The lab">
+    <span class="eb mono">10 · The rooftop lab</span>
+    <h2>Experiments under the stars.</h2>
+    <p>12,000 particles you steer with your bare hand, Gaan Banai’s AI music, and whatever I’m building next with Proyojon Prozukti.</p>
+    <ul class="tags mono"><li>Hand tracking</li><li>AI music</li><li>R&amp;D</li></ul>
+    <div class="links"><a class="go" href="/lab/hand-particles/">Play with the particles <span aria-hidden="true">→</span></a></div>
   </article>
 
   <div class="track" id="track"></div>
 
   <section class="end" id="end">
     <span class="mono" style="color:var(--marigold)">End of the flight</span>
-    <h2 style="margin-top:16px">Want your own <em>world</em> on the map?</h2>
-    <p>I build websites, AI tools and brand content for businesses in Bangladesh and beyond. Tell me what you're building.</p>
+    <h2>Want your own <em>world</em> on the map?</h2>
+    <p>I build websites, AI tools and brand content for businesses in Bangladesh and beyond. Tell me what you’re building.</p>
     <div class="row">
       <a href="/#contact">Start a project</a>
       <a href="mailto:rubel.public@gmail.com">rubel.public@gmail.com</a>
       <a href="/">Back to the homepage</a>
     </div>
-    <small class="mono">Stills generated with ChatGPT · Flights generated with Google Flow · Scroll engine by hand</small>
+    <small class="mono">Stills made with ChatGPT · Flights made with Google Flow · Scroll engine by hand</small>
   </section>
 </main>
 
@@ -216,107 +248,146 @@ a{color:inherit}
 
 <script>
 (function(){
+  var BASE = '/assets/world/';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var portrait = matchMedia('(max-aspect-ratio: 1/1)').matches;
-  var sfx = portrait ? '-m' : '';
-  var N = 5, SEG = 6; // five stops, six seconds of flight between each
-  var chaps = [].slice.call(document.querySelectorAll('.chap'));
-  var rail = document.getElementById('rail'), btns = [].slice.call(rail.querySelectorAll('button'));
-  var still = document.getElementById('still'), film = document.getElementById('film');
-  var track = document.getElementById('track'), intro = document.getElementById('intro');
-  var hint = document.getElementById('hint'), load = document.getElementById('load');
-  var stills = [];
-  for (var i = 1; i <= N; i++) stills.push('/assets/world/s' + i + sfx + '.webp');
-  still.src = stills[0];
+  var sfx = portrait ? '-m' : '', kind = portrait ? 'm' : 'd';
+  var allChaps = [].slice.call(document.querySelectorAll('.chap'));
+  var rail = document.getElementById('rail'), track = document.getElementById('track');
+  var intro = document.getElementById('intro'), hint = document.getElementById('hint'), load = document.getElementById('load');
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d', {alpha:false});
+  var stillBox = document.getElementById('stills');
 
-  if (reduce) {
-    // Static version: each chapter gets its still, no film.
-    var stage = document.querySelector('.stage');
-    chaps.forEach(function(c, k){
-      var im = new Image(); im.src = stills[k]; im.alt = ''; im.className = 'still'; im.loading = 'lazy';
-      c.parentNode.insertBefore(im, c);
-    });
-    stage.remove(); load.remove();
-    return;
-  }
+  fetch(BASE + 'frames.json').then(function(r){ return r.json(); }).then(start, function(){ start(null); });
 
-  // Warm the other stills so stops are sharp the moment you land on them.
-  stills.slice(1).forEach(function(s){ var i = new Image(); i.src = s; });
+  function start(meta){
+    var N = meta ? Math.min(allChaps.length, meta.stops.length) : 1;
+    var chaps = allChaps.slice(0, N);
+    allChaps.slice(N).forEach(function(c){ c.remove(); }); // scenes whose flight is not built yet
 
-  var dur = SEG * (N - 1), ready = false, target = 0, cur = 0, lastStill = -1;
-
-  // Load the whole film as a blob so seeking never waits on the network.
-  fetch('/assets/world/flight' + sfx + '.mp4').then(function(r){
-    var total = +r.headers.get('content-length') || 0, got = 0, chunks = [];
-    if (!r.body || !total) return r.blob();
-    var rd = r.body.getReader();
-    return (function pump(){ return rd.read().then(function(x){
-      if (x.done) return new Blob(chunks, {type:'video/mp4'});
-      chunks.push(x.value); got += x.value.length;
-      load.textContent = 'Loading the flight ' + Math.round(got / total * 100) + '%';
-      return pump();
-    }); })();
-  }).then(function(b){
-    film.src = URL.createObjectURL(b);
-    film.addEventListener('loadeddata', function(){
-      dur = Math.min(dur, film.duration - 0.05); ready = true;
-      load.textContent = ''; film.currentTime = cur;
-    }, {once:true});
-    film.load();
-  }).catch(function(){ load.textContent = 'Stills only'; });
-
-  function progress(){
-    var max = track.offsetHeight - innerHeight;
-    var y = Math.min(Math.max(scrollY - track.offsetTop, 0), max);
-    return max > 0 ? y / max : 0;
-  }
-  function onScroll(){ target = progress() * dur; }
-  addEventListener('scroll', onScroll, {passive:true});
-  addEventListener('resize', onScroll);
-
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var k = +b.dataset.i, max = track.offsetHeight - innerHeight;
-      scrollTo({top: track.offsetTop + max * k / (N - 1), behavior:'smooth'});
-    });
-  });
-
-  var active = -1, last = performance.now();
-  function tick(now){
-    var dt = Math.min((now - last) / 1000, 0.1); last = now;
-    cur += (target - cur) * (1 - Math.pow(0.86, dt * 60)); // same feel at any frame rate
-    if (Math.abs(target - cur) < 0.002) cur = target;
-    if (ready && !film.seeking && Math.abs(film.currentTime - cur) > 1/48) film.currentTime = cur;
-
-    var pos = cur / SEG, near = Math.round(pos), off = Math.abs(pos - near);
-    // Chapter text lives in a window around each stop.
-    var show = off < 0.3 ? near : -1;
-    if (show === 0 && scrollY < innerHeight * 0.12) show = -1; // the title owns the first screen
-    if (show !== active){
-      chaps.forEach(function(c, k){ c.classList.toggle('on', k === show); });
-      active = show;
+    if (reduce || !meta) {
+      chaps.forEach(function(c, k){
+        var im = new Image(); im.src = BASE + 's' + (k + 1) + sfx + '.webp'; im.alt = ''; im.className = 'rm'; im.loading = 'lazy';
+        c.parentNode.insertBefore(im, c);
+      });
+      document.querySelector('.stage').remove(); load.remove(); rail.remove(); hint.remove(); track.remove();
+      return;
     }
-    btns.forEach(function(b, k){ b.classList.toggle('on', k === near); });
-    rail.style.setProperty('--p', (cur / (SEG * (N - 1))).toFixed(4));
 
-    // Resting on a stop: cross-fade to the sharp still. Moving: let the film play through.
-    var rest = off < 0.035 && Math.abs(target - cur) < 0.02;
-    var want = rest || !ready ? near : -1;
-    if (want !== lastStill){
-      if (want >= 0) { still.src = stills[want]; still.classList.add('on'); }
-      else still.classList.remove('on');
-      lastStill = want;
+    var count = meta.count, stops = meta.stops;
+    track.style.height = 'calc(100vh + ' + (N - 1) + ' * 140vh)';
+
+    // Rail
+    var btns = chaps.map(function(c, k){
+      var b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = '<b class="mono"></b><i></i>'; b.firstChild.textContent = c.dataset.label;
+      b.setAttribute('aria-label', 'Fly to ' + c.dataset.label);
+      b.addEventListener('click', function(){ scrollTo({top: track.offsetTop + maxScroll() * k / (N - 1), behavior:'smooth'}); });
+      rail.appendChild(b); return b;
+    });
+
+    // Sharp stills: one element per stop, decoded ahead of time, only opacity changes.
+    var stills = chaps.map(function(c, k){
+      var im = new Image(); im.alt = ''; im.className = 'still'; im.decoding = 'async';
+      im.dataset.src = BASE + 's' + (k + 1) + sfx + '.webp';
+      stillBox.appendChild(im); return im;
+    });
+    function wantStill(k){ var im = stills[k]; if (im && !im.src) { im.src = im.dataset.src; } }
+    wantStill(0); stills[0].classList.add('on');
+
+    // Frames: load coarse-to-fine so the whole flight is scrubbable early, then fills in.
+    var frames = new Array(count), loaded = 0, queue = [], seen = {};
+    [24, 12, 6, 3, 2, 1].forEach(function(step){
+      for (var i = 0; i < count; i += step) if (!seen[i]) { seen[i] = 1; queue.push(i); }
+    });
+    if (!seen[count - 1]) queue.push(count - 1);
+    var inflight = 0, MAXQ = 6;
+    function pad(i){ return ('000' + i).slice(-4); }
+    function pump(){
+      while (inflight < MAXQ && queue.length) {
+        (function(i){
+          inflight++;
+          var im = new Image(); im.decoding = 'async';
+          im.src = BASE + 'frames/' + kind + '/' + pad(i) + '.webp';
+          var done = function(){ inflight--; loaded++;
+            load.style.setProperty('--l', loaded / count);
+            if (loaded >= count) load.classList.add('done');
+            pump(); };
+          (im.decode ? im.decode() : Promise.resolve()).then(function(){ frames[i] = im; dirty = true; done(); }, done);
+        })(queue.shift());
+      }
     }
-    // A slight push-in while flying, settling back when you stop.
-    film.style.setProperty('--zoom', (1.04 + Math.min(Math.abs(target - cur), 1.5) * 0.02).toFixed(4));
+    pump();
 
-    var s = scrollY > innerHeight * 0.12;
-    intro.classList.toggle('off', s);
-    rail.classList.toggle('gone', scrollY > track.offsetTop + track.offsetHeight - innerHeight * 0.6);
-    hint.classList.toggle('off', s);
-    requestAnimationFrame(tick);
+    // Canvas sizing: the source is ~576px wide, so render at CSS pixels (no DPR blow-up) and let CSS scale.
+    var W = 0, H = 0;
+    function size(){
+      W = Math.round(innerWidth); H = Math.round(innerHeight);
+      cv.width = W; cv.height = H; ctx.imageSmoothingQuality = 'high'; dirty = true; drawn = -1;
+    }
+    function nearest(i){
+      if (frames[i]) return i;
+      for (var d = 1; d < count; d++) {
+        if (i - d >= 0 && frames[i - d]) return i - d;
+        if (i + d < count && frames[i + d]) return i + d;
+      }
+      return -1;
+    }
+    var drawn = -1, dirty = true;
+    function draw(i){
+      var j = nearest(i); if (j < 0 || (j === drawn && !dirty)) return;
+      var im = frames[j], iw = im.naturalWidth, ih = im.naturalHeight;
+      var s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s;
+      ctx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      drawn = j; dirty = false;
+    }
+
+    function maxScroll(){ return Math.max(1, track.offsetHeight - innerHeight); }
+    var target = 0, cur = 0;
+    function onScroll(){
+      var p = Math.min(Math.max((scrollY - track.offsetTop) / maxScroll(), 0), 1) * (N - 1);
+      var k = Math.min(Math.floor(p), N - 2), f = p - k;
+      target = N > 1 ? stops[k] + f * (stops[k + 1] - stops[k]) : 0;
+    }
+    addEventListener('scroll', onScroll, {passive:true});
+    addEventListener('resize', function(){ size(); onScroll(); });
+
+    var active = -2, onStill = 0, lastNear = -1, last = performance.now();
+    function tick(now){
+      var dt = Math.min((now - last) / 1000, 0.1); last = now;
+      cur += (target - cur) * (1 - Math.pow(0.82, dt * 60));
+      if (Math.abs(target - cur) < 0.01) cur = target;
+      draw(Math.round(cur));
+
+      // Which stop are we nearest, and how close?
+      var near = 0, best = 1e9;
+      for (var k = 0; k < N; k++) { var d = Math.abs(cur - stops[k]); if (d < best) { best = d; near = k; } }
+      var seg = (stops[Math.min(near + 1, N - 1)] - stops[Math.max(near - 1, 0)]) / 2 || 1;
+      var off = best / seg;
+
+      if (near !== lastNear) { wantStill(near); wantStill(near + 1); wantStill(near - 1); lastNear = near;
+        btns.forEach(function(b, k){ b.classList.toggle('on', k === near); }); }
+
+      var show = off < 0.28 ? near : -1;
+      if (show === 0 && scrollY < innerHeight * 0.12) show = -1;
+      if (show !== active) { chaps.forEach(function(c, k){ c.classList.toggle('on', k === show); }); active = show; }
+
+      var rest = best < 0.6 && Math.abs(target - cur) < 0.05 && stills[near].complete;
+      var want = rest ? near : -1;
+      if (want !== onStill) {
+        if (onStill >= 0) stills[onStill].classList.remove('on');
+        if (want >= 0) stills[want].classList.add('on');
+        onStill = want;
+      }
+      rail.style.setProperty('--p', (cur / (count - 1)).toFixed(4));
+
+      var s = scrollY > innerHeight * 0.12;
+      intro.classList.toggle('off', s); hint.classList.toggle('off', s);
+      rail.classList.toggle('gone', scrollY > track.offsetTop + track.offsetHeight - innerHeight * 0.6);
+      requestAnimationFrame(tick);
+    }
+    size(); onScroll(); requestAnimationFrame(tick);
   }
-  onScroll(); requestAnimationFrame(tick);
 })();
 </script>
 </body>
