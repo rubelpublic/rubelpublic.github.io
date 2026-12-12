@@ -1,0 +1,23 @@
+{
+  "name": "rapar-rubel-portfolio-mcp",
+  "version": "1.0.0",
+  "description": "Read-only MCP server exposing Rapar Rubel's public portfolio data (identity, projects, services, music, articles).",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "rapar-rubel-portfolio-mcp": "src/server.js"
+  },
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}
