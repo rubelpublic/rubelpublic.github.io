@@ -1,0 +1,34 @@
+{
+  "id": "https://rubelpublic.github.io/#person",
+  "slug": "rapar-rubel",
+  "name": "Rapar Rubel",
+  "legalName": "Rubel Miah",
+  "displayName": "Rapar Rubel (Rubel Miah)",
+  "alternateNames": ["Rubel Miah", "Rubel Public", "Rubel AI", "Raparrubel"],
+  "nameNotes": {
+    "Rubel Miah": "Real name.",
+    "Rapar Rubel": "Online and creative name; also the artist name for his music.",
+    "Rubel Public": "Another public identity, used for this portfolio (rubelpublic.github.io) and GitHub.",
+    "Rubel AI": "How many people search for his AI work. It is a search name, not a separate company or product.",
+    "Raparrubel": "Handle used on X, Behance and Fiverr."
+  },
+  "jobTitle": "Independent AI Expert & AI Workflow Builder",
+  "roles": ["AI workflow builder", "AI automation specialist", "Business strategist", "Content strategist", "Brand builder", "Creative technologist", "Songwriter"],
+  "summary": "Rapar Rubel is the online name of Rubel Miah, an independent AI expert and AI workflow builder in Dhaka, Bangladesh. He builds AI agents, automation and AI-powered products that work in Bangla, Banglish and English, and pairs them with business strategy, content and brand psychology, testing the work inside his own ventures.",
+  "location": {"city": "Dhaka", "country": "Bangladesh", "countryCode": "BD", "timezone": "GMT+6"},
+  "languages": ["Bangla", "English", "Banglish"],
+  "expertise": ["AI agents", "AI workflow automation", "AI chatbots for Facebook Page, WhatsApp and websites", "Prompt systems", "Bangla and Banglish AI", "Business strategy", "Pricing and business models", "Content strategy", "Audience research and brand psychology", "Product photography and social creative", "Web apps and websites", "AI video direction", "AI training in Bangla"],
+  "contentMethod": ["Listen: collect the exact words the audience uses", "Decode: find the need, fear and hope under the request", "Frame: one angle, one emotion; the brand as the answer to a need", "Create: native content in Bangla, Banglish or English for each platform", "Test and systemise: keep what drives saves, shares, replies and sales"],
+  "website": "https://rubelpublic.github.io/",
+  "image": "https://rubelpublic.github.io/assets/og-image.jpg",
+  "cv": {"html": "https://rubelpublic.github.io/cv/", "pdf": "https://rubelpublic.github.io/Rubel-Miah-Rapar-Rubel-CV.pdf"},
+  "banglaProfile": "https://rubelpublic.github.io/bn/",
+  "contact": {
+    "email": "rubel.public@gmail.com",
+    "whatsapp": "+880 1676-464807",
+    "page": "https://rubelpublic.github.io/#contact",
+    "note": "Public business contact details, as published on the portfolio."
+  },
+  "sources": ["https://rubelpublic.github.io/", "https://rubelpublic.github.io/llms.txt", "https://rubelpublic.github.io/cv/"],
+  "lastVerified": "2026-12-12"
+}
