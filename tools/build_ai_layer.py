@@ -220,8 +220,9 @@ put('knowledge/index.md', md_doc('Rapar Rubel — knowledge files', identity['su
 
 # ---------------- JSON-LD ----------------
 def ld_person():
-    return {'@type': 'Person', '@id': PERSON_ID, 'name': identity['name'], 'alternateName': identity['alternateNames'], 'jobTitle': identity['jobTitle'],
-            'url': SITE + '/', 'image': identity['image'], 'sameAs': SAME_AS, 'knowsLanguage': identity['languages'], 'knowsAbout': identity['expertise'],
+    # Matches the homepage Person node (same @id): name = real name, online names as alternateName.
+    return {'@type': 'Person', '@id': PERSON_ID, 'name': identity['legalName'], 'alternateName': [identity['name']] + [n for n in identity['alternateNames'] if n not in (identity['legalName'], 'Raparrubel')],
+            'jobTitle': 'AI Expert & AI Workflow Builder', 'url': SITE + '/', 'image': SITE + '/assets/portrait.jpg', 'sameAs': SAME_AS, 'knowsLanguage': identity['languages'], 'knowsAbout': identity['expertise'],
             'address': {'@type': 'PostalAddress', 'addressLocality': 'Dhaka', 'addressCountry': 'BD'}}
 
 
@@ -342,7 +343,7 @@ for p in projects:
     body += '<h2>Sources</h2><ul>' + ''.join(f'<li><a href="{E(s)}">{E(s)}</a></li>' for s in p['sources']) + '</ul>'
     body += f'<p class="muted mono">Data: <a href="../../../api/v1/projects/{p["id"]}.json">/api/v1/projects/{p["id"]}.json</a></p>'
     put(f'ai/projects/{p["id"]}/index.html', page(f'/ai/projects/{p["id"]}/', f'{p["name"]} — by Rapar Rubel', p['short'][:158], body,
-                                              [ld_project(p), {'@type': 'Person', '@id': PERSON_ID, 'name': identity['name']}],
+                                              [ld_project(p), {'@type': 'Person', '@id': PERSON_ID, 'name': identity['legalName'], 'alternateName': identity['name']}],
                                               [('Rapar Rubel', '/'), ('AI profile', '/ai/'), (p['name'], f'/ai/projects/{p["id"]}/')]))
 
 # hub
