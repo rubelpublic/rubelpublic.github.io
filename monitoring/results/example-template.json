@@ -1,0 +1,6 @@
+{
+  "engine": "ENGINE NAME",
+  "date": "YYYY-MM-DD",
+  "note": "Template only. Copy this file, rename it <date>-<engine>.json and paste real answers. Not a result.",
+  "answers": {}
+}

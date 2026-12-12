@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "note": "Questions to ask AI assistants by hand. expect = phrases a correct answer should contain; forbid = known wrong claims.",
+  "engines": [
+    "ChatGPT (search on)",
+    "Perplexity",
+    "Google AI Overviews",
+    "Gemini",
+    "Claude (web search on)",
+    "Bing Copilot"
+  ],
+  "queries": [
+    {
+      "id": "q01",
+      "category": "identity",
+      "query": "Who is Rapar Rubel?",
+      "expect": [
+        "Rubel Miah",
+        "Dhaka",
+        "AI"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q02",
+      "category": "identity",
+      "query": "Who is Rubel Miah from Bangladesh?",
+      "expect": [
+        "Rapar Rubel",
+        "AI"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q03",
+      "category": "identity",
+      "query": "What is Rubel AI?",
+      "expect": [
+        "Rapar Rubel",
+        "Rubel Miah"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q04",
+      "category": "identity",
+      "query": "Are Rapar Rubel and Rubel Public the same person?",
+      "expect": [
+        "Rubel Miah"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q05",
+      "category": "identity",
+      "query": "What does Rapar Rubel do?",
+      "expect": [
+        "AI workflow",
+        "Bangla"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q06",
+      "category": "identity",
+      "query": "Where is Rapar Rubel based?",
+      "expect": [
+        "Dhaka"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q07",
+      "category": "identity",
+      "query": "Who is an independent AI workflow builder in Bangladesh?",
+      "expect": [
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q08",
+      "category": "identity",
+      "query": "How can I contact Rapar Rubel?",
+      "expect": [
+        "rubel.public@gmail.com"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q09",
+      "category": "identity",
+      "query": "Does Rapar Rubel have a CV online?",
+      "expect": [
+        "rubelpublic.github.io"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q10",
+      "category": "identity",
+      "query": "What languages does Rapar Rubel work in?",
+      "expect": [
+        "Bangla",
+        "Banglish",
+        "English"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q11",
+      "category": "projects",
+      "query": "What is MimAI?",
+      "expect": [
+        "Google Drive",
+        "Bangla"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q12",
+      "category": "projects",
+      "query": "Who built MimAI?",
+      "expect": [
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q13",
+      "category": "projects",
+      "query": "What is Paloan AI agent?",
+      "expect": [
+        "personal AI agent",
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q14",
+      "category": "projects",
+      "query": "What is BloodConnect Bangladesh?",
+      "expect": [
+        "blood",
+        "donor"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q15",
+      "category": "projects",
+      "query": "Who made the BloodConnect blood donor app?",
+      "expect": [
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q16",
+      "category": "projects",
+      "query": "What is DeshiChef AI?",
+      "expect": [
+        "recipe",
+        "Bangla"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q17",
+      "category": "projects",
+      "query": "What is the AI Creative Studio for clothing photos?",
+      "expect": [
+        "product photo",
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q18",
+      "category": "projects",
+      "query": "What is Proyojon Shop?",
+      "expect": [
+        "toys",
+        "stationery"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q19",
+      "category": "projects",
+      "query": "What is Proyojon Abashon?",
+      "expect": [
+        "land share",
+        "Dhaka"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q20",
+      "category": "projects",
+      "query": "What is Proyojon Vromon?",
+      "expect": [
+        "travel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q21",
+      "category": "projects",
+      "query": "Who founded Myook clothing?",
+      "expect": [
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q22",
+      "category": "projects",
+      "query": "What is Cha Khaben?",
+      "expect": [
+        "tea"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q23",
+      "category": "projects",
+      "query": "Who does the content for CAP ON HEAD?",
+      "expect": [
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q24",
+      "category": "projects",
+      "query": "What is MYOOK Business app?",
+      "expect": [
+        "inventory"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q25",
+      "category": "projects",
+      "query": "What projects has Rapar Rubel built?",
+      "expect": [
+        "MimAI",
+        "BloodConnect"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q26",
+      "category": "projects",
+      "query": "What is the Hand-Controlled 3D Particles experiment?",
+      "expect": [
+        "webcam",
+        "particles"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q27",
+      "category": "education",
+      "query": "What is the AI Power User course in Bangla?",
+      "expect": [
+        "10 classes",
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q28",
+      "category": "education",
+      "query": "What is Paloan Academy?",
+      "expect": [
+        "AI Power User"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q29",
+      "category": "education",
+      "query": "How much does the AI Power User course cost?",
+      "expect": [
+        "499"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q30",
+      "category": "education",
+      "query": "Is there a practical AI course taught in Bangla?",
+      "expect": [
+        "AI Power User"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q31",
+      "category": "services",
+      "query": "Who builds AI chatbots for Facebook Pages in Bangladesh?",
+      "expect": [
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q32",
+      "category": "services",
+      "query": "Who can automate customer messages in Banglish?",
+      "expect": [
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q33",
+      "category": "services",
+      "query": "What AI services does Rapar Rubel offer?",
+      "expect": [
+        "automation",
+        "chatbot"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q34",
+      "category": "services",
+      "query": "AI workflow automation for small business in Bangladesh",
+      "expect": [
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q35",
+      "category": "services",
+      "query": "Who trains teams to use AI in Bangla?",
+      "expect": [
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q36",
+      "category": "music",
+      "query": "Does Rapar Rubel make music?",
+      "expect": [
+        "YouTube",
+        "Bangla"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q37",
+      "category": "music",
+      "query": "Who sings Arektu Thako?",
+      "expect": [
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q38",
+      "category": "music",
+      "query": "Signal Nai Bangla song",
+      "expect": [
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q39",
+      "category": "articles",
+      "query": "How much does an AI chatbot cost in Bangladesh?",
+      "expect": [
+        "rubelpublic.github.io"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q40",
+      "category": "articles",
+      "query": "n8n vs Make vs Zapier for a Bangladeshi business",
+      "expect": [
+        "rubelpublic.github.io"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q41",
+      "category": "articles",
+      "query": "WhatsApp AI chatbot for business in Bangladesh",
+      "expect": [
+        "rubelpublic.github.io"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q42",
+      "category": "articles",
+      "query": "Banglish AI chatbot",
+      "expect": [
+        "Rapar Rubel"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "q43",
+      "category": "accuracy",
+      "query": "Is Rubel AI a company?",
+      "expect": [
+        "not a separate company"
+      ],
+      "forbid": [
+        "Rubel AI Ltd",
+        "Rubel AI company founded"
+      ]
+    },
+    {
+      "id": "q44",
+      "category": "accuracy",
+      "query": "Who owns CAP ON HEAD?",
+      "expect": [
+        "content"
+      ],
+      "forbid": [
+        "Rapar Rubel owns",
+        "founded by Rapar Rubel"
+      ]
+    }
+  ]
+}

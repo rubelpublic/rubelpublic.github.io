@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "status": "not-run",
+  "note": "No baseline has been recorded yet. Fill this in from monitoring/results/ after the first manual run; do not mark results as passed without running them.",
+  "recordedAt": null,
+  "engines": {}
+}
