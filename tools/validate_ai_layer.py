@@ -124,7 +124,14 @@ def main():
 
     # protected files must match main
     try:
-        base = subprocess.run(['git', 'merge-base', 'HEAD', 'main'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        base = ''
+        for ref in ('origin/main', 'main'):
+            r = subprocess.run(['git', 'merge-base', 'HEAD', ref], cwd=ROOT, capture_output=True, text=True)
+            if r.returncode == 0:
+                base = r.stdout.strip()
+                break
+        if not base:
+            raise RuntimeError('no main branch')
         changed = subprocess.run(['git', 'diff', '--name-only', base, '--'] + PROTECTED, cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
         for c in changed:
             err(f'{c}: protected file changed on this branch')

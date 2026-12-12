@@ -1,0 +1,34 @@
+name: AI knowledge layer
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['data/**', 'api/**', 'ai/**', 'knowledge/**', 'tools/**', 'thoughts/_posts/**', 'integrations/**', 'infrastructure/**', 'monitoring/**', 'sitemap-ai.xml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install markdown pillow
+      - name: Generated files are up to date
+        run: python tools/build_ai_layer.py --check
+      - name: Validate data, privacy, JSON-LD and protected files
+        run: python tools/validate_ai_layer.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: MCP server tests
+        working-directory: integrations/mcp
+        run: npm ci && npm test
+      - name: Edge worker tests (stubbed, nothing deployed)
+        run: node --test infrastructure/cloudflare/worker.test.mjs
