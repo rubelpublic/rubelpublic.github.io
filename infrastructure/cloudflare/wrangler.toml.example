@@ -1,0 +1,8 @@
+# Example only. Copy to wrangler.toml and fill in your own values. Nothing here is deployed.
+name = "rubel-portfolio-edge"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# A Worker can only sit in front of a domain whose DNS is on Cloudflare.
+# rubelpublic.github.io is GitHub's domain, so this needs a custom domain you own, e.g.:
+# routes = [{ pattern = "www.example.com/*", zone_name = "example.com" }]
