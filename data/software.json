@@ -1,0 +1,78 @@
+[
+  {
+    "id": "paloan",
+    "name": "Paloan",
+    "category": "Personal AI agent",
+    "short": "Rapar Rubel's personal AI agent for audience research, content drafts, planning and workflows.",
+    "status": "in-development",
+    "url": "https://rubelpublic.github.io/thoughts/why-i-built-paloan-personal-ai-agent/",
+    "demo": "https://rubelpublic.github.io/#paloan",
+    "repository": null,
+    "technologies": []
+  },
+  {
+    "id": "mimai",
+    "name": "MimAI",
+    "category": "AI file assistant",
+    "short": "An AI file assistant that finds files in your own Google Drive from a question in Bangla, Banglish or English.",
+    "status": "active",
+    "url": "https://mimai.onrender.com/",
+    "demo": "https://mimai.onrender.com/",
+    "repository": null,
+    "technologies": [
+      "Claude Code (used to build it)",
+      "Google Drive"
+    ]
+  },
+  {
+    "id": "deshichef-ai",
+    "name": "DeshiChef AI",
+    "category": "AI app (food)",
+    "short": "An AI kitchen helper for Bangladeshi home cooking: tell it what you have and get a deshi recipe step by step in Bangla.",
+    "status": "active",
+    "url": "https://rubelpublic.github.io/#shipped",
+    "demo": "https://rubelpublic.github.io/#shipped",
+    "repository": null,
+    "technologies": [
+      "Google Gemini app"
+    ]
+  },
+  {
+    "id": "ai-creative-studio",
+    "name": "AI Creative Studio",
+    "category": "AI tool (fashion product photos)",
+    "short": "Two free AI studios, for women's and men's clothing, that turn a plain product photo into a social-ready fashion image.",
+    "status": "active",
+    "url": "https://rubelpublic.github.io/studio/",
+    "demo": "https://rubelpublic.github.io/studio/",
+    "repository": null,
+    "technologies": [
+      "Google Gemini app"
+    ]
+  },
+  {
+    "id": "hand-particles",
+    "name": "Hand-Controlled 3D Particles",
+    "category": "Lab experiment (hand tracking)",
+    "short": "A browser experiment where 12,000 3D particles follow your hand through the webcam.",
+    "status": "completed",
+    "url": "https://rubelpublic.github.io/lab/hand-particles/",
+    "demo": "https://rubelpublic.github.io/lab/hand-particles/",
+    "repository": "https://github.com/rubelpublic/rubelpublic.github.io",
+    "technologies": [
+      "Three.js",
+      "MediaPipe Hands"
+    ]
+  },
+  {
+    "id": "myook-business",
+    "name": "MYOOK Business",
+    "category": "Business app (inventory and sales)",
+    "short": "Inventory, sales and accounts for a shop, in one sign-in for the whole team.",
+    "status": "active",
+    "url": "https://myook.web.app/",
+    "demo": "https://myook.web.app/",
+    "repository": null,
+    "technologies": []
+  }
+]

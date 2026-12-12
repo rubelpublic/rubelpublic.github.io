@@ -1,0 +1,236 @@
+[
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "creator",
+    "object": "https://rubelpublic.github.io/#project-paloan",
+    "objectName": "Paloan"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "creator",
+    "object": "https://rubelpublic.github.io/#project-mimai",
+    "objectName": "MimAI"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "creator",
+    "object": "https://rubelpublic.github.io/#project-deshichef-ai",
+    "objectName": "DeshiChef AI"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "creator",
+    "object": "https://rubelpublic.github.io/#project-ai-creative-studio",
+    "objectName": "AI Creative Studio"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "creator",
+    "object": "https://rubelpublic.github.io/#project-hand-particles",
+    "objectName": "Hand-Controlled 3D Particles"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "creator",
+    "object": "https://rubelpublic.github.io/#project-myook-business",
+    "objectName": "MYOOK Business"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "creator",
+    "object": "https://rubelpublic.github.io/#project-world-flight",
+    "objectName": "The World I Build"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "creator",
+    "object": "https://rubelpublic.github.io/#project-character-story-systems",
+    "objectName": "Character & Story Systems"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "creator",
+    "object": "https://rubelpublic.github.io/#project-3d-city",
+    "objectName": "3D City / Human-Necessity Ecosystem"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "creator",
+    "object": "https://rubelpublic.github.io/#project-gaan-banai",
+    "objectName": "Gaan Banai — MusicDirector"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "founder and instructor",
+    "object": "https://rubelpublic.github.io/#project-paloan-academy",
+    "objectName": "Paloan Academy"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "instructor",
+    "object": "https://rubelpublic.github.io/#project-ai-power-user",
+    "objectName": "AI Power User"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "founder",
+    "object": "https://rubelpublic.github.io/#project-myook",
+    "objectName": "Myook"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "founder",
+    "object": "https://rubelpublic.github.io/#project-cha-khaben",
+    "objectName": "Cha Khaben?"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "content, photography and product presentation lead",
+    "object": "https://rubelpublic.github.io/#project-cap-on-head",
+    "objectName": "CAP ON HEAD"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "content and brand work",
+    "object": "https://rubelpublic.github.io/#project-the-ab-wardrobe",
+    "objectName": "The AB Wardrobe"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "founder / own venture",
+    "object": "https://rubelpublic.github.io/#project-proyojon-shop",
+    "objectName": "Proyojon Shop"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "website, content and buyer-facing structure",
+    "object": "https://rubelpublic.github.io/#project-proyojon-abashon",
+    "objectName": "Proyojon Abashon"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "visualisation and sales-structure work",
+    "object": "https://rubelpublic.github.io/#project-proyojon-green-vista",
+    "objectName": "Proyojon Green Vista"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "website, travel content and Bangla storytelling",
+    "object": "https://rubelpublic.github.io/#project-proyojon-vromon",
+    "objectName": "Proyojon Vromon"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "builder",
+    "object": "https://rubelpublic.github.io/#project-proyojon-prozukti",
+    "objectName": "Proyojon Prozukti"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "builder",
+    "object": "https://rubelpublic.github.io/#project-proyojon-solutions",
+    "objectName": "Proyojon Solutions"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "creator (idea, product design, build and launch)",
+    "object": "https://rubelpublic.github.io/#project-blood-connect",
+    "objectName": "BloodConnect"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "songwriter and artist",
+    "object": "https://rubelpublic.github.io/#project-rubel-music",
+    "objectName": "Rubel Music"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-paloan",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-mimai",
+    "objectName": "MimAI"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-paloan",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-paloan-academy",
+    "objectName": "Paloan Academy"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-deshichef-ai",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-ai-creative-studio",
+    "objectName": "AI Creative Studio"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-ai-creative-studio",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-myook",
+    "objectName": "Myook"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-myook-business",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-myook",
+    "objectName": "Myook"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-world-flight",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-character-story-systems",
+    "objectName": "Character & Story Systems"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-character-story-systems",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-rubel-music",
+    "objectName": "Rubel Music"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-gaan-banai",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-rubel-music",
+    "objectName": "Rubel Music"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-paloan-academy",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-ai-power-user",
+    "objectName": "AI Power User"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-the-ab-wardrobe",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-ai-creative-studio",
+    "objectName": "AI Creative Studio"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-proyojon-shop",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-proyojon-abashon",
+    "objectName": "Proyojon Abashon"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-proyojon-shop",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-proyojon-vromon",
+    "objectName": "Proyojon Vromon"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-proyojon-shop",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-proyojon-prozukti",
+    "objectName": "Proyojon Prozukti"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-proyojon-shop",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-proyojon-solutions",
+    "objectName": "Proyojon Solutions"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-proyojon-abashon",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-proyojon-green-vista",
+    "objectName": "Proyojon Green Vista"
+  }
+]

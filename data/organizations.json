@@ -1,0 +1,92 @@
+[
+  {
+    "id": "paloan-academy",
+    "name": "Paloan Academy",
+    "category": "Learning platform",
+    "short": "Rapar Rubel's Bangla learning platform, home of the AI Power User course.",
+    "relationship": "founder and instructor",
+    "status": "active",
+    "url": "https://paloan-academy.netlify.app/"
+  },
+  {
+    "id": "myook",
+    "name": "Myook",
+    "category": "Clothing brand",
+    "short": "The clothing brand Rapar Rubel founded.",
+    "relationship": "founder",
+    "status": "active",
+    "url": "https://www.facebook.com/myookclothing"
+  },
+  {
+    "id": "cha-khaben",
+    "name": "Cha Khaben?",
+    "category": "Tea brand",
+    "short": "The tea brand Rapar Rubel founded.",
+    "relationship": "founder",
+    "status": "status-unknown",
+    "url": "https://rubelpublic.github.io/#brands"
+  },
+  {
+    "id": "cap-on-head",
+    "name": "CAP ON HEAD",
+    "category": "Cap brand (client work)",
+    "short": "A Bangladesh cap brand; Rapar Rubel runs its content, product photography and product presentation.",
+    "relationship": "content, photography and product presentation lead",
+    "status": "active",
+    "url": "https://caponhead.com/"
+  },
+  {
+    "id": "the-ab-wardrobe",
+    "name": "The AB Wardrobe",
+    "category": "Women's fashion label",
+    "short": "A women's kurti and two-piece label.",
+    "relationship": "content and brand work",
+    "status": "status-unknown",
+    "url": "https://rubelpublic.github.io/#brands"
+  },
+  {
+    "id": "proyojon-shop",
+    "name": "Proyojon Shop",
+    "category": "Retail and import (e-commerce)",
+    "short": "One of Rapar Rubel's own ventures: a China-to-Bangladesh retail and import business with an online store.",
+    "relationship": "founder / own venture",
+    "status": "active",
+    "url": "https://proyojon.shop/"
+  },
+  {
+    "id": "proyojon-abashon",
+    "name": "Proyojon Abashon",
+    "category": "Real estate (land share and property management)",
+    "short": "Land share and property management in Dhaka, built around buyer trust.",
+    "relationship": "website, content and buyer-facing structure",
+    "status": "active",
+    "url": "https://www.proyojonabashon.com/"
+  },
+  {
+    "id": "proyojon-vromon",
+    "name": "Proyojon Vromon",
+    "category": "Travel brand and booking site",
+    "short": "Travel packages, hotels, tickets and a travel shop for Bangla-reading travellers.",
+    "relationship": "website, travel content and Bangla storytelling",
+    "status": "active",
+    "url": "https://proyojonvromon.com/"
+  },
+  {
+    "id": "proyojon-prozukti",
+    "name": "Proyojon Prozukti",
+    "category": "Technology and growth services",
+    "short": "A technology, digital marketing, creative and business-solutions brand.",
+    "relationship": "builder",
+    "status": "status-unknown",
+    "url": "https://rubelpublic.github.io/#brands"
+  },
+  {
+    "id": "proyojon-solutions",
+    "name": "Proyojon Solutions",
+    "category": "Legal and business advisory (legal-tech)",
+    "short": "Online-first legal and business advisory with AI-assisted intake.",
+    "relationship": "builder",
+    "status": "status-unknown",
+    "url": "https://rubelpublic.github.io/#brands"
+  }
+]
