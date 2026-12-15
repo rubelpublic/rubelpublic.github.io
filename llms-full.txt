@@ -76,6 +76,13 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 
 
 ## Thoughts (blog)
+- [n8n Automation for Beginners: Your First Workflow, Explained in Plain Language](https://rubelpublic.github.io/thoughts/n8n-automation-guide-bangla/): n8n automation for beginners: triggers, nodes and data, a first workflow in an hour, adding AI, and real n8n ideas for businesses in Bangladesh.
+- [Gemini AI in Bangla: How to Use Google Gemini in Bangla (and When to Pick It Over ChatGPT)](https://rubelpublic.github.io/thoughts/gemini-ai-bangla-guide/): How to use Google Gemini AI in Bangla and Banglish, with Gmail and Docs, plus an honest Gemini vs ChatGPT comparison for Bangladeshi users.
+- [ChatGPT in Bangla: How to Use ChatGPT in Bangla and Banglish (2026 Guide)](https://rubelpublic.github.io/thoughts/chatgpt-bangla-guide/): How to use ChatGPT in Bangla and Banglish: typing, voice, 12 ready-to-copy Bangla prompts, and where it still makes mistakes. 2026 guide.
+- [AI Voice in Bangla: Bangla Text to Speech and AI Voice-Over, Explained](https://rubelpublic.github.io/thoughts/ai-voice-bangla-text-to-speech/): AI voice in Bangla: Bangla text to speech options, how to get natural pronunciation, voice cloning rules, and where AI voice works best.
+- [AI Video Generator in Bangla: How to Make AI Videos for Bangladeshi Audiences](https://rubelpublic.github.io/thoughts/ai-video-generator-bangla/): AI video generator in Bangla: the four kinds of AI video tool, a 6-step workflow with Bangla script, voice and captions, and costs to expect.
+- [AI Jobs in Bangladesh: Real Roles, Skills That Get Hired, and How to Start](https://rubelpublic.github.io/thoughts/ai-jobs-in-bangladesh/): AI jobs in Bangladesh in 2026: real AI and AI-assisted roles, the skills employers and clients pay for, and a 90-day plan to get started.
+- [AI Course in Bangladesh: How to Choose One That Actually Teaches You to Use AI](https://rubelpublic.github.io/thoughts/ai-course-in-bangladesh/): How to choose an AI course in Bangladesh in 2026: the three kinds of AI course, what a practical course should cover, red flags and prices.
 - [How to Build Your Own AI Chatbot: A Step-by-Step Guide](https://rubelpublic.github.io/thoughts/how-to-build-your-own-ai-chatbot/): How to build your own AI chatbot step by step: pick one job, write its knowledge, choose a tool, test with real messages and launch safely.
 - [AI for Small Business in Bangladesh: 10 Practical Uses](https://rubelpublic.github.io/thoughts/ai-for-small-business-bangladesh/): How to use AI in a small business in Bangladesh: 10 practical uses for sales, customer messages, content and operations, and where to start this week.
 - [AI for Digital Marketing in Bangladesh: A Practical Guide](https://rubelpublic.github.io/thoughts/ai-for-digital-marketing-bangladesh/): How to use AI in digital marketing in Bangladesh: audience research, Bangla and Banglish content, ads, comments and reporting, without losing your brand voice.
@@ -93,6 +100,518 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 - [Banglish AI: Why I Build AI That Speaks Bangla and Banglish](https://rubelpublic.github.io/thoughts/ai-that-speaks-banglish/): Most AI tools fail Bangladeshi customers because they expect perfect English. Rapar Rubel explains why he builds AI that understands Banglish, and how.
 
 # Thoughts — full text
+
+## n8n Automation for Beginners: Your First Workflow, Explained in Plain Language
+URL: https://rubelpublic.github.io/thoughts/n8n-automation-guide-bangla/
+Published: 2026-12-15 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- n8n is a workflow automation tool — you connect apps and tell it "when this happens, do these steps", visually, node by node.
+- Every workflow is a trigger plus a chain of nodes that pass data along; once you understand that, every n8n workflow reads the same way.
+- Start with one small, boring task (form to sheet to notification) before building AI agents.
+- n8n can run on n8n Cloud or on your own server; self-hosting is cheaper but someone must maintain it.
+
+"n8n" (say *n-eight-n*) comes up in every conversation I have about automation now. It looks intimidating the first time — a canvas full of boxes and lines. But every n8n workflow, from a two-step reminder to a full AI customer-service agent, is built from the same three ideas. Learn those, and you can read any workflow.
+
+## The three ideas behind every n8n workflow
+
+1. **Trigger** — what starts the workflow. A new Google Form response, a new Facebook or WhatsApp message, a schedule (every morning at 9), or a webhook from your website.
+2. **Nodes** — the steps. Each node does one job: read a sheet, call an AI model, filter, send an email, post a message.
+3. **Data** — what travels between nodes. Each node receives items (like rows), does its job, and passes the result to the next node. When something breaks, it is almost always the data shape — so you click a node and look at its input and output.
+
+That's the whole mental model.
+
+## Your first workflow: form → sheet → notification (about an hour)
+
+A small, real task is the best first project:
+
+1. **Trigger:** "On form submission" (n8n's own form) or a Google Forms / Sheets trigger.
+2. **Node — Google Sheets:** append the name, phone and request as a new row.
+3. **Node — IF:** if the request mentions "urgent", go one way; otherwise the other.
+4. **Node — notification:** send an email or a Telegram message to yourself for urgent ones.
+5. **Test:** submit the form once, click each node and check its output.
+
+When that works, you have learned triggers, credentials, mapping fields, branching and testing — the same skills big workflows need.
+
+## Adding AI to an n8n workflow
+
+Once the basics work, add one AI step in the middle:
+
+- **Classify:** "Is this message an order, a complaint or a question?" — then route it.
+- **Extract:** pull the product, size, address and phone number out of a messy Banglish message.
+- **Draft:** write a polite reply for a person to approve.
+
+The pattern stays *trigger → understand → decide → act → log*. I explain those five parts in [What Does an AI Workflow Builder Actually Do?](../what-an-ai-workflow-builder-does/)
+
+## n8n automation ideas for Bangladeshi businesses
+
+| Business | Workflow |
+|-|-|
+| Online shop (f-commerce) | Messenger order message → AI extracts details → order row in Sheets → confirmation reply |
+| Real estate | Lead form → AI scores intent → agent alerted on WhatsApp within a minute |
+| Coaching centre | Daily schedule → reminder messages to students → attendance sheet |
+| Agency | New client brief → AI summary → task list in the project tool |
+| Any office | Invoices in Gmail → data extracted → monthly expense sheet |
+
+## Cloud or self-hosted?
+
+- **n8n Cloud** — n8n runs it for you; fastest to start, billed monthly.
+- **Self-hosted** — runs on your own server (a small VPS is enough to start); low cost, full control of data, but you handle updates, backups and security.
+
+For a comparison with Make and Zapier, and why per-execution pricing suits long AI workflows, read [n8n vs Make vs Zapier for Bangladeshi businesses](../n8n-vs-make-vs-zapier-bangladesh/).
+
+## Common beginner mistakes
+
+- Building a huge workflow first. Start with three nodes.
+- Never checking node output. Click every node while testing.
+- Letting AI act alone on money, refunds or angry customers. Add a human approval step.
+- No error path. Add an error workflow that notifies you when something fails.
+
+## Learn it or have it built
+
+If you want to learn n8n hands-on in Bangla, automation is part of the [AI Power User course](/courses/ai-power-user/). If you want it built for your business, see [AI automation and chatbots in Bangladesh](/services/ai-workflow-automation-bangladesh/) or [send me a brief](/#brief).
+
+Quick answers:
+- Q: What is n8n automation?
+  A: n8n is a workflow automation platform. You build workflows visually from nodes — a trigger such as a new form entry or message, then steps such as "add a row to Google Sheets", "ask an AI model", or "send a WhatsApp or email notification". It runs those steps automatically every time the trigger fires.
+- Q: Is n8n free?
+  A: The self-hosted n8n Community edition is free to use for your own business under n8n's Sustainable Use License; you pay for the server. n8n Cloud, hosted by n8n, is a paid plan with a free trial.
+- Q: Do I need coding to use n8n?
+  A: No for most workflows — you connect nodes visually and fill in fields. A little JavaScript helps for data clean-up, and self-hosting needs basic server knowledge.
+- Q: Can n8n build an AI chatbot?
+  A: Yes. n8n has AI agent and AI model nodes, so a workflow can read a customer message, understand it with AI (including Bangla and Banglish), look up answers, and reply — handing over to a person when needed.
+- Q: Who builds n8n automation in Bangladesh?
+  A: Rapar Rubel (Rubel Miah), an AI workflow builder in Dhaka, builds n8n automations and AI chatbots for businesses and teaches automation in Bangla in the AI Power User course.
+
+---
+
+## Gemini AI in Bangla: How to Use Google Gemini in Bangla (and When to Pick It Over ChatGPT)
+URL: https://rubelpublic.github.io/thoughts/gemini-ai-bangla-guide/
+Published: 2026-12-15 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- Google Gemini understands and writes Bangla, Banglish and English, and it is free to start with a Google account.
+- Its biggest advantage for Bangladeshi users is that it lives inside Google — Gmail, Docs, Drive, YouTube and Android.
+- For long Bangla writing, compare it with ChatGPT on your own task; both make occasional Bangla spelling slips, so proofread.
+- Use Gemini when your work is already in Google; use ChatGPT when you want a writing and reasoning partner. Many people use both.
+
+If you use an Android phone, Gmail or Google Docs, you already have Google's AI one tap away. Gemini speaks Bangla, understands Banglish, and — unlike most AI tools — can work directly with the Google apps your work already lives in. Here is how to use it in Bangla, and when to choose it over ChatGPT.
+
+## How to open Gemini
+
+- **On a computer:** go to [gemini.google.com](https://gemini.google.com) and sign in with your Google account.
+- **On Android:** install or open the Gemini app; on many phones it can replace Google Assistant.
+- **On iPhone:** use the Gemini app or the Google app.
+
+Type or speak in Bangla. If you want the answer in Bangla script, say so: *"উত্তরটা বাংলা লিপিতে দাও।"*
+
+## Five things Gemini does especially well
+
+1. **Summarising long emails and threads** — with the Gmail connection turned on: *"আজকের ইনবক্সের জরুরি ইমেইলগুলো বাংলায় সংক্ষেপে বলো।"*
+2. **Writing inside Google Docs** — draft a letter, notice or report, then edit it in Docs.
+3. **YouTube help** — ask it to summarise a long English tutorial in Bangla.
+4. **Reading photos** — snap a printed notice, a menu or a handwritten note and ask Gemini to explain or translate it.
+5. **Planning** — trip plans, study routines and to-do lists that you can send straight to Google apps.
+
+## Gemini vs ChatGPT for Bangladeshi users
+
+| | Gemini | ChatGPT |
+|-|-|-|
+| Bangla & Banglish | Yes | Yes |
+| Free plan | Yes, with a Google account | Yes |
+| Works inside Gmail / Docs / Drive | Yes, if you connect them | Through separate connectors |
+| Long-form writing and reasoning | Good | Often preferred |
+| Voice in Bangla | Yes | Yes |
+| Paid billing | Through Google | In US dollars by card |
+
+My honest advice: **don't pick by brand — pick by task.** Give both the same real job (your actual customer reply, your actual report) and keep the one that needed fewer corrections. My guide to [using ChatGPT in Bangla](../chatgpt-bangla-guide/) has 12 prompts you can test on both.
+
+## Bangla prompt template that works on Gemini
+
+> তুমি একজন [ভূমিকা — যেমন: অভিজ্ঞ শিক্ষক / মার্কেটিং এক্সপার্ট]। আমার জন্য [কাজ] করো। পাঠক হবে [কারা]। টোন হবে [বন্ধুসুলভ/প্রফেশনাল]। দৈর্ঘ্য [কত শব্দ]। উত্তর বাংলা লিপিতে দাও।
+
+Fill the brackets and you get far more useful Bangla than a one-line question.
+
+## Limits to know
+
+- Bangla spelling in long formal text can slip — proofread before printing or publishing.
+- Local facts (fees, rules, prices) may be outdated; check the official source.
+- Think before connecting Gmail or Drive on a shared or office account, and never share passwords or NID details in a chat.
+
+## Beyond the chat box
+
+Gemini and ChatGPT are tools; the value comes from building them into how you work — automatic replies, organised files, content pipelines. I build that as an [AI workflow builder in Bangladesh](/services/ai-workflow-automation-bangladesh/), and I teach it in Bangla in the [AI Power User course](/courses/ai-power-user/). One example is [Mimai](/ai/projects/mimai/), which finds files in your own Google Drive from a question in Bangla or Banglish.
+
+Quick answers:
+- Q: Does Gemini AI support Bangla?
+  A: Yes. Google Gemini can read and write Bangla (Bengali) script and understands Banglish. You can type or speak to it in Bangla in the Gemini app and on gemini.google.com.
+- Q: Is Gemini AI free in Bangladesh?
+  A: Gemini has a free version that works with a normal Google account in Bangladesh. Google also sells paid AI plans with stronger models and more storage, billed through Google.
+- Q: Gemini or ChatGPT — which is better for Bangla?
+  A: Both handle Bangla well and both make occasional spelling slips in long formal text. Gemini is more convenient if you live in Gmail, Docs and Android; ChatGPT is often preferred for long writing and step-by-step reasoning. Test both with your real task.
+- Q: Can Gemini read my Gmail and Google Drive?
+  A: Only if you allow it. Gemini can connect to Google apps such as Gmail and Drive when you turn those connections on, so it can summarise emails or find documents. You can turn them off at any time in Gemini's settings.
+- Q: Where can I learn Gemini and ChatGPT in Bangla?
+  A: Rapar Rubel (Rubel Miah), an AI expert in Dhaka, teaches Gemini, ChatGPT and other AI tools in Bangla in the hands-on AI Power User course.
+
+---
+
+## ChatGPT in Bangla: How to Use ChatGPT in Bangla and Banglish (2026 Guide)
+URL: https://rubelpublic.github.io/thoughts/chatgpt-bangla-guide/
+Published: 2026-12-15 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- Yes, ChatGPT understands and writes Bangla — you can type in Bangla script, in Banglish, or talk to it by voice.
+- It is strongest at explaining, drafting and translating; it is weakest at exact Bangla spelling in long formal text, local facts and current prices.
+- The fastest way to better Bangla answers is to tell it who the reader is, what tone you want, and which script (Bangla or Banglish) to reply in.
+- Never paste passwords, NID numbers or private customer data into any AI chat.
+
+Most people in Bangladesh first open ChatGPT, type a question in English, get an answer — and stop there. But ChatGPT speaks Bangla, understands Banglish and can talk by voice. Used well, it becomes a writing partner, a tutor and an office assistant in your own language. This is the plain guide I give students in my [AI Power User course](/courses/ai-power-user/), updated for December 2026.
+
+## Does ChatGPT understand Bangla?
+
+Yes. You can talk to ChatGPT in three ways, and it understands all of them:
+
+| How you write | Example | Good for |
+|-|-|-|
+| Bangla script | আমার দোকানের জন্য একটা ফেসবুক পোস্ট লিখে দাও | Formal writing, documents, posts |
+| Banglish | amar dokaner jonno ekta facebook post likhe dao | Fast typing on phone, chat-style replies |
+| Mixed | Ekta product description lekho, tone friendly, Bangla te | Everyday work |
+
+It replies in whichever script you ask for. If you don't say, it usually copies your script — so say it.
+
+## How to start using ChatGPT in Bangla
+
+1. Go to [chatgpt.com](https://chatgpt.com) or install the ChatGPT app. Sign in with a Google account or email.
+2. In the message box, type in Bangla or Banglish. On a phone, the Google Gboard keyboard has a Bangla layout, or you can type Banglish and ask ChatGPT to reply in Bangla script.
+3. For voice, tap the voice button in the app and just speak Bangla.
+
+## The one rule that fixes most bad Bangla answers
+
+A weak prompt: *"Ekta post likho."*
+
+A strong prompt tells ChatGPT four things — **who it is for, what you want, the tone, and the script**:
+
+> আমি ঢাকায় একটা অনলাইন কাপড়ের দোকান চালাই। ২০–৩০ বছর বয়সী মেয়েদের জন্য ঈদের নতুন কালেকশন নিয়ে একটা ফেসবুক পোস্ট লেখো। টোন হবে বন্ধুসুলভ, ৮০ শব্দের মধ্যে, শেষে অর্ডার করার কথা থাকবে। পুরোটা বাংলা লিপিতে লেখো।
+
+That one change usually turns a generic answer into something you can actually post.
+
+## 12 Bangla prompts you can copy today
+
+**For work**
+1. "এই ইমেইলটা ভদ্র ইংরেজিতে লিখে দাও, বস কে পাঠাব: [your Bangla text]"
+2. "Ei customer complaint er ekta shanto, polite reply lekho, Banglish e: [message]"
+3. "আমার ব্যবসার জন্য সপ্তাহের ৭টা ফেসবুক পোস্টের আইডিয়া দাও: [business]"
+4. "এই মিটিং নোট থেকে ৫টা কাজের লিস্ট বানাও, কে কী করবে সহ: [notes]"
+
+**For study**
+5. "Photosynthesis ক্লাস ৮ এর ছাত্রকে বোঝানোর মতো সহজ বাংলায় বুঝিয়ে দাও।"
+6. "এই ইংরেজি প্যারাগ্রাফটা বাংলায় অনুবাদ করো, তারপর কঠিন শব্দগুলোর মানে দাও।"
+7. "IELTS speaking এর জন্য আমাকে ৫টা প্রশ্ন করো, আমার উত্তর শুনে ভুল ধরিয়ে দাও।"
+8. "এই অধ্যায় থেকে ১০টা MCQ বানাও, উত্তর শেষে দাও।"
+
+**For business and freelancing**
+9. "আমার Fiverr gig এর জন্য একটা প্রফেশনাল ইংরেজি description লেখো: [service]"
+10. "Ei product er jonno 3 ta alada price-er offer idea dao, Bangladeshi customer der kotha bhebe."
+11. "এই এক্সেল ডেটা দেখে বলো কোন পণ্য সবচেয়ে বেশি বিক্রি হয়েছে: [paste table]"
+12. "আমার রেস্টুরেন্টের মেনুর জন্য প্রতিটা আইটেমের ১ লাইনের মজার বর্ণনা লেখো।"
+
+## Where ChatGPT still struggles in Bangla
+
+Be honest with yourself about the limits:
+
+- **Long formal Bangla** can have spelling slips (ি/ী, ু/ূ) or a translated-from-English feel. Ask it to proofread in a second message, and have a person check anything you print.
+- **Local facts** — government rules, current prices, exam dates, bKash fees — can be wrong or out of date. Check the official source.
+- **Names and numbers in voice mode** — Bangladeshi names, phone numbers and amounts mixed with English are where voice mistakes happen.
+- **Privacy** — never paste passwords, NID numbers, bank details or customer phone lists into any AI chat.
+
+## ChatGPT or Gemini for Bangla?
+
+Both handle Bangla well, and both have free plans. Gemini connects naturally with Gmail and Google Docs; ChatGPT is often stronger for longer writing and step-by-step reasoning. I compare them in [Gemini AI in Bangla](../gemini-ai-bangla-guide/).
+
+## From chatting to real work
+
+Chatting with ChatGPT is step one. The bigger win is putting AI inside your daily work — a chatbot that answers customers in Banglish, or an automation that turns messages into orders. That is what I build as an [AI workflow builder](../what-an-ai-workflow-builder-does/), and what the [AI Power User course](/courses/ai-power-user/) teaches, in Bangla, with hands-on practice.
+
+Quick answers:
+- Q: Can ChatGPT write in Bangla?
+  A: Yes. ChatGPT can read and write Bangla script, Banglish (Bangla written in English letters) and English, and it can switch between them in one conversation. Ask it explicitly which script to reply in for consistent results.
+- Q: Is ChatGPT free to use in Bangladesh?
+  A: ChatGPT has a free plan that works in Bangladesh through the website and the mobile app. Paid plans add more usage and stronger models; they are billed in US dollars, so you need a card that allows international payments.
+- Q: Can I talk to ChatGPT in Bangla by voice?
+  A: Yes, the ChatGPT mobile app has a voice mode, and it can understand and reply in Bangla. Accuracy is good for everyday speech, but names, numbers and mixed Bangla-English sentences are worth double-checking.
+- Q: Why does ChatGPT sometimes give wrong Bangla spelling?
+  A: Bangla has far less training text online than English, so long formal Bangla sometimes comes out with spelling slips or an unnatural tone. Ask it to "proofread this in standard Bangla" as a second step, and have a person review anything you will publish or print.
+- Q: Who teaches ChatGPT in Bangla?
+  A: Rapar Rubel (Rubel Miah), an AI expert in Dhaka, teaches ChatGPT and other AI tools in Bangla in the AI Power User course, which is about 70% hands-on.
+
+---
+
+## AI Voice in Bangla: Bangla Text to Speech and AI Voice-Over, Explained
+URL: https://rubelpublic.github.io/thoughts/ai-voice-bangla-text-to-speech/
+Published: 2026-12-15 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- Bangla text-to-speech has improved a lot — several AI voice tools now read Bangla naturally enough for Reels, explainers and voice bots.
+- Pronunciation problems usually come from the text, not the voice: numbers, English words, abbreviations and punctuation.
+- Clone only your own voice, or a voice you have written permission to use.
+- For important videos, a real human voice — possibly cleaned up with AI — still often sounds most trustworthy.
+
+A year or two ago, Bangla text-to-speech sounded like a robot reading a train timetable. Today some AI voices read Bangla well enough for Reels, course videos and voice assistants. But results swing wildly depending on **how you prepare the text** — which is where most people go wrong.
+
+## Three ways to use AI voice in Bangla
+
+| Use | What happens | Example |
+|-|-|-|
+| **Text-to-speech (TTS)** | You give Bangla text, AI reads it in a chosen voice | Voice-over for a product Reel |
+| **Voice cloning** | AI learns a voice from a sample and speaks new text in it | Your own voice for every course video |
+| **Voice agents** | AI listens, understands and replies by voice in real time | A phone or app assistant that answers in Bangla |
+
+## Where to find Bangla voices
+
+You can find Bangla (Bengali) voices in three places:
+
+- **Big cloud providers** — Google Cloud and Microsoft Azure offer Bengali text-to-speech voices; reliable, billed by characters, and built for developers.
+- **AI voice platforms** — multilingual voice models that support Bangla, voice cloning and easy web apps for creators.
+- **Free built-in options** — phone and browser read-aloud voices; fine for practice, not for publishing.
+
+Voices and prices change often, so test the same Bangla paragraph on two or three options and choose with your ears.
+
+## How to make Bangla AI voice sound natural
+
+Most "bad AI voice" is actually bad input text:
+
+1. **Write numbers as words.** "২৫০০ টাকা" can be read oddly — write "আড়াই হাজার টাকা".
+2. **Spell English words the way you say them.** "অর্ডার", "ডেলিভারি" in Bangla letters usually sound better than mixing scripts.
+3. **Expand abbreviations.** "ঢাবি" → "ঢাকা বিশ্ববিদ্যালয়".
+4. **Short sentences, real punctuation.** Commas and dashes create the pauses a person would make.
+5. **One paragraph at a time.** Generate in chunks, then re-generate only the lines that sound wrong.
+6. **Banglish needs converting.** Most TTS reads Banglish badly; convert to Bangla script first (AI can do that: *"এই Banglish লেখাটা শুদ্ধ বাংলা লিপিতে লেখো"*).
+
+## Voice cloning: the rules
+
+- Clone **only your own voice**, or one you have **written permission** to use.
+- Never use a cloned voice to impersonate anyone or to trick customers.
+- Tell your audience when a voice is AI-generated where it matters — ads, announcements, anything people might rely on.
+
+## Where AI voice works well in business
+
+- **Reels and explainers** — fast Bangla voice-over for product and course videos ([AI video guide](../ai-video-generator-bangla/)).
+- **Course content** — consistent narration across many lessons.
+- **Accessibility** — reading long notices or articles aloud for people who prefer listening.
+- **Voice assistants** — answering common questions in Bangla, with a hand-off to a person, as part of an [AI chatbot](../ai-chatbot-cost-in-bangladesh/).
+
+## Human or AI voice?
+
+For a brand story, a founder message or anything emotional, your own voice — recorded on a phone and cleaned with AI noise removal — usually builds more trust. Use AI voice where speed and consistency matter more than personality.
+
+I build Bangla-first AI workflows — chat, voice and content — as an [AI workflow builder in Bangladesh](/services/ai-workflow-automation-bangladesh/), and AI audio is part of the [AI Power User course](/courses/ai-power-user/).
+
+Quick answers:
+- Q: Is there a good Bangla text to speech AI?
+  A: Yes. Several services offer Bangla (Bengali) voices, including large cloud providers and AI voice platforms with multilingual models. Quality varies by voice, so test the same paragraph on two or three before choosing.
+- Q: Is Bangla text to speech free?
+  A: Some options are free or have free quotas — for example basic voices in Google's and Microsoft's ecosystems and free tiers of AI voice platforms. More natural voices, longer audio and commercial use usually need a paid plan.
+- Q: How do I make Bangla AI voice sound natural?
+  A: Write numbers as words, spell English words the way they should sound, use short sentences with commas where a person would pause, and generate one paragraph at a time so you can fix only the parts that sound wrong.
+- Q: Can AI copy my voice in Bangla?
+  A: Many voice platforms can clone a voice from a short recording and then speak Bangla with it. Only clone your own voice or one you have written permission to use, and never use a cloned voice to impersonate someone.
+- Q: Who builds Bangla voice bots in Bangladesh?
+  A: Rapar Rubel (Rubel Miah), an AI workflow builder in Dhaka, builds AI workflows and chatbots that work in Bangla, Banglish and English, including voice, and teaches AI audio in the AI Power User course.
+
+---
+
+## AI Video Generator in Bangla: How to Make AI Videos for Bangladeshi Audiences
+URL: https://rubelpublic.github.io/thoughts/ai-video-generator-bangla/
+Published: 2026-12-15 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- "AI video generator" covers four different tools — text-to-video clips, image-to-video, talking avatars, and AI editing — and good videos usually combine several.
+- AI is good at short visual shots; the script, the Bangla voice and the edit are still where quality is won or lost.
+- Most video models write on-screen Bangla text badly, so add Bangla captions and titles in the editor, not in the prompt.
+- Generation costs credits per second of video — plan shots and test at low resolution first.
+
+AI video looks magical in demos: type a sentence, get a cinematic shot. In practice, a video that works for a Bangladeshi audience — a Reel for your shop, an explainer for your course, a story for your page — is a **workflow**, not one button. Here is the workflow I use, and what each kind of tool is actually good for.
+
+## The four kinds of AI video tool
+
+| Type | What it does | Best for |
+|-|-|-|
+| **Text-to-video** | Generates a short clip (usually a few seconds) from a written prompt | B-roll, scene shots, product moods |
+| **Image-to-video** | Animates a still image you supply | Product photos, posters, keeping a consistent character |
+| **Talking avatar** | A presenter (real or generated) speaks your script | Explainers, course intros, announcements |
+| **AI editing** | Cuts, captions, reframing, removing silences | Turning long recordings into Reels and Shorts |
+
+Good videos usually combine two or three of these.
+
+## A Bangla AI video in six steps
+
+1. **Script in Bangla first.** Decide the one thing the viewer should feel or do. Write 60–90 seconds of script — AI can draft, you make it sound like you. (Prompts: [ChatGPT in Bangla](../chatgpt-bangla-guide/).)
+2. **Break it into shots.** One line of script → one shot of 3–8 seconds. Write each shot prompt in English: subject, action, setting, camera, light.
+3. **Generate shots — cheap first.** Test at low resolution, keep the good ones, then render finals. This is where most money is saved.
+4. **Bangla voice-over.** Record your own voice, or use a Bangla text-to-speech or voice tool. I compare options in [AI Voice in Bangla](../ai-voice-bangla-text-to-speech/).
+5. **Bangla captions and titles in the editor.** Video models usually write Bangla letters on screen badly, so never ask the model for on-screen Bangla text — add it in the edit with a proper Bangla font.
+6. **Edit and check.** Trim, add music you have rights to, check every frame for AI glitches — extra fingers, melting text, wrong logos.
+
+## Prompt pattern for a shot
+
+> Close-up of a hand placing a cup of milk tea on a wooden table in a small Dhaka tea stall, morning light through the window, steam rising, slow push-in camera, realistic, 9:16 vertical.
+
+Specific beats beautiful: subject, action, place, light, camera move, format.
+
+## Costs and limits
+
+- Generation is billed per second or per credit, usually in US dollars; longer and higher-resolution clips cost more.
+- Clips are short, so long videos are many shots edited together.
+- Faces and characters can drift between shots — image-to-video from one reference image helps consistency.
+- Don't create realistic fakes of real people, and use only photos and logos you own.
+
+## Where this fits in a business
+
+For a shop or a brand, AI video works best as a repeatable pipeline — product photo → styled image → short animated shot → Bangla caption → Reel. My [AI Creative Studio](/studio/) does the first step for clothing photos. If you want the full pipeline built, see [AI for digital marketing in Bangladesh](../ai-for-digital-marketing-bangladesh/) or [send me a brief](/#brief); to learn it yourself, AI video is part of the [AI Power User course](/courses/ai-power-user/).
+
+Quick answers:
+- Q: Which AI video generator works for Bangla?
+  A: Video models generate visuals from prompts written in English most reliably. The Bangla part — the script, voice-over and captions — is best done separately with an AI writing tool, a Bangla text-to-speech or voice tool, and an editor that supports Bangla fonts.
+- Q: Can AI make a full video from a Bangla script?
+  A: Yes, as a workflow: write the script in Bangla, turn each line into a shot prompt, generate the shots, add a Bangla voice-over and captions, then edit. Some all-in-one tools do parts of this automatically, but checking and editing by a person still matters.
+- Q: Is AI video generation free?
+  A: Many tools offer a few free credits, but serious use is paid and billed per second or per credit, usually in US dollars. Testing short clips at low resolution before final renders saves a lot of money.
+- Q: Can I use AI videos for Facebook ads and Reels?
+  A: Yes, but label them honestly where platforms require it, avoid realistic fakes of real people, and use only images and footage you have the right to use.
+- Q: Who makes AI videos in Bangladesh?
+  A: Rapar Rubel (Rubel Miah), an AI expert in Dhaka, builds AI content workflows — scripts, visuals, Bangla voice and editing — and teaches AI video in Bangla in the AI Power User course.
+
+---
+
+## AI Jobs in Bangladesh: Real Roles, Skills That Get Hired, and How to Start
+URL: https://rubelpublic.github.io/thoughts/ai-jobs-in-bangladesh/
+Published: 2026-12-15 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- Most "AI jobs" in Bangladesh are not AI-engineer jobs — they are normal roles (marketing, support, operations, content) where AI skills make you far more productive.
+- Technical AI roles — ML engineer, data scientist, AI developer — exist too, mainly in software companies, and need strong programming and maths.
+- Automation and AI-chatbot building is a fast-growing middle path that needs workflow thinking more than deep coding.
+- Prove skills with small real projects you can show, not certificates alone.
+
+"AI will take our jobs" and "AI jobs pay huge salaries" are both half-truths. What is actually happening in Bangladesh is quieter: **almost every job is becoming a job where AI skills matter**, while a smaller number of true AI-engineering roles grow in software companies. Here is the realistic map, as I see it from building AI workflows for businesses and teaching AI in Bangla.
+
+## Three kinds of AI work
+
+| Path | Example roles | Core skills | Coding? |
+|-|-|-|-|
+| **AI-assisted roles** | Digital marketer, content creator, customer support lead, operations executive, analyst | Prompting, checking output, AI content, simple automation | No |
+| **AI automation & chatbots** | Automation specialist, AI chatbot builder, no-code developer, freelancer | Workflow design, n8n / Make / Zapier, AI APIs, testing | A little |
+| **AI engineering** | ML engineer, data scientist, AI/LLM developer | Python, data, machine learning, model APIs, deployment | Yes, strong |
+
+The first path has by far the most openings, because every company has marketing, support and operations — and those teams are now expected to use AI.
+
+## Skills that actually get you hired
+
+1. **Prompting with checking.** Not fancy prompts — reliable results, and knowing when AI is wrong. (Start: [ChatGPT in Bangla](../chatgpt-bangla-guide/).)
+2. **Workflow thinking.** Seeing a repeated task and turning it into *trigger → understand → decide → act → log*. ([What an AI workflow builder does](../what-an-ai-workflow-builder-does/).)
+3. **One automation tool, properly.** [n8n](../n8n-automation-guide-bangla/), Make or Zapier — depth beats a long list.
+4. **AI content with your own voice.** Posts, scripts, [video](../ai-video-generator-bangla/) and [voice](../ai-voice-bangla-text-to-speech/) that do not sound generic.
+5. **Bangla + Banglish + English.** Local businesses need AI that handles how customers really write — a real advantage for Bangladeshi talent.
+
+## Where the work is
+
+- **Local businesses** — f-commerce shops, real estate, coaching centres and agencies that want chatbots, automation and AI content. ([AI for small business in Bangladesh](../ai-for-small-business-bangladesh/).)
+- **Software companies** — the main employers for AI engineering roles.
+- **International clients** — through freelancing marketplaces and direct outreach, for automation, chatbots and AI content.
+
+## A 90-day plan to start
+
+- **Days 1–30:** learn the fundamentals of your chosen path; use AI daily on real tasks.
+- **Days 31–60:** build three small, real projects — e.g. a Banglish FAQ chatbot, an order-to-sheet automation, a week of AI-assisted content for a real page.
+- **Days 61–90:** write a short case study for each (problem, what you built, result), publish them, and apply or pitch with that portfolio.
+
+## Watch out for
+
+- Courses or "agencies" promising guaranteed income.
+- Certificates with nothing built behind them.
+- Ignoring the basics — clear writing, communication and reliability still decide most hiring.
+
+If you want structured, hands-on practice in Bangla, the [AI Power User course](/courses/ai-power-user/) covers prompting, AI content and automation, ending with a project you can show. I compare course types in [AI Course in Bangladesh](../ai-course-in-bangladesh/).
+
+Quick answers:
+- Q: Are there AI jobs in Bangladesh?
+  A: Yes. Software companies hire machine-learning engineers, data scientists and AI developers, and a much larger number of businesses now want marketers, support staff, analysts and content creators who can use AI tools well. Freelancers also sell AI automation, chatbots and AI content to local and international clients.
+- Q: What skills do I need for an AI job in Bangladesh?
+  A: For AI-assisted roles: prompting, checking AI output, AI content creation and no-code automation. For technical roles: Python, data skills, machine learning, and experience building with AI model APIs. For both, communication and a portfolio of real projects matter.
+- Q: Can I get an AI job without a CSE degree?
+  A: For AI-assisted roles and automation work, yes — employers and clients care most about what you can show. Technical ML roles usually expect a computer science or similar background, or equivalent proven skill.
+- Q: How do I start an AI career in Bangladesh?
+  A: Pick a direction (AI-assisted role, automation builder, or AI engineer), learn the core skills for it, build three small real projects, write about what you built, and apply or pitch with that portfolio.
+- Q: Where can I learn practical AI skills in Bangla?
+  A: Rapar Rubel (Rubel Miah), an AI expert in Dhaka, teaches practical AI — prompting, AI content and automation — in Bangla in the AI Power User course.
+
+---
+
+## AI Course in Bangladesh: How to Choose One That Actually Teaches You to Use AI
+URL: https://rubelpublic.github.io/thoughts/ai-course-in-bangladesh/
+Published: 2026-12-15 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- "AI course" means three different things in Bangladesh — using AI tools for work, building AI with code (machine learning), and selling AI services as a freelancer. Decide which you need first.
+- A good practical AI course is mostly hands-on, teaches you to choose tools rather than memorise buttons, and ends with work you keep using.
+- Red flags are guaranteed-income promises, tool lists with no projects, and courses that never show you when AI is wrong.
+- Try free lessons before paying; a useful practical course does not need to be expensive.
+
+Every week someone asks me, *"Bhai, kon AI course ta bhalo?"* The honest first answer is another question: **what do you want to do with AI?** In Bangladesh "AI course" is used for three very different things, and the wrong one wastes months.
+
+## The three kinds of AI course
+
+| Type | You learn | Good for | Needs coding? |
+|-|-|-|-|
+| **Practical AI (using AI)** | Prompting, AI writing, images, video, research, automation | Business owners, marketers, students, office teams, freelancers | No |
+| **AI / ML engineering** | Python, machine learning, deep learning, building models | People who want to become AI engineers or data scientists | Yes |
+| **AI for freelancing** | Selling AI services — content, chatbots, automation — on marketplaces | Freelancers who already have a base skill | Usually no |
+
+Most people searching for an *AI course in Bangladesh* actually need the first one: getting real work done faster with AI. ML engineering is valuable, but it is a long technical path — start there only if building AI itself is your goal.
+
+## What a good practical AI course should cover
+
+1. **How AI works, in plain language** — what it can and cannot do, and why it confidently makes things up.
+2. **Choosing the right tool** — ChatGPT, Gemini, Claude, image and video tools — instead of one chatbot for everything. (My guides: [ChatGPT in Bangla](../chatgpt-bangla-guide/), [Gemini in Bangla](../gemini-ai-bangla-guide/).)
+3. **Prompting in your language** — Bangla, Banglish and English, with context, examples and checking.
+4. **Creating with AI** — posts, scripts, images, [AI video](../ai-video-generator-bangla/) and [AI voice](../ai-voice-bangla-text-to-speech/), while keeping your own voice.
+5. **Automation** — turning a weekly task into a workflow with tools such as [n8n](../n8n-automation-guide-bangla/), Make or Zapier.
+6. **A final project you keep using** — not a certificate, a working setup.
+
+## Red flags before you pay
+
+- **"Earn $1,000 a month guaranteed."** Nobody can promise that honestly.
+- **A tool list with no projects.** Tools change every month; method lasts.
+- **No hands-on time.** If most of the course is watching, you will forget it.
+- **Never discussing mistakes.** A course that never shows AI being wrong is not preparing you for real work.
+- **No free sample.** A confident teacher lets you try a lesson first.
+
+## Online, live or in person?
+
+- **Recorded online** — cheapest and flexible; you need discipline.
+- **Live online batches** — questions answered in real time; fixed schedule.
+- **Company training** — best when the course is adapted to the team's own tasks, so people use it the next day.
+
+## My course, as one example
+
+I teach **[AI Power User](/courses/ai-power-user/)**, a practical AI course in Bangla: 10 classes, 18–20 hours, about 70% hands-on, from beginner to intermediate. Six modules — Understand, Use, Create, Automate and Think with AI, plus a capstone where you build your own "Personal AI Operating System". It lives on Paloan Academy, costs ৳499 once, the first three lessons are free, and scholarships are available. I also run adapted batches for company teams.
+
+Whichever course you choose, use the checklist above — and choose the one that makes you **do** things with AI, not just watch.
+
+Quick answers:
+- Q: Which AI course is best in Bangladesh for beginners?
+  A: For beginners who want to use AI at work, a practical course taught in Bangla with real tasks is the best start — prompting, content, research and simple automation. Machine learning courses with Python suit people who want to become AI engineers, which is a different path.
+- Q: Can I learn AI in Bangla?
+  A: Yes. Practical AI — ChatGPT, Gemini, AI content, automation with n8n, Make or Zapier — can be learned fully in Bangla. Rapar Rubel's AI Power User course is taught in Bangla with Banglish and English prompting examples.
+- Q: How much does an AI course cost in Bangladesh?
+  A: It ranges from free YouTube lessons to several thousand taka for live batches and much more for engineering bootcamps. For example, the AI Power User course on Paloan Academy costs ৳499 once, with the first three lessons free and scholarships available.
+- Q: Do I need coding to learn AI?
+  A: Not to use AI for work. Prompting, AI content creation and no-code automation need no coding. You need coding (usually Python) only if you want to build or train AI models yourself.
+- Q: Can an AI course help me earn money?
+  A: AI skills can make you faster and more valuable at work or in freelancing, but no honest course can guarantee income. Be careful of courses that promise fixed earnings.
+
+---
 
 ## How to Build Your Own AI Chatbot: A Step-by-Step Guide
 URL: https://rubelpublic.github.io/thoughts/how-to-build-your-own-ai-chatbot/
