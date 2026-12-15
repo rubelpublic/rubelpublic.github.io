@@ -1,5 +1,166 @@
 [
   {
+    "id": "n8n-automation-guide-bangla",
+    "title": "n8n Automation for Beginners: Your First Workflow, Explained in Plain Language",
+    "url": "https://rubelpublic.github.io/thoughts/n8n-automation-guide-bangla/",
+    "description": "n8n automation for beginners: triggers, nodes and data, a first workflow in an hour, adding AI, and real n8n ideas for businesses in Bangladesh.",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "tags": [
+      "n8n automation",
+      "n8n tutorial",
+      "n8n Bangla",
+      "workflow automation",
+      "AI automation Bangladesh",
+      "n8n AI agent"
+    ],
+    "summary": [
+      "n8n is a workflow automation tool — you connect apps and tell it \"when this happens, do these steps\", visually, node by node.",
+      "Every workflow is a trigger plus a chain of nodes that pass data along; once you understand that, every n8n workflow reads the same way.",
+      "Start with one small, boring task (form to sheet to notification) before building AI agents.",
+      "n8n can run on n8n Cloud or on your own server; self-hosting is cheaper but someone must maintain it."
+    ],
+    "language": "en"
+  },
+  {
+    "id": "gemini-ai-bangla-guide",
+    "title": "Gemini AI in Bangla: How to Use Google Gemini in Bangla (and When to Pick It Over ChatGPT)",
+    "url": "https://rubelpublic.github.io/thoughts/gemini-ai-bangla-guide/",
+    "description": "How to use Google Gemini AI in Bangla and Banglish, with Gmail and Docs, plus an honest Gemini vs ChatGPT comparison for Bangladeshi users.",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "tags": [
+      "Gemini AI Bangla",
+      "Google Gemini Bangla",
+      "Gemini vs ChatGPT",
+      "Bangla AI",
+      "AI tools Bangladesh",
+      "AI for students"
+    ],
+    "summary": [
+      "Google Gemini understands and writes Bangla, Banglish and English, and it is free to start with a Google account.",
+      "Its biggest advantage for Bangladeshi users is that it lives inside Google — Gmail, Docs, Drive, YouTube and Android.",
+      "For long Bangla writing, compare it with ChatGPT on your own task; both make occasional Bangla spelling slips, so proofread.",
+      "Use Gemini when your work is already in Google; use ChatGPT when you want a writing and reasoning partner. Many people use both."
+    ],
+    "language": "en"
+  },
+  {
+    "id": "chatgpt-bangla-guide",
+    "title": "ChatGPT in Bangla: How to Use ChatGPT in Bangla and Banglish (2026 Guide)",
+    "url": "https://rubelpublic.github.io/thoughts/chatgpt-bangla-guide/",
+    "description": "How to use ChatGPT in Bangla and Banglish: typing, voice, 12 ready-to-copy Bangla prompts, and where it still makes mistakes. 2026 guide.",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "tags": [
+      "ChatGPT Bangla",
+      "ChatGPT in Bangla",
+      "Bangla AI",
+      "Banglish prompts",
+      "AI for beginners Bangladesh",
+      "prompt writing"
+    ],
+    "summary": [
+      "Yes, ChatGPT understands and writes Bangla — you can type in Bangla script, in Banglish, or talk to it by voice.",
+      "It is strongest at explaining, drafting and translating; it is weakest at exact Bangla spelling in long formal text, local facts and current prices.",
+      "The fastest way to better Bangla answers is to tell it who the reader is, what tone you want, and which script (Bangla or Banglish) to reply in.",
+      "Never paste passwords, NID numbers or private customer data into any AI chat."
+    ],
+    "language": "en"
+  },
+  {
+    "id": "ai-voice-bangla-text-to-speech",
+    "title": "AI Voice in Bangla: Bangla Text to Speech and AI Voice-Over, Explained",
+    "url": "https://rubelpublic.github.io/thoughts/ai-voice-bangla-text-to-speech/",
+    "description": "AI voice in Bangla: Bangla text to speech options, how to get natural pronunciation, voice cloning rules, and where AI voice works best.",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "tags": [
+      "AI voice Bangla",
+      "Bangla text to speech AI",
+      "Bangla TTS",
+      "AI voice-over Bangla",
+      "Bangla voice AI",
+      "AI content creation Bangla"
+    ],
+    "summary": [
+      "Bangla text-to-speech has improved a lot — several AI voice tools now read Bangla naturally enough for Reels, explainers and voice bots.",
+      "Pronunciation problems usually come from the text, not the voice: numbers, English words, abbreviations and punctuation.",
+      "Clone only your own voice, or a voice you have written permission to use.",
+      "For important videos, a real human voice — possibly cleaned up with AI — still often sounds most trustworthy."
+    ],
+    "language": "en"
+  },
+  {
+    "id": "ai-video-generator-bangla",
+    "title": "AI Video Generator in Bangla: How to Make AI Videos for Bangladeshi Audiences",
+    "url": "https://rubelpublic.github.io/thoughts/ai-video-generator-bangla/",
+    "description": "AI video generator in Bangla: the four kinds of AI video tool, a 6-step workflow with Bangla script, voice and captions, and costs to expect.",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "tags": [
+      "AI video generator Bangla",
+      "AI video Bangla",
+      "AI video editing Bangla",
+      "text to video AI",
+      "AI content creation Bangla",
+      "AI for creators Bangladesh"
+    ],
+    "summary": [
+      "\"AI video generator\" covers four different tools — text-to-video clips, image-to-video, talking avatars, and AI editing — and good videos usually combine several.",
+      "AI is good at short visual shots; the script, the Bangla voice and the edit are still where quality is won or lost.",
+      "Most video models write on-screen Bangla text badly, so add Bangla captions and titles in the editor, not in the prompt.",
+      "Generation costs credits per second of video — plan shots and test at low resolution first."
+    ],
+    "language": "en"
+  },
+  {
+    "id": "ai-jobs-in-bangladesh",
+    "title": "AI Jobs in Bangladesh: Real Roles, Skills That Get Hired, and How to Start",
+    "url": "https://rubelpublic.github.io/thoughts/ai-jobs-in-bangladesh/",
+    "description": "AI jobs in Bangladesh in 2026: real AI and AI-assisted roles, the skills employers and clients pay for, and a 90-day plan to get started.",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "tags": [
+      "AI jobs in Bangladesh",
+      "AI career Bangladesh",
+      "AI skills",
+      "freelancing with AI Bangladesh",
+      "AI automation jobs",
+      "learn AI in Bangla"
+    ],
+    "summary": [
+      "Most \"AI jobs\" in Bangladesh are not AI-engineer jobs — they are normal roles (marketing, support, operations, content) where AI skills make you far more productive.",
+      "Technical AI roles — ML engineer, data scientist, AI developer — exist too, mainly in software companies, and need strong programming and maths.",
+      "Automation and AI-chatbot building is a fast-growing middle path that needs workflow thinking more than deep coding.",
+      "Prove skills with small real projects you can show, not certificates alone."
+    ],
+    "language": "en"
+  },
+  {
+    "id": "ai-course-in-bangladesh",
+    "title": "AI Course in Bangladesh: How to Choose One That Actually Teaches You to Use AI",
+    "url": "https://rubelpublic.github.io/thoughts/ai-course-in-bangladesh/",
+    "description": "How to choose an AI course in Bangladesh in 2026: the three kinds of AI course, what a practical course should cover, red flags and prices.",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "tags": [
+      "AI course in Bangladesh",
+      "AI course Bangla",
+      "learn AI in Bangla",
+      "ChatGPT course Bangla",
+      "AI automation course Bangla",
+      "prompt engineering course Bangla"
+    ],
+    "summary": [
+      "\"AI course\" means three different things in Bangladesh — using AI tools for work, building AI with code (machine learning), and selling AI services as a freelancer. Decide which you need first.",
+      "A good practical AI course is mostly hands-on, teaches you to choose tools rather than memorise buttons, and ends with work you keep using.",
+      "Red flags are guaranteed-income promises, tool lists with no projects, and courses that never show you when AI is wrong.",
+      "Try free lessons before paying; a useful practical course does not need to be expensive."
+    ],
+    "language": "en"
+  },
+  {
     "id": "how-to-build-your-own-ai-chatbot",
     "title": "How to Build Your Own AI Chatbot: A Step-by-Step Guide",
     "url": "https://rubelpublic.github.io/thoughts/how-to-build-your-own-ai-chatbot/",
