@@ -25,6 +25,7 @@ STATIC_PAGES = [
     ('/bn/', '2026-11-24', '0.9'),
     ('/work/proyojon-shop/', '2026-11-29', '0.7'),
     ('/work/cap-on-head/', '2026-11-29', '0.7'),
+    ('/world/', '2026-12-10', '0.7'),
 ]
 DATES = {p: d for p, d, _ in STATIC_PAGES}
 E = html.escape
