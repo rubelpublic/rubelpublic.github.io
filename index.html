@@ -2507,7 +2507,7 @@ img,svg,video{max-width:100%}
       }catch(e){conv=null;busy();}
     }
     function busy(){setState('idle','Line busy');line.textContent='Paloan is busy right now. ';line.classList.remove('you');
-      var a=document.createElement('a');a.href=FALLBACK;a.target='_blank';a.rel='noopener';a.textContent='Try it on ElevenLabs ↗';a.style.color='inherit';line.appendChild(a);}
+      var a=document.createElement('a');a.href=FALLBACK;a.target='_blank';a.rel='noopener';a.textContent='Talk to Paloan here ↗';a.style.color='inherit';line.appendChild(a);}
     async function stop(){var c=conv;conv=null;if(c){try{await c.endSession()}catch(_){}}t0=0;setState('idle','Call ended');}
     btn.addEventListener('click',function(){if(mode==='idle')start();else if(mode!=='connecting')stop();});
     addEventListener('pagehide',function(){if(conv)try{conv.endSession()}catch(_){}});
