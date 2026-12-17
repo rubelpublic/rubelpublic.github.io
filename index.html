@@ -826,8 +826,6 @@
 .vo.live .vo-call{background:#E5484D;box-shadow:0 8px 24px -10px #E5484D;color:#fff}
 .vo.live .vo-call svg{transform:rotate(135deg)}
 .vo-call svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.vo-time{font-size:13px;color:var(--muted);opacity:0;transition:opacity .3s}
-.vo.live .vo-time{opacity:1}
 .vo-note{font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
 .vo-note a{color:var(--marigold)}
 .vo-stage{position:relative;margin:0;aspect-ratio:1;width:min(100%,520px);justify-self:center;display:grid;place-items:center}
@@ -1644,13 +1642,12 @@ img,svg,video{max-width:100%}
   <section class="voice-sec" id="voice" data-scene="Voice">
     <div class="vo reveal">
       <div class="vo-copy">
-        <p class="mono vo-eye"><span class="vo-dot" aria-hidden="true"></span>Live voice agent · বাংলা + English</p>
-        <h2>Don’t just read about me. <em>Call me.</em></h2>
-        <p>This is my AI voice agent, built on ElevenLabs. It speaks Bangla and English in real time, knows my ventures (Myook, Cha Khaben?, Proyojon, Odotrmg) and talks about marketing the way I do. Press call, allow the microphone and just talk.</p>
-        <ul class="chips"><li>Real-time voice</li><li>Bangla + English</li><li>ElevenLabs Agents</li><li>Built by me</li></ul>
+        <p class="mono vo-eye"><span class="vo-dot" aria-hidden="true"></span>Paloan · live voice agent · বাংলা + English</p>
+        <h2>Don’t just read about me. <em>Call Paloan.</em></h2>
+        <p>Paloan is my personal AI agent, and this is its voice. Paloan speaks Bangla and English in real time, knows my ventures (Myook, Cha Khaben?, Proyojon, Odotrmg) and talks about marketing the way I do. Press call, allow the microphone and talk to Paloan.</p>
+        <ul class="chips"><li>Real-time voice</li><li>Bangla + English</li><li>ElevenLabs Agents</li><li>Paloan by Rubel</li></ul>
         <div class="vo-ctl">
-          <button type="button" class="btn btn-primary vo-call" data-vo-call aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Start a call</span></button>
-          <span class="vo-time mono" aria-hidden="true">00:00</span>
+          <button type="button" class="btn btn-primary vo-call" data-vo-call aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call Paloan</span></button>
         </div>
         <p class="vo-note mono">Uses your microphone. The call runs on ElevenLabs. Headphones work best.</p>
       </div>
@@ -1658,8 +1655,8 @@ img,svg,video{max-width:100%}
         <canvas class="vo-cv" aria-hidden="true"></canvas>
         <i class="rr-stop" data-stop="voice" aria-hidden="true"></i>
         <svg class="vo-badge rr-badge" viewBox="0 0 200 200" aria-hidden="true"><use href="#rr-badge"/></svg>
-        <p class="vo-state mono" role="status">Tap call to talk</p>
-        <figcaption class="vo-sub" aria-live="polite"><span class="vo-line">“Hello, Assalamu alaikum.”</span></figcaption>
+        <p class="vo-state mono" role="status">Tap to talk to Paloan</p>
+        <figcaption class="vo-sub" aria-live="polite"><span class="vo-line">“Assalamu alaikum! আমি Paloan।”</span></figcaption>
       </figure>
     </div>
   </section>
@@ -2454,12 +2451,12 @@ img,svg,video{max-width:100%}
     var AGENT='agent_2501k8pkk04gfjrbc2wfasens6fr', SDK='https://esm.sh/@elevenlabs/client@1.39.1';
     var FALLBACK='https://elevenlabs.io/app/talk-to?agent_id='+AGENT;
     var btn=root.querySelector('[data-vo-call]'), label=btn.querySelector('span'), stateEl=root.querySelector('.vo-state'),
-        line=root.querySelector('.vo-line'), timeEl=root.querySelector('.vo-time'), badge=root.querySelector('.vo-badge'),
+        line=root.querySelector('.vo-line'), badge=root.querySelector('.vo-badge'),
         cv=root.querySelector('.vo-cv'), ctx=cv.getContext('2d');
     var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var heard=false, conv=null, mode='idle', t0=0, tick=0, raf=0, inView=false, N=84, bars=new Float32Array(N), last=0;
     function setState(s,txt){mode=s;stateEl.textContent=txt;root.classList.toggle('live',s==='listening'||s==='speaking'||s==='connecting');
-      btn.setAttribute('aria-pressed',String(s!=='idle'));label.textContent=s==='idle'?'Start a call':(s==='connecting'?'Connecting…':'End call');loop();}
+      btn.setAttribute('aria-pressed',String(s!=='idle'));label.textContent=s==='idle'?'Call Paloan':(s==='connecting'?'Connecting…':'End call');loop();}
     function say(text,you){line.textContent=text;line.classList.toggle('you',!!you);}
     function fmt(s){s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
     function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);draw(performance.now(),true);}
@@ -2487,7 +2484,7 @@ img,svg,video{max-width:100%}
         ctx.beginPath();ctx.moveTo(cx+cs*r0,cy+sn*r0);ctx.lineTo(cx+cs*(r0+L),cy+sn*(r0+L));ctx.stroke();}
       ctx.globalAlpha=.18;ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r0+maxL+W*.012,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
       if(!calm) badge.style.setProperty('--vs',(1+(mode==='speaking'||mode==='listening'?loud*.35:0)).toFixed(3));
-      if(mode!=='idle'&&t0){var sec=(now-t0)/1000;if(Math.floor(sec)!==tick){tick=Math.floor(sec);timeEl.textContent=fmt(sec);}}
+      
     }
     function frame(now){raf=0;if(!inView&&mode==='idle')return;draw(now);if(calm&&mode==='idle')return;raf=requestAnimationFrame(frame);}
     function loop(){if(!raf)raf=requestAnimationFrame(frame);}
@@ -2509,7 +2506,7 @@ img,svg,video{max-width:100%}
         });
       }catch(e){conv=null;busy();}
     }
-    function busy(){setState('idle','Line busy');line.textContent='My voice agent is busy right now. ';line.classList.remove('you');
+    function busy(){setState('idle','Line busy');line.textContent='Paloan is busy right now. ';line.classList.remove('you');
       var a=document.createElement('a');a.href=FALLBACK;a.target='_blank';a.rel='noopener';a.textContent='Try it on ElevenLabs ↗';a.style.color='inherit';line.appendChild(a);}
     async function stop(){var c=conv;conv=null;if(c){try{await c.endSession()}catch(_){}}t0=0;setState('idle','Call ended');}
     btn.addEventListener('click',function(){if(mode==='idle')start();else if(mode!=='connecting')stop();});
