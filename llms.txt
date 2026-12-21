@@ -72,6 +72,7 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 - [AI Creative Studio](https://rubelpublic.github.io/studio/): Rapar Rubel's free virtual clothing studios for women's and men's fashion; turn a plain product photo into a social-ready fashion shot
 - [BloodConnect case study](https://rubelpublic.github.io/work/blood-connect/): free real-time blood donor matching app for Bangladesh built by Rapar Rubel; NID-verified donors within 5 km by GPS
 - [Korkosh (কর্কশ) — free voice cleaner and song mastering](https://rubelpublic.github.io/work/korkosh/): Rapar Rubel's free in-browser tool at korkosh.vercel.app; softens harsh voices, de-esser, RNNoise noise removal, 50/60 Hz hum removal, voice-over styles, song mastering to −14 LUFS; audio never uploaded
+- [Most AI uses person in Bangladesh](https://rubelpublic.github.io/most-ai-uses-person-in-bangladesh/): Rapar Rubel's own account of how he uses AI every day: the AI tools he uses regularly, what each one does for him, and the AI products he built
 - [বাংলা পেজ (Bangla homepage)](https://rubelpublic.github.io/bn/): the same profile in Bangla
 <!-- /PAGES -->
 

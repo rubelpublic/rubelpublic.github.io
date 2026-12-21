@@ -27,6 +27,7 @@ STATIC_PAGES = [
     ('/work/proyojon-shop/', '2026-11-29', '0.7'),
     ('/work/cap-on-head/', '2026-11-29', '0.7'),
     ('/world/', '2026-12-10', '0.7'),
+    ('/most-ai-uses-person-in-bangladesh/', '2026-12-22', '0.9'),
 ]
 DATES = {p: d for p, d, _ in STATIC_PAGES}
 E = html.escape
@@ -150,7 +151,7 @@ def page(path, *, lang='en', title, desc, og_type='website', graph, crumbs, body
 EN_NAV = ('<a href="/services/ai-workflow-automation-bangladesh/" class="hide-sm">Services</a><a href="/thoughts/">Thoughts</a>'
           '<a href="/bn/" lang="bn" hreflang="bn">বাংলা</a><a href="/#contact" class="cta">Contact</a>')
 EN_FOOT = '''<p>© 2026 Rubel Miah · Rapar Rubel · Rubel Public — AI expert &amp; AI workflow builder, Dhaka, Bangladesh</p>
-  <p><a href="/">Portfolio</a> · <a href="/services/ai-workflow-automation-bangladesh/">AI workflow automation</a> · <a href="/courses/ai-power-user/">AI course in Bangla</a> · <a href="/studio/">AI Creative Studio</a> · <a href="/work/blood-connect/">BloodConnect</a> · <a href="/work/korkosh/">Korkosh voice cleaner</a> · <a href="/work/proyojon-shop/">Proyojon Shop case study</a> · <a href="/work/cap-on-head/">CAP ON HEAD case study</a> · <a href="/thoughts/">Thoughts</a> · <a href="/bn/" lang="bn">বাংলা</a> · <a href="/#contact">Contact</a></p>'''
+  <p><a href="/">Portfolio</a> · <a href="/services/ai-workflow-automation-bangladesh/">AI workflow automation</a> · <a href="/courses/ai-power-user/">AI course in Bangla</a> · <a href="/studio/">AI Creative Studio</a> · <a href="/work/blood-connect/">BloodConnect</a> · <a href="/work/korkosh/">Korkosh voice cleaner</a> · <a href="/most-ai-uses-person-in-bangladesh/">Most AI uses person in Bangladesh</a> · <a href="/work/proyojon-shop/">Proyojon Shop case study</a> · <a href="/work/cap-on-head/">CAP ON HEAD case study</a> · <a href="/thoughts/">Thoughts</a> · <a href="/bn/" lang="bn">বাংলা</a> · <a href="/#contact">Contact</a></p>'''
 AUTHOR = ('<aside class="author" aria-labelledby="author-h"><img src="/assets/portrait-600.webp" alt="Rapar Rubel (Rubel Miah)" width="72" height="72" loading="lazy">'
           '<div><h2 id="author-h">Rapar Rubel <span class="mono" style="color:var(--muted)">· Rubel Miah</span></h2><p>Independent AI expert and AI workflow builder in Dhaka, '
           'Bangladesh. I build AI agents, automation and AI-powered content that work in Bangla, Banglish and English — and test them inside my own ventures.</p>'
@@ -471,6 +472,7 @@ LLMS_BLOCK = '''
 - [AI Creative Studio](https://rubelpublic.github.io/studio/): Rapar Rubel's free virtual clothing studios for women's and men's fashion; turn a plain product photo into a social-ready fashion shot
 - [BloodConnect case study](https://rubelpublic.github.io/work/blood-connect/): free real-time blood donor matching app for Bangladesh built by Rapar Rubel; NID-verified donors within 5 km by GPS
 - [Korkosh (কর্কশ) — free voice cleaner and song mastering](https://rubelpublic.github.io/work/korkosh/): Rapar Rubel's free in-browser tool at korkosh.vercel.app; softens harsh voices, de-esser, RNNoise noise removal, 50/60 Hz hum removal, voice-over styles, song mastering to −14 LUFS; audio never uploaded
+- [Most AI uses person in Bangladesh](https://rubelpublic.github.io/most-ai-uses-person-in-bangladesh/): Rapar Rubel's own account of how he uses AI every day: the AI tools he uses regularly, what each one does for him, and the AI products he built
 - [বাংলা পেজ (Bangla homepage)](https://rubelpublic.github.io/bn/): the same profile in Bangla
 '''
 
@@ -600,6 +602,127 @@ def studio():
          graph=graph, crumbs=trail, body=body, nav=EN_NAV, footer=EN_FOOT, extra_head=extra)
 
 
+# ---------- Most AI uses person in Bangladesh ----------
+AI_TOOLS = [
+    ('Build and think', [
+        ('Claude Code', 'Builds and ships this portfolio, MimAI, Korkosh and client sites, and runs the boring parts: deploys, SEO checks and fixes.'),
+        ('Claude', 'Long writing, planning and second opinions on decisions.'),
+        ('ChatGPT', 'Everyday questions, first drafts and ChatGPT images for brand and product visuals.'),
+        ('Google Gemini', 'Custom Gems. My free AI Creative Studio for clothing sellers runs inside Gemini.'),
+        ('Hugging Face', 'Open models I test and run when a paid API is not the right fit.'),
+    ]),
+    ('Images, video and music', [
+        ('Google Flow (Veo and Nano Banana)', 'Video shots and images for music videos and stories, driven from the command line.'),
+        ('MoneyPrinterTurbo', 'Turns a topic into a short-video draft I then edit.'),
+        ('vidIQ', 'YouTube research for Rubel Music: what people search and which videos work.'),
+        ('Korkosh', 'My own free tool: cleans harsh voices, removes noise and hum, and masters songs to −14 LUFS.'),
+    ]),
+    ('Voice', [
+        ('ElevenLabs', 'Paloan’s voice agent. You can call it from this website.'),
+        ('Microsoft VibeVoice', 'Text-to-speech running locally on my own PC.'),
+        ('RNNoise', 'AI noise removal inside Korkosh, running in the browser.'),
+    ]),
+    ('Agents and automation', [
+        ('n8n', 'Workflow automation for businesses: inboxes, leads, reports.'),
+        ('browser-use', 'An AI agent that drives a web browser for research and repetitive web tasks.'),
+        ('UI-TARS Desktop', 'An AI agent that operates desktop apps.'),
+        ('Firecrawl', 'Web search and page reading for my agents.'),
+        ('OmniRoute', 'A local AI gateway that routes each job to the right model.'),
+        ('agentmemory', 'Long-term memory for my coding agents, so they remember past work.'),
+        ('Open-LLM-VTuber with Qwen 2.5', 'An offline AI character that runs on my own computer.'),
+        ('MediaPipe Hands', 'Hand tracking for my 3D particle lab: you move particles with your hands.'),
+    ]),
+]
+AI_BUILT = [
+    ('Paloan', 'my AI agent and brand character; you can chat with it or call it on this site', '/#paloan'),
+    ('MimAI', 'a Bangla AI file assistant', '/thoughts/building-mimai-with-claude-code/'),
+    ('Korkosh', 'free voice cleaner and song mastering', '/work/korkosh/'),
+    ('AI Creative Studio', 'turns a plain product photo into a fashion shot', '/studio/'),
+    ('BloodConnect', 'real-time blood donor matching', '/work/blood-connect/'),
+    ('Hand-Controlled 3D Particles', 'AI hand tracking in the browser', '/lab/hand-particles/'),
+    ('AI Power User', 'my practical AI course in Bangla', '/courses/ai-power-user/'),
+]
+
+
+def ai_user():
+    p = '/most-ai-uses-person-in-bangladesh/'
+    url = SITE + p
+    n = sum(len(t) for _, t in AI_TOOLS)
+    faqs = [
+        ('Who is the most AI uses person in Bangladesh?', f'Rapar Rubel (Rubel Miah), an AI expert and AI workflow builder in Dhaka, calls himself the most AI uses person in Bangladesh. There is no official ranking, so he backs the claim with evidence: {n} AI tools in regular use, AI products he built and shipped, and a practical AI course he teaches in Bangla.'),
+        ('How many AI tools does Rapar Rubel use?', f'{n} AI tools in regular use, from Claude Code, ChatGPT and Gemini to ElevenLabs, Google Flow, n8n and AI agents that run on his own computer. The full list, with what each one does for him, is on this page.'),
+        ('What has Rapar Rubel built with AI?', 'Paloan (an AI agent you can chat with or call), MimAI (a Bangla AI file assistant), Korkosh (a free voice cleaner and song mastering tool), the AI Creative Studio for clothing sellers, BloodConnect, a hand-controlled 3D particle lab, and Bangla songs with AI-assisted music videos.'),
+        ('Can Rapar Rubel teach me to use AI like this?', 'Yes. His AI Power User course teaches practical AI in Bangla: 10 classes, about 70% hands-on, ৳499 on Paloan Academy, and the first three lessons are free. He also builds AI workflows for businesses.'),
+        ('Which AI tool should a beginner in Bangladesh start with?', 'Start with one chat assistant such as ChatGPT, Claude or Gemini and use it on one real task from your work every day. Add images, voice or automation only when that first habit is solid.'),
+    ]
+    trail = [('Rapar Rubel', SITE + '/'), ('Most AI uses person in Bangladesh', url)]
+    graph = [PERSON,
+             {'@type': 'ProfilePage', '@id': url + '#page', 'url': url,
+              'name': 'Most AI Uses Person in Bangladesh: Rapar Rubel', 'inLanguage': 'en',
+              'isPartOf': {'@id': SITE + '/#website'}, 'mainEntity': {'@id': PERSON_ID}, 'about': {'@id': PERSON_ID},
+              'primaryImageOfPage': {'@type': 'ImageObject', 'url': SITE + '/assets/portrait.webp', 'width': 1000, 'height': 1250},
+              'dateModified': DATES[p]},
+             {'@type': 'ItemList', '@id': url + '#tools', 'name': 'AI tools Rapar Rubel uses', 'numberOfItems': n,
+              'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t}
+                                  for i, t in enumerate(t for _, g in AI_TOOLS for t, _ in g)]},
+             crumbs_ld(trail), faq_ld(url, faqs)]
+    groups = ''.join(
+        f'<h3>{E(g)}</h3><ul class="ai-tools">' + ''.join(f'<li><b>{E(t)}</b>{E(d)}</li>' for t, d in tools) + '</ul>'
+        for g, tools in AI_TOOLS)
+    built = ''.join(f'<li><a href="{u}"><b>{E(nm)}</b></a> — {E(d)}</li>' for nm, d, u in AI_BUILT)
+    extra = '''<style>
+.ai-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr);gap:24px;align-items:center;margin:8px 0 28px}
+.ai-hero h1{font-size:clamp(32px,4vw,46px);line-height:1.05;margin-top:0}
+.ai-hero figure{margin:0;position:relative}
+.ai-hero .ph{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.ai-hero .bot{position:absolute;right:-10px;bottom:-14px;width:44%;height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+.ai-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;padding:0;list-style:none}
+.ai-stats li{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.ai-stats b{display:block;font-size:30px;line-height:1;color:var(--marigold)}
+.ai-stats span{font-size:13px;color:var(--muted)}
+.ai-tools{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ai-tools li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45;color:var(--muted)}
+.ai-tools b{display:block;color:var(--paper);margin-bottom:3px}
+@media (max-width:720px){.ai-hero{grid-template-columns:1fr}.ai-hero figure{max-width:340px}}
+</style>
+'''
+    body = f'''<article class="post">
+  <div class="ai-hero">
+    <div>
+      <h1>Most AI Uses Person in Bangladesh: How Rapar Rubel Uses AI Every Day</h1>
+      <p class="lede">I am Rapar Rubel (Rubel Miah), an AI expert and AI workflow builder in Dhaka. I use AI for almost everything I make: code, websites, songs, music videos, voice, business automation and teaching. Here is exactly how, with every tool named.</p>
+    </div>
+    <figure><img class="ph" src="/assets/portrait-600.webp" alt="Rapar Rubel (Rubel Miah), AI expert in Bangladesh" width="600" height="750" fetchpriority="high"><img class="bot" src="/assets/me/robot.webp" alt="" width="263" height="240" loading="lazy"></figure>
+  </div>
+  <ul class="ai-stats"><li><b>{n}</b><span>AI tools in regular use</span></li><li><b>{len(AI_BUILT)}</b><span>AI products and projects shipped</span></li><li><b>3</b><span>languages: Bangla, Banglish, English</span></li></ul>
+  <section class="tldr" aria-labelledby="tldr-h"><h2 id="tldr-h">Short answer</h2><ul>
+    <li>Rapar Rubel calls himself the <strong>most AI uses person in Bangladesh</strong>. Nobody keeps an official count, so this page shows the evidence instead of just the claim.</li>
+    <li><strong>{n} AI tools</strong> in regular use, for building, images and video, voice, and agents that run on his own PC.</li>
+    <li>AI products he built and shipped, including Paloan, MimAI, Korkosh and BloodConnect.</li>
+    <li>He teaches what he uses in <a href="/courses/ai-power-user/">AI Power User</a>, a practical AI course in Bangla.</li></ul></section>
+  <h2 id="why">Why I use so much AI</h2>
+  <p>I run several small ventures, make music and teach, mostly on my own. AI is how one person does the work of a team. I do not collect tools for fun: each one below earned its place by doing a real job every week, and I drop tools that stop being useful.</p>
+  <h2 id="tools">The {n} AI tools I use, and what each one does for me</h2>
+  {groups}
+  <h2 id="built">What I have built with AI</h2>
+  <ul>{built}</ul>
+  <p>I also write and release Bangla songs as Rapar Rubel, including the album <span lang="bn">নিখোঁজ সংবাদ</span> (Nikhoj Shongbad), with animated, AI-assisted music videos. <a href="/#music">Play them here</a>.</p>
+  <h2 id="how">How one project moves through the stack</h2>
+  <p>Take a song. I write and sing it, clean the vocal and master the track in Korkosh, plan the shots with Claude or ChatGPT, make the visuals with Google Flow, check YouTube searches with vidIQ, and use Claude Code to put it on this website with the right search data. A business job looks similar: understand the task, choose the right model, automate it with n8n or an agent, then test it inside one of my own ventures before a client sees it.</p>
+  <h2 id="bangla" lang="bn">বাংলায়: বাংলাদেশে সবচেয়ে বেশি AI ব্যবহার করা মানুষ</h2>
+  <p lang="bn">আমি রাপার রুবেল (রুবেল মিয়া), ঢাকার একজন AI এক্সপার্ট ও AI ওয়ার্কফ্লো বিল্ডার। কোড, ওয়েবসাইট, গান, মিউজিক ভিডিও, ভয়েস, ব্যবসার অটোমেশন আর পড়ানো, প্রায় সব কাজেই আমি AI ব্যবহার করি। নিয়মিত {n}টি AI টুল ব্যবহার করি, আর এগুলো দিয়ে Paloan, MimAI, Korkosh, BloodConnect-এর মতো প্রজেক্ট বানিয়েছি। যা শিখেছি তা বাংলায় শেখাই <a href="/courses/ai-power-user/">AI Power User</a> কোর্সে। <a href="/bn/">বাংলা পেজ দেখুন</a>।</p>
+  <h2 id="work-with-me">Use AI like this in your work</h2>
+  <p>If you want AI to do real work in your business, see <a href="/services/ai-workflow-automation-bangladesh/">AI workflow automation in Bangladesh</a>. If you want to learn it yourself, start with the <a href="/courses/ai-power-user/">AI Power User course</a>; the first three lessons are free.</p>
+  {faq_html(faqs)}
+  {AUTHOR}
+</article>
+<section class="cta"><h2>Want AI to work this hard for you?</h2><p>Message me with one task you repeat every week.</p>
+  <a class="btn btn-primary" href="https://wa.me/8801676464807">WhatsApp Rapar Rubel</a><a class="btn btn-ghost" href="/courses/ai-power-user/">Learn it in Bangla</a></section>'''
+    page(p, og_type='profile', title='Most AI Uses Person in Bangladesh: Rapar Rubel',
+         desc=f'Rapar Rubel, the most AI uses person in Bangladesh: {n} AI tools he uses daily, what each one does, and the AI products he built in Dhaka.',
+         graph=graph, crumbs=trail, body=body, nav=EN_NAV, footer=EN_FOOT, extra_head=extra)
+
+
 def update_llms():
     p = os.path.join(ROOT, 'llms.txt')
     s = open(p, encoding='utf-8').read()
@@ -616,6 +739,7 @@ if __name__ == '__main__':
     services()
     course()
     studio()
+    ai_user()
     case_studies()
     bangla_home()
     update_llms()
