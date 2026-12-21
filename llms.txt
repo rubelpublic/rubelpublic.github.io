@@ -71,11 +71,15 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 - [CAP ON HEAD case study](https://rubelpublic.github.io/work/cap-on-head/): content, product photography and product presentation for a Bangladesh cap brand
 - [AI Creative Studio](https://rubelpublic.github.io/studio/): Rapar Rubel's free virtual clothing studios for women's and men's fashion; turn a plain product photo into a social-ready fashion shot
 - [BloodConnect case study](https://rubelpublic.github.io/work/blood-connect/): free real-time blood donor matching app for Bangladesh built by Rapar Rubel; NID-verified donors within 5 km by GPS
+- [Korkosh (কর্কশ) — free voice cleaner and song mastering](https://rubelpublic.github.io/work/korkosh/): Rapar Rubel's free in-browser tool at korkosh.vercel.app; softens harsh voices, de-esser, RNNoise noise removal, 50/60 Hz hum removal, voice-over styles, song mastering to −14 LUFS; audio never uploaded
 - [বাংলা পেজ (Bangla homepage)](https://rubelpublic.github.io/bn/): the same profile in Bangla
 <!-- /PAGES -->
 
 <!-- THOUGHTS -->
 ## Thoughts (blog)
+- [কর্কশ গলা ঠিক করার উপায়: ভয়েস থেকে নয়েজ, হাম আর তীক্ষ্ণ “স” সরান ফ্রি-তে](https://rubelpublic.github.io/thoughts/korkosh-harsh-voice-noise-remove-bangla/): কর্কশ বা খরখরে গলা নরম করা, ফ্যান-এসির নয়েজ ও বিদ্যুতের হাম সরানো, তীক্ষ্ণ “স” কমানো — ফ্রি অনলাইন টুল কর্কশ দিয়ে ধাপে ধাপে বাংলা গাইড।
+- [Professional Voice-Over at Home, Free: Remove Noise, Hum and Harshness in Your Browser](https://rubelpublic.github.io/thoughts/professional-voice-over-at-home-free/): Make a home voice-over sound professional for free: remove background noise and hum, soften a harsh voice, de-ess and set YouTube loudness with Korkosh.
+- [Free Online Song Mastering: Master Your Song to −14 LUFS in the Browser](https://rubelpublic.github.io/thoughts/free-online-song-mastering-lufs/): How I master my own Bangla songs for YouTube and Spotify, free: tone, compression, warmth, width and −14 LUFS loudness with Korkosh, in your browser.
 - [n8n Automation for Beginners: Your First Workflow, Explained in Plain Language](https://rubelpublic.github.io/thoughts/n8n-automation-guide-bangla/): n8n automation for beginners: triggers, nodes and data, a first workflow in an hour, adding AI, and real n8n ideas for businesses in Bangladesh.
 - [Gemini AI in Bangla: How to Use Google Gemini in Bangla (and When to Pick It Over ChatGPT)](https://rubelpublic.github.io/thoughts/gemini-ai-bangla-guide/): How to use Google Gemini AI in Bangla and Banglish, with Gmail and Docs, plus an honest Gemini vs ChatGPT comparison for Bangladeshi users.
 - [ChatGPT in Bangla: How to Use ChatGPT in Bangla and Banglish (2026 Guide)](https://rubelpublic.github.io/thoughts/chatgpt-bangla-guide/): How to use ChatGPT in Bangla and Banglish: typing, voice, 12 ready-to-copy Bangla prompts, and where it still makes mistakes. 2026 guide.

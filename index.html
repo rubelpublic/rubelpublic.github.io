@@ -196,6 +196,46 @@
    "mainEntity": [
     {
      "@type": "Question",
+     "name": "What is Korkosh?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Korkosh (কর্কশ) is a free, in-browser voice cleaner and song mastering tool built by Rapar Rubel at korkosh.vercel.app. It softens harsh voices, removes sharp “s” sounds, background noise and 50/60 Hz hum, and masters songs to −14 LUFS. Audio never leaves your browser."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Korkosh free, and is my audio uploaded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Korkosh is completely free and needs no sign-up. All processing happens in your browser, so your songs and recordings never leave your device."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I remove background noise from a voice recording?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open korkosh.vercel.app, choose Voice clean, open your file or press Record, then press Action. AI noise removal (RNNoise) clears fan, AC, traffic and hiss, and the hum filter removes 50/60 Hz buzz. Download as WAV or MP3."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Korkosh master a song for YouTube and Spotify?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. In Song mastering mode, press Action to set tone, compression, stereo width and loudness to −14 LUFS, then fine-tune on the EQ and compressor graphs. Do not use noise removal on songs; it is made for voices."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "কর্কশ গলা কীভাবে ঠিক করব?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "korkosh.vercel.app-এ রেকর্ডিং খুলে Action চাপুন। এটি ২–৫ কিলোহার্জের কর্কশ ভাব নরম করে, ডি-এসার দিয়ে তীক্ষ্ণ “স/শ” কমায়, আর নয়েজ ও হাম সরায়। সম্পূর্ণ ফ্রি।"
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Does Rapar Rubel make music?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -263,7 +303,7 @@
      "name": "What has Rapar Rubel built?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "His work includes MimAI (an AI file assistant), Proyojon Abashon (land share and property management in Dhaka), Proyojon Prozukti (technology and growth services), Proyojon Solutions (legal-tech advisory), Proyojon Shop (retail and import), The AB Wardrobe (women's fashion), Proyojon Vromon (travel) and Gaan Banai (a creative-AI music concept). He also runs content, product photography and product presentation for CAP ON HEAD (caponhead.com), social media and website work for the Myook clothing brand, and the proyojon.shop and proyojonvromon.com websites."
+      "text": "His work includes MimAI (an AI file assistant), Proyojon Abashon (land share and property management in Dhaka), Proyojon Prozukti (technology and growth services), Proyojon Solutions (legal-tech advisory), Proyojon Shop (retail and import), The AB Wardrobe (women's fashion), Proyojon Vromon (travel), Gaan Banai (a creative-AI music concept) and Korkosh (a free in-browser voice cleaner and song mastering tool). He also runs content, product photography and product presentation for CAP ON HEAD (caponhead.com), social media and website work for the Myook clothing brand, and the proyojon.shop and proyojonvromon.com websites."
      }
     },
     {
@@ -855,6 +895,14 @@
 .hl-keys{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted)}
 .hl-keys li{border:1px solid var(--line);border-radius:999px;padding:6px 12px}.hl-keys b{color:var(--paper);font-weight:500;margin-right:6px}
 .hl-more{margin:0}.hl-more a{color:var(--marigold)}
+.korkosh .kk-lede{margin:0;color:var(--muted);max-width:66ch;font-size:clamp(16px,1.3vw,19px)}.korkosh .kk-lede strong{color:var(--paper)}
+.kk-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(18px,3vw,44px);align-items:start}
+.kk-shot{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.kk-shot:hover{transform:translateY(-4px)}.kk-shot img{display:block;width:100%;height:auto}
+.kk-feats{list-style:none;margin:0;padding:0;display:grid;gap:14px}.kk-feats li{border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--muted);font-size:15px;line-height:1.5}.kk-feats b{display:block;color:var(--paper);font-weight:600;font-size:17px;margin-bottom:2px}
+.kk-steps{list-style:none;counter-reset:kk;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kk-steps li{counter-increment:kk;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15px;line-height:1.45;color:var(--muted)}.kk-steps li::before{content:"0" counter(kk);display:block;font-family:var(--mono);color:var(--marigold);font-size:12px;margin-bottom:8px}.kk-steps b{color:var(--paper);font-weight:600}
+.kk-cta{display:flex;flex-wrap:wrap;gap:12px}.kk-qa{max-width:900px}
+@media (max-width:860px){.kk-grid{grid-template-columns:1fr}.kk-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.kk-steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.hl-poster i{animation:none}}
 /* ---------- Rubel Music ---------- */
 .music .mu-lede{margin:0;color:var(--muted);max-width:62ch;font-size:clamp(16px,1.3vw,19px)}
@@ -1558,7 +1606,7 @@ img,svg,video{max-width:100%}
   <section class="brands" id="brands" aria-label="Brands Rapar Rubel has built and grown">
     <i class="rr-stop" data-stop="brands" aria-hidden="true"></i>
     <p class="mono br-k">Brands I’ve built &amp; grown <a class="br-world" href="/world/">Fly through all of it <span aria-hidden="true">→</span></a></p>
-    <div class="marq"><ul class="marq-t"><li>Proyojon Shop</li><li>CAP ON HEAD</li><li>Myook</li><li>Cha Khaben?</li><li>Proyojon Vromon</li><li>Proyojon Abashon</li><li>MimAI</li><li>Paloan</li><li>The AB Wardrobe</li><li>Gaan Banai</li></ul><ul class="marq-t" aria-hidden="true"><li>Proyojon Shop</li><li>CAP ON HEAD</li><li>Myook</li><li>Cha Khaben?</li><li>Proyojon Vromon</li><li>Proyojon Abashon</li><li>MimAI</li><li>Paloan</li><li>The AB Wardrobe</li><li>Gaan Banai</li></ul></div>
+    <div class="marq"><ul class="marq-t"><li>Proyojon Shop</li><li>CAP ON HEAD</li><li>Myook</li><li>Cha Khaben?</li><li>Proyojon Vromon</li><li>Proyojon Abashon</li><li>MimAI</li><li>Korkosh</li><li>Paloan</li><li>The AB Wardrobe</li><li>Gaan Banai</li></ul><ul class="marq-t" aria-hidden="true"><li>Proyojon Shop</li><li>CAP ON HEAD</li><li>Myook</li><li>Cha Khaben?</li><li>Proyojon Vromon</li><li>Proyojon Abashon</li><li>MimAI</li><li>Korkosh</li><li>Paloan</li><li>The AB Wardrobe</li><li>Gaan Banai</li></ul></div>
   </section>
 
   <!-- Portrait -->
@@ -1826,7 +1874,7 @@ img,svg,video{max-width:100%}
     <div class="sh-stick">
       <div class="sh-track">
         <div class="sh-intro"><p class="mono" data-scramble>Already shipped</p><h2 id="shipped-h">Live and<br>working.</h2>
-          <p>Twelve things I built that you can open right now, and what each one does.</p><p class="mono sh-hint">Scroll <span>→</span></p></div>
+          <p>Thirteen things I built that you can open right now, and what each one does.</p><p class="mono sh-hint">Scroll <span>→</span></p></div>
       <article class="sh-card">
         <a class="sh-shot" href="https://proyojon.shop/" target="_blank" rel="noopener" aria-label="Proyojon Shop">
           <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">proyojon.shop</b></span>
@@ -1927,6 +1975,15 @@ img,svg,video{max-width:100%}
         <div class="sh-meta"><h3><a href="https://myook.web.app/" target="_blank" rel="noopener">MYOOK Business</a></h3><p class="mono">Business app · Inventory &amp; sales</p><p>Inventory, sales and accounts for a shop, in one sign-in for the whole team.</p></div>
       </article>
       <article class="sh-card">
+        <a class="sh-shot" href="https://korkosh.vercel.app/" target="_blank" rel="noopener" aria-label="Korkosh">
+          <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">korkosh.vercel.app</b></span>
+          <img class="sh-desk" src="assets/work/korkosh.webp" alt="Korkosh mastering a song: loudness meter, waveform and tone controls" width="1200" height="750" loading="lazy" decoding="async">
+          <img class="sh-phone" src="assets/work/korkosh-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
+          <span class="stamp" aria-hidden="true">TRY IT.</span>
+        </a>
+        <div class="sh-meta"><h3><a href="https://korkosh.vercel.app/" target="_blank" rel="noopener">Korkosh (কর্কশ)</a></h3><p class="mono">Free tool · Voice clean · Song mastering</p><p>Fix a harsh voice, remove noise and hum, polish voice-overs and master songs, free and right in your browser. <a class="st-open" href="/work/korkosh/">Case study →</a></p></div>
+      </article>
+      <article class="sh-card">
         <a class="sh-shot" href="#hand-lab" aria-label="Hand-Controlled 3D Particles">
           <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">lab · try it here</b></span>
           <img class="sh-desk" src="assets/work/hand-particles.webp" alt="Hand-Controlled 3D Particles website" width="1200" height="750" loading="lazy" decoding="async">
@@ -1958,6 +2015,7 @@ img,svg,video{max-width:100%}
       <article class="reveal project-card" data-cat="ai content commerce"><span class="num mono">12 · AI tool · men’s fashion</span><h3>Virtual Men’s Clothing Creative Studio</h3><p>Shirts, panjabis and jackets from a plain photo to a sharp menswear shot, ready to post.</p><p class="mini mono">Gemini app · AI image workflow · menswear</p><a class="go" href="/studio/#men" data-studio="men">Open the studio ↗</a></article>
       <article class="reveal project-card" data-cat="web"><span class="num mono">13 · Public service · blood donation</span><h3>BloodConnect</h3><p>Free, real-time blood donor matching for Bangladesh: NID-verified donors within 5 km, alerted by GPS. “Give 1, Take 2.”</p><p class="mini mono">Web app · GPS matching · open for everyone</p><a class="go" href="/work/blood-connect/">Case study →</a> <a class="go" href="https://blood-connect-d3289.web.app/" target="_blank" rel="noopener">Find a donor ↗</a></article>
       <article class="reveal project-card" data-cat="ai content"><span class="num mono">14 · AI app · food</span><h3>DeshiChef AI</h3><p>An AI kitchen helper for Bangladeshi home cooking: tell it what you have, get a deshi recipe step by step in Bangla.</p><p class="mini mono">Gemini app · free to try</p><a class="go" href="#shipped" data-studio="chef">Open the app ↗</a></article>
+      <article class="reveal project-card" data-cat="ai content web"><span class="num mono">15 · Free audio tool · voice &amp; music</span><h3>Korkosh (কর্কশ)</h3><p>Free voice cleaner and song mastering in the browser: softens a harsh voice, removes noise and hum, masters songs to −14 LUFS.</p><p class="mini mono">Web Audio · RNNoise · open for everyone</p><a class="go" href="#korkosh">How it works ↓</a> <a class="go" href="https://korkosh.vercel.app/" target="_blank" rel="noopener">korkosh.vercel.app ↗</a></article>
     </div>
   </section>
 
@@ -1976,6 +2034,35 @@ img,svg,video{max-width:100%}
       <li><b>☝️ 1 finger</b> Sphere</li><li><b>✌️ 2</b> Heart</li><li><b>3</b> Flower</li><li><b>4</b> Saturn</li><li><b>🖐 5</b> Firework</li><li><b>🤏 Pinch</b> Expand</li>
     </ul>
     <p class="hl-more"><a href="/lab/hand-particles/" target="_blank" rel="noopener">Open full screen ↗</a></p>
+  </section>
+
+  <section class="project-index korkosh" id="korkosh" data-scene="Korkosh" aria-labelledby="korkosh-h">
+    <p class="mono" data-scramble>Free tool · built for my own songs and videos</p>
+    <h2 id="korkosh-h">Korkosh: clean a voice, master a song.</h2>
+    <p class="kk-lede">I write songs and make videos, and every recording had the same problems: a harsh, scratchy voice, sharp “s” sounds, fan and AC noise, electrical hum, and songs that sounded quiet next to everything else. So I built <strong>কর্কশ (Korkosh)</strong> to fix all of it in one place. I use it for my own music and voice-overs, and now it is open to everyone: <strong>free, no sign-up, and your audio never leaves your browser.</strong></p>
+    <div class="kk-grid">
+      <a class="kk-shot" href="https://korkosh.vercel.app/" target="_blank" rel="noopener"><img src="assets/work/korkosh.webp" alt="Korkosh song mastering screen with loudness meter, waveform, presets and tone graph" width="1200" height="750" loading="lazy" decoding="async"></a>
+      <ul class="kk-feats">
+        <li><b>Soften a harsh (কর্কশ) voice</b>Measures the biting 2–5 kHz edge and tames it, so the voice stays clear.</li>
+        <li><b>De-esser</b>Pulls down sharp “s” and “sh” only when they happen.</li>
+        <li><b>AI noise &amp; hum removal</b>RNNoise clears fan, AC, traffic and hiss; a filter cuts 50/60 Hz hum.</li>
+        <li><b>Voice-over styles</b>Pro voice-over, Conversational, Agent / AI voice, Soften harsh voice, Podcast, Radio.</li>
+        <li><b>Song mastering</b>Tone, compressor, warmth, stereo width and −14 LUFS loudness for YouTube and Spotify.</li>
+      </ul>
+    </div>
+    <ol class="kk-steps">
+      <li><b>Open a file or record.</b> WAV, MP3, M4A, FLAC, even MP4/MOV video.</li>
+      <li><b>Press Action.</b> It hears voice or music, fixes it and explains each change.</li>
+      <li><b>Listen and adjust.</b> Press B to compare; drag the EQ and compressor graphs.</li>
+      <li><b>Download.</b> WAV 24/16-bit or MP3 320k, mono or stereo.</li>
+    </ol>
+    <div class="kk-cta"><a class="btn btn-primary" href="https://korkosh.vercel.app/" target="_blank" rel="noopener">Open Korkosh, free ↗</a><a class="btn btn-ghost" href="/work/korkosh/">How I built it →</a><a class="btn btn-ghost" href="/thoughts/korkosh-harsh-voice-noise-remove-bangla/" lang="bn">বাংলা গাইড →</a></div>
+    <div class="qa-list kk-qa">
+      <details class="qa reveal"><summary><h3>Is Korkosh free, and is my audio uploaded?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Korkosh is completely free and needs no sign-up. All processing happens in your browser, so your songs and recordings never leave your device.</p></div></details>
+      <details class="qa reveal"><summary><h3>How do I remove background noise from a voice recording?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Open korkosh.vercel.app, choose Voice clean, open your file or press Record, then press Action. AI noise removal (RNNoise) clears fan, AC, traffic and hiss, and the hum filter removes 50/60 Hz buzz. Download as WAV or MP3. <a href="/thoughts/professional-voice-over-at-home-free/">Full voice-over guide</a>.</p></div></details>
+      <details class="qa reveal"><summary><h3>Can Korkosh master a song for YouTube and Spotify?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Yes. In Song mastering mode, press Action to set tone, compression, stereo width and loudness to −14 LUFS, then fine-tune on the EQ and compressor graphs. Do not use noise removal on songs; it is made for voices. <a href="/thoughts/free-online-song-mastering-lufs/">Song mastering guide</a>.</p></div></details>
+      <details class="qa reveal" lang="bn"><summary><h3>কর্কশ গলা কীভাবে ঠিক করব?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>korkosh.vercel.app-এ রেকর্ডিং খুলে Action চাপুন। এটি ২–৫ কিলোহার্জের কর্কশ ভাব নরম করে, ডি-এসার দিয়ে তীক্ষ্ণ “স/শ” কমায়, আর নয়েজ ও হাম সরায়। সম্পূর্ণ ফ্রি।</p></div></details>
+    </div>
   </section>
 
   <!-- SC 04 -->
@@ -2073,6 +2160,9 @@ img,svg,video{max-width:100%}
     <p class="mono" data-scramble>Thoughts · latest writing</p>
     <h2>How I think, written down.</h2>
     <div class="project-grid">
+      <article class="reveal project-card"><span class="num mono">22 December 2026 · 5 min read</span><h3><a href="/thoughts/korkosh-harsh-voice-noise-remove-bangla/">কর্কশ গলা ঠিক করার উপায়: ভয়েস থেকে নয়েজ, হাম আর তীক্ষ্ণ “স” সরান ফ্রি-তে</a></h3><p>কর্কশ বা খরখরে গলা নরম করা, ফ্যান-এসির নয়েজ ও বিদ্যুতের হাম সরানো, তীক্ষ্ণ “স” কমানো — ফ্রি অনলাইন টুল কর্কশ দিয়ে ধাপে ধাপে বাংলা গাইড।</p><a class="go" href="/thoughts/korkosh-harsh-voice-noise-remove-bangla/">Read →</a></article>
+      <article class="reveal project-card"><span class="num mono">22 December 2026 · 3 min read</span><h3><a href="/thoughts/professional-voice-over-at-home-free/">Professional Voice-Over at Home, Free: Remove Noise, Hum and Harshness in Your Browser</a></h3><p>Make a home voice-over sound professional for free: remove background noise and hum, soften a harsh voice, de-ess and set YouTube loudness with Korkosh.</p><a class="go" href="/thoughts/professional-voice-over-at-home-free/">Read →</a></article>
+      <article class="reveal project-card"><span class="num mono">22 December 2026 · 2 min read</span><h3><a href="/thoughts/free-online-song-mastering-lufs/">Free Online Song Mastering: Master Your Song to −14 LUFS in the Browser</a></h3><p>How I master my own Bangla songs for YouTube and Spotify, free: tone, compression, warmth, width and −14 LUFS loudness with Korkosh, in your browser.</p><a class="go" href="/thoughts/free-online-song-mastering-lufs/">Read →</a></article>
       <article class="reveal project-card"><span class="num mono">15 December 2026 · 3 min read</span><h3><a href="/thoughts/n8n-automation-guide-bangla/">n8n Automation for Beginners: Your First Workflow, Explained in Plain Language</a></h3><p>n8n automation for beginners: triggers, nodes and data, a first workflow in an hour, adding AI, and real n8n ideas for businesses in Bangladesh.</p><a class="go" href="/thoughts/n8n-automation-guide-bangla/">Read →</a></article>
       <article class="reveal project-card"><span class="num mono">15 December 2026 · 2 min read</span><h3><a href="/thoughts/gemini-ai-bangla-guide/">Gemini AI in Bangla: How to Use Google Gemini in Bangla (and When to Pick It Over ChatGPT)</a></h3><p>How to use Google Gemini AI in Bangla and Banglish, with Gmail and Docs, plus an honest Gemini vs ChatGPT comparison for Bangladeshi users.</p><a class="go" href="/thoughts/gemini-ai-bangla-guide/">Read →</a></article>
       <article class="reveal project-card"><span class="num mono">15 December 2026 · 4 min read</span><h3><a href="/thoughts/chatgpt-bangla-guide/">ChatGPT in Bangla: How to Use ChatGPT in Bangla and Banglish (2026 Guide)</a></h3><p>How to use ChatGPT in Bangla and Banglish: typing, voice, 12 ready-to-copy Bangla prompts, and where it still makes mistakes. 2026 guide.</p><a class="go" href="/thoughts/chatgpt-bangla-guide/">Read →</a></article>
@@ -2113,9 +2203,10 @@ img,svg,video{max-width:100%}
       <details class="qa reveal"><summary><h3>How does Rapar Rubel approach content and brand psychology?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>He starts in the audience&#x27;s head, not on the brand&#x27;s page: listen to the exact words people use, decode the need, fear and hope underneath, frame one angle, create native content in Bangla, Banglish or English, then test and turn what works into a repeatable content system.</p></div></details>
       <details class="qa reveal"><summary><h3>Does Rapar Rubel make music?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Yes. Under the name Rapar Rubel he writes and releases Bangla songs on YouTube (youtube.com/@raparrubel1156), including Arektu Thako, Signal Nai, Nikhoj Shongbad, Vebacheka and Ghumer Gari, often with animated, AI-assisted music videos. You can play them in the Rubel Music section of this site.</p></div></details>
       <details class="qa reveal"><summary><h3>What is Paloan?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Paloan is Rapar Rubel&#x27;s personal AI agent, the assistant he is building to work alongside him on research, content drafting, planning and workflows. A guide version of Paloan on this site answers questions about his work.</p></div></details>
-      <details class="qa reveal"><summary><h3>What has Rapar Rubel built?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>His work includes MimAI (an AI file assistant), Proyojon Abashon (land share and property management in Dhaka), Proyojon Prozukti (technology and growth services), Proyojon Solutions (legal-tech advisory), Proyojon Shop (retail and import), The AB Wardrobe (women&#x27;s fashion), Proyojon Vromon (travel) and Gaan Banai (a creative-AI music concept). He also runs content, product photography and product presentation for CAP ON HEAD (caponhead.com), social media and website work for the Myook clothing brand, and the proyojon.shop and proyojonvromon.com websites.</p></div></details>
+      <details class="qa reveal"><summary><h3>What has Rapar Rubel built?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>His work includes MimAI (an AI file assistant), Proyojon Abashon (land share and property management in Dhaka), Proyojon Prozukti (technology and growth services), Proyojon Solutions (legal-tech advisory), Proyojon Shop (retail and import), The AB Wardrobe (women&#x27;s fashion), Proyojon Vromon (travel), Gaan Banai (a creative-AI music concept) and Korkosh (a free in-browser voice cleaner and song mastering tool). He also runs content, product photography and product presentation for CAP ON HEAD (caponhead.com), social media and website work for the Myook clothing brand, and the proyojon.shop and proyojonvromon.com websites.</p></div></details>
       <details class="qa reveal"><summary><h3>Can he build AI tools that understand Bangla and Banglish?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Yes. Building AI that works in Bangla, Banglish and English is a core focus. MimAI, for example, finds files in a user&#x27;s own Google Drive from questions written in any of the three.</p></div></details>
       <details class="qa reveal"><summary><h3>What is the AI Power User course?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>AI Power User is a practical AI course taught in Bangla for Bangladeshi learners and teams: 10 classes, 18 to 20 hours, about 70% hands-on practice, from beginner to intermediate. Every module ends with something built, tested or automated.</p></div></details>
+      <details class="qa reveal"><summary><h3>What is Korkosh?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Korkosh (কর্কশ) is a free, in-browser voice cleaner and song mastering tool built by Rapar Rubel at korkosh.vercel.app. It softens harsh voices, removes sharp “s” sounds, background noise and 50/60 Hz hum, and masters songs to −14 LUFS. Audio never leaves your browser. <a href="/work/korkosh/">Read the case study</a>.</p></div></details>
       <details class="qa reveal"><summary><h3>How can I hire or contact Rapar Rubel?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Email rubel.public@gmail.com, call or WhatsApp +880 1676-464807, or use the brief form on this page to send a ready-made message. He is based in Dhaka, Bangladesh (GMT+6).</p></div></details>
       <details class="qa reveal"><summary><h3>Where can I download Rapar Rubel&#x27;s CV?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Use the Download CV button on this page to get a one-page PDF resume of Rubel Miah (Rapar Rubel), or open the online version at rubelpublic.github.io/cv/.</p></div></details>
       <details class="qa reveal"><summary><h3>Where can I follow Rapar Rubel online?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Facebook at facebook.com/rapar.rubel, Instagram at instagram.com/rapar.rubel, X at x.com/raparrubel1, LinkedIn at linkedin.com/in/rubel-miah-a16706134, YouTube at youtube.com/@raparrubel1156, Behance at behance.net/raparrubel, Dribbble at dribbble.com/RubelMiah, Fiverr at fiverr.com/raparrubel and GitHub at github.com/rubelpublic.</p></div></details>

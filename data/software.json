@@ -51,6 +51,22 @@
     ]
   },
   {
+    "id": "korkosh",
+    "name": "Korkosh",
+    "category": "Free audio tool (voice cleaning and song mastering)",
+    "short": "Free in-browser voice cleaner and song mastering: softens harsh voices, removes noise and hum, masters songs to −14 LUFS.",
+    "status": "active",
+    "url": "https://korkosh.vercel.app/",
+    "demo": "https://korkosh.vercel.app/",
+    "repository": null,
+    "technologies": [
+      "Web Audio API",
+      "RNNoise (WebAssembly)",
+      "ITU BS.1770 loudness",
+      "Web app"
+    ]
+  },
+  {
     "id": "hand-particles",
     "name": "Hand-Controlled 3D Particles",
     "category": "Lab experiment (hand tracking)",

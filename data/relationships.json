@@ -25,6 +25,12 @@
   },
   {
     "subject": "https://rubelpublic.github.io/#person",
+    "predicate": "creator (idea, product design, audio chain, build and launch)",
+    "object": "https://rubelpublic.github.io/#project-korkosh",
+    "objectName": "Korkosh"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#person",
     "predicate": "creator",
     "object": "https://rubelpublic.github.io/#project-hand-particles",
     "objectName": "Hand-Controlled 3D Particles"
@@ -166,6 +172,18 @@
     "predicate": "related",
     "object": "https://rubelpublic.github.io/#project-myook",
     "objectName": "Myook"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-korkosh",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-rubel-music",
+    "objectName": "Rubel Music"
+  },
+  {
+    "subject": "https://rubelpublic.github.io/#project-korkosh",
+    "predicate": "related",
+    "object": "https://rubelpublic.github.io/#project-gaan-banai",
+    "objectName": "Gaan Banai — MusicDirector"
   },
   {
     "subject": "https://rubelpublic.github.io/#project-myook-business",

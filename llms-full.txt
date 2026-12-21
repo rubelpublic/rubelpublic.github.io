@@ -71,11 +71,15 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 - [CAP ON HEAD case study](https://rubelpublic.github.io/work/cap-on-head/): content, product photography and product presentation for a Bangladesh cap brand
 - [AI Creative Studio](https://rubelpublic.github.io/studio/): Rapar Rubel's free virtual clothing studios for women's and men's fashion; turn a plain product photo into a social-ready fashion shot
 - [BloodConnect case study](https://rubelpublic.github.io/work/blood-connect/): free real-time blood donor matching app for Bangladesh built by Rapar Rubel; NID-verified donors within 5 km by GPS
+- [Korkosh (কর্কশ) — free voice cleaner and song mastering](https://rubelpublic.github.io/work/korkosh/): Rapar Rubel's free in-browser tool at korkosh.vercel.app; softens harsh voices, de-esser, RNNoise noise removal, 50/60 Hz hum removal, voice-over styles, song mastering to −14 LUFS; audio never uploaded
 - [বাংলা পেজ (Bangla homepage)](https://rubelpublic.github.io/bn/): the same profile in Bangla
 <!-- /PAGES -->
 
 
 ## Thoughts (blog)
+- [কর্কশ গলা ঠিক করার উপায়: ভয়েস থেকে নয়েজ, হাম আর তীক্ষ্ণ “স” সরান ফ্রি-তে](https://rubelpublic.github.io/thoughts/korkosh-harsh-voice-noise-remove-bangla/): কর্কশ বা খরখরে গলা নরম করা, ফ্যান-এসির নয়েজ ও বিদ্যুতের হাম সরানো, তীক্ষ্ণ “স” কমানো — ফ্রি অনলাইন টুল কর্কশ দিয়ে ধাপে ধাপে বাংলা গাইড।
+- [Professional Voice-Over at Home, Free: Remove Noise, Hum and Harshness in Your Browser](https://rubelpublic.github.io/thoughts/professional-voice-over-at-home-free/): Make a home voice-over sound professional for free: remove background noise and hum, soften a harsh voice, de-ess and set YouTube loudness with Korkosh.
+- [Free Online Song Mastering: Master Your Song to −14 LUFS in the Browser](https://rubelpublic.github.io/thoughts/free-online-song-mastering-lufs/): How I master my own Bangla songs for YouTube and Spotify, free: tone, compression, warmth, width and −14 LUFS loudness with Korkosh, in your browser.
 - [n8n Automation for Beginners: Your First Workflow, Explained in Plain Language](https://rubelpublic.github.io/thoughts/n8n-automation-guide-bangla/): n8n automation for beginners: triggers, nodes and data, a first workflow in an hour, adding AI, and real n8n ideas for businesses in Bangladesh.
 - [Gemini AI in Bangla: How to Use Google Gemini in Bangla (and When to Pick It Over ChatGPT)](https://rubelpublic.github.io/thoughts/gemini-ai-bangla-guide/): How to use Google Gemini AI in Bangla and Banglish, with Gmail and Docs, plus an honest Gemini vs ChatGPT comparison for Bangladeshi users.
 - [ChatGPT in Bangla: How to Use ChatGPT in Bangla and Banglish (2026 Guide)](https://rubelpublic.github.io/thoughts/chatgpt-bangla-guide/): How to use ChatGPT in Bangla and Banglish: typing, voice, 12 ready-to-copy Bangla prompts, and where it still makes mistakes. 2026 guide.
@@ -100,6 +104,230 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 - [Banglish AI: Why I Build AI That Speaks Bangla and Banglish](https://rubelpublic.github.io/thoughts/ai-that-speaks-banglish/): Most AI tools fail Bangladeshi customers because they expect perfect English. Rapar Rubel explains why he builds AI that understands Banglish, and how.
 
 # Thoughts — full text
+
+## কর্কশ গলা ঠিক করার উপায়: ভয়েস থেকে নয়েজ, হাম আর তীক্ষ্ণ “স” সরান ফ্রি-তে
+URL: https://rubelpublic.github.io/thoughts/korkosh-harsh-voice-noise-remove-bangla/
+Published: 2026-12-22 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- কর্কশ (korkosh.vercel.app) একটি ফ্রি অনলাইন টুল, যা কর্কশ বা খরখরে গলা নরম করে, তীক্ষ্ণ “স/শ” কমায়, নয়েজ ও হাম সরায়।
+- ফাইল খুলুন বা রেকর্ড করুন, Action চাপুন — টুলটি নিজেই বোঝে এটা কণ্ঠ না গান, তারপর কী করল তা কারণসহ দেখায়।
+- সব কাজ আপনার ব্রাউজারেই হয়; গান বা রেকর্ডিং কোনো সার্ভারে যায় না, সাইন-আপও লাগে না।
+- ইউটিউবের জন্য −14 LUFS, পডকাস্টের জন্য −16 LUFS রেখে WAV বা MP3-তে ডাউনলোড করুন।
+
+ভিডিও বানিয়েছেন, ভয়েস-ওভারও দিয়েছেন — কিন্তু শুনতে গিয়ে মনে হচ্ছে গলাটা একটু **কর্কশ**, “স” শব্দগুলো কানে খোঁচা দিচ্ছে, পেছনে ফ্যানের শোঁ শোঁ আর একটা হালকা গুনগুন আওয়াজ। আমার নিজের গান আর ভিডিওতে এই সমস্যা বারবার হতো। তাই আমি একটা টুল বানিয়েছি — **[কর্কশ (Korkosh)](https://korkosh.vercel.app/)** — আর এখন সেটা সবার জন্য ফ্রি।
+
+এই গাইডে দেখাচ্ছি, কীভাবে কয়েক মিনিটে আপনার ভয়েস পরিষ্কার আর প্রফেশনাল করবেন।
+
+## কর্কশ গলা কেন হয়?
+
+বেশিরভাগ সময় সমস্যাটা গলার না, রেকর্ডিংয়ের। সস্তা মাইক, ফোনের মাইক বা মুখের খুব কাছে মাইক রাখলে **২ থেকে ৫ কিলোহার্জ** অংশটা বেশি জোরালো হয়ে যায় — এই অংশটাই কানে খরখরে বা কর্কশ লাগে। আর “স”, “শ” উচ্চারণে উপরের সুর হঠাৎ লাফিয়ে ওঠে, যাকে বলে সিবিলেন্স।
+
+এর সাথে যোগ হয় ঘরের শব্দ: ফ্যান, এসি, রাস্তার গাড়ি, আর বিদ্যুতের লাইন থেকে আসা ৫০ হার্জের হাম।
+
+## কর্কশ টুল দিয়ে কী কী ঠিক হয়?
+
+- **কর্কশ ভাব নরম (Soften):** ২–৫ কিলোহার্জের যে অংশ কানে খোঁচা দেয়, সেটা মেপে নরম করে। গলা স্পষ্ট থাকে, কিন্তু খরখরে ভাব কমে।
+- **ডি-এসার:** শুধু যখন “স” বা “শ” বাজে, তখনই উপরের সুর চেপে দেয় — বাকি কণ্ঠ ভোঁতা হয় না।
+- **AI নয়েজ রিমুভ:** RNNoise দিয়ে ফ্যান, এসি, রাস্তার শব্দ আর হিস সরায়।
+- **হাম রিমুভ:** ৫০/৬০ হার্জের বিদ্যুতের গুনগুন আর তার হারমোনিক্স কাটে।
+- **লাউডনেস ঠিক করা:** ইউটিউব, ফেসবুক বা পডকাস্টের জন্য সঠিক ভলিউমে (LUFS) সেট করে।
+
+## ধাপে ধাপে: ভয়েস পরিষ্কার করবেন যেভাবে
+
+1. **সাইট খুলুন:** [korkosh.vercel.app](https://korkosh.vercel.app/) — কোনো অ্যাপ ইনস্টল বা সাইন-আপ লাগবে না।
+2. **Voice clean মোড বাছুন:** উপরে *Voice clean* চাপুন। ভুলে *Song mastering*-এ থাকলেও সমস্যা নেই — Action নিজেই ঠিক মোডে নিয়ে যায়।
+3. **অডিও দিন:** *Open file* চাপুন বা ফাইল টেনে ছাড়ুন (WAV, MP3, M4A, FLAC, এমনকি MP4/MOV ভিডিও)। অথবা *Record* চেপে সরাসরি কথা বলুন।
+4. **Action চাপুন:** টুলটি নয়েজ কতটা আছে মাপে, তারপর নয়েজ রিমুভ, হাম ফিল্টার, Soften, ডি-এসার, EQ আর কম্প্রেসর সেট করে। কী করল, কার্ডে কারণসহ দেখায়।
+5. **স্টাইল বাছুন:** *Pro voice-over* (বিজ্ঞাপন, ডকুমেন্টারি, ইউটিউব), *Conversational* (পডকাস্ট, ক্লাস), *Agent / AI voice* (কল-সেন্টার, চ্যাটবট) বা *Soften harsh voice* (সবচেয়ে বেশি নরম)।
+6. **তুলনা করুন:** কিবোর্ডে `B` চাপলে আসল আর পরিষ্কার করা শব্দ পাল্টাপাল্টি শোনা যায়। `Space` প্লে/পজ, `L` লুপ।
+7. **ডাউনলোড করুন:** Export-এ লাউডনেস বাছুন (ইউটিউব −14, পডকাস্ট −16), Mono বা Stereo, তারপর WAV বা MP3।
+
+## কোন কাজে কোন সেটিং?
+
+| কাজ | Voice style | লাউডনেস | ফরম্যাট |
+|---|---|---|---|
+| ইউটিউব বা রিলের ভয়েস-ওভার | Pro voice-over | −14 LUFS | WAV 24-bit বা MP3 |
+| পডকাস্ট, ইন্টারভিউ, অনলাইন ক্লাস | Conversational | −16 LUFS | MP3 320k |
+| কল-সেন্টার, IVR, এআই এজেন্টের ভয়েস | Agent / AI voice | −16 LUFS, Mono | WAV 16-bit |
+| খুব খরখরে বা তীক্ষ্ণ গলা | Soften harsh voice | −16 LUFS | WAV বা MP3 |
+
+## একটা সতর্কতা: গানে নয়েজ রিমুভ চালাবেন না
+
+AI নয়েজ রিমুভ বানানো হয়েছে **কথার** জন্য। গানের ফাইলে চালালে এটা মিউজিককেও “নয়েজ” ভেবে সরিয়ে দিতে পারে। গানের জন্য *Song mastering* মোড ব্যবহার করুন — সেখানে টোন, কম্প্রেসর, স্টেরিও আর লাউডনেস ঠিক হয়। বিস্তারিত পড়ুন: [ফ্রি অনলাইন সং মাস্টারিং গাইড](../free-online-song-mastering-lufs/)।
+
+## রেকর্ডিং আরও ভালো করার ৪টা ছোট টিপস
+
+- মাইক মুখ থেকে এক বিঘত (১৫–২০ সেমি) দূরে রাখুন, সরাসরি মুখের সামনে নয়, একটু পাশে।
+- রেকর্ডের সময় ফ্যান আর এসি বন্ধ রাখুন — টুল নয়েজ সরায়, কিন্তু কম নয়েজ মানে আরও প্রাকৃতিক গলা।
+- পর্দা, বিছানা বা আলমারির কাপড়ের কাছে রেকর্ড করুন; খালি দেয়ালের ঘরে প্রতিধ্বনি বেশি।
+- রেকর্ডিং খুব জোরে করবেন না; লাউডনেস কর্কশ নিজেই পরে ঠিক করে দেবে।
+
+## কেন বানালাম?
+
+আমি গান লিখি, গাই, আর নিয়মিত ভিডিও বানাই। প্রতিটা ভয়েস-ওভার আর গানের জন্য আলাদা আলাদা পেইড প্লাগইন ব্যবহার করা ঝামেলা আর খরচের। তাই এক জায়গায় সব কাজ হয় এমন একটা টুল বানিয়েছি, যেটা নিজে শুনে সিদ্ধান্ত নেয় আর কী করল তা দেখায়। পুরো গল্প আর প্রযুক্তি পড়ুন [Korkosh কেস স্টাডিতে](/work/korkosh/)।
+
+**এখনই চেষ্টা করুন:** [korkosh.vercel.app](https://korkosh.vercel.app/) — ফ্রি, সাইন-আপ ছাড়া, আর আপনার ফাইল কখনো আপনার ডিভাইস ছেড়ে যায় না।
+
+Quick answers:
+- Q: কর্কশ গলা বা খরখরে কণ্ঠ কীভাবে নরম করব?
+  A: korkosh.vercel.app-এ রেকর্ডিং খুলে Action চাপুন। এটি ২–৫ কিলোহার্জের কর্কশ ভাব মেপে “Soften” দিয়ে নরম করে, আর ডি-এসার দিয়ে তীক্ষ্ণ “স/শ” শব্দ কমায়। Voice style থেকে “Soften harsh voice” বাছলে আরও নরম হয়।
+- Q: ভয়েস থেকে ফ্যান, এসি বা রাস্তার নয়েজ কীভাবে সরাব?
+  A: Voice clean মোডে AI noise removal (RNNoise) চালু থাকে। Action চাপলে নয়েজ কতটা আছে মেপে শক্তি ঠিক করে দেয়; ৫০ হার্জের বিদ্যুতের হামও সরায়।
+- Q: কর্কশ কি ফ্রি? আমার ফাইল কি আপলোড হয়?
+  A: হ্যাঁ, কর্কশ সম্পূর্ণ ফ্রি, সাইন-আপও লাগে না। সব কাজ আপনার ব্রাউজারেই হয়; গান বা রেকর্ডিং কোনো সার্ভারে যায় না।
+- Q: মোবাইলে রেকর্ড করা ভয়েস কি ঠিক করা যায়?
+  A: হ্যাঁ। মোবাইলের M4A, MP3 বা ভিডিও (MP4/MOV) ফাইল সরাসরি খোলা যায়। অথবা কর্কশ-এর Record বাটন চেপে মাইকে কথা বলেই রেকর্ড করতে পারেন।
+- Q: কর্কশ কে বানিয়েছে?
+  A: কর্কশ বানিয়েছেন Rapar Rubel (রুবেল মিয়া), ঢাকার একজন এআই এক্সপার্ট ও গায়ক-গীতিকার। প্রথমে নিজের গান আর ভিডিওর ভয়েস-ওভারের জন্য বানিয়েছিলেন, পরে সবার জন্য ফ্রি করে দিয়েছেন।
+
+---
+
+## Professional Voice-Over at Home, Free: Remove Noise, Hum and Harshness in Your Browser
+URL: https://rubelpublic.github.io/thoughts/professional-voice-over-at-home-free/
+Published: 2026-12-22 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- Most "bad" voice-overs are recording problems, not voice problems — room noise, mains hum, a harsh 2–5 kHz edge, sharp "s" sounds and the wrong loudness.
+- Korkosh (korkosh.vercel.app) is a free, in-browser tool that fixes all five with one Action button, and explains each change.
+- Pick a style for the job: Pro voice-over (−14 LUFS), Conversational (−16), Agent / AI voice (−16, clear on phones) or Soften harsh voice.
+- Nothing is uploaded and there is no sign-up; you download WAV or MP3.
+
+I make a lot of videos — explainers, Reels, music videos — and almost every one of them has a voice-over recorded at home. For a long time my voice-overs had the same problems as everyone else's: a fan humming in the background, a scratchy edge on the voice, "s" sounds that hurt on headphones, and a level that was too quiet next to other videos.
+
+So I built **[Korkosh](https://korkosh.vercel.app/)** (কর্কশ, "harsh" in Bangla), a free tool that fixes all of it in the browser. This is the exact workflow I use.
+
+## Why do home voice-overs sound amateur?
+
+It is rarely the voice. It is usually five recording problems:
+
+1. **Room noise** — fans, AC, traffic, computer hiss.
+2. **Mains hum** — a low 50 Hz (60 Hz in some countries) buzz from electrical wiring and cheap cables.
+3. **Harshness** — too much energy between roughly 2 and 5 kHz, common with phone mics and recording too close.
+4. **Sibilance** — sharp "s" and "sh" sounds that jump out.
+5. **Wrong loudness** — too quiet, or squashed and distorted, compared with professional audio.
+
+Fix those five and most voice-overs sound broadcast-ready.
+
+## The 2-minute workflow
+
+1. **Open [korkosh.vercel.app](https://korkosh.vercel.app/)** and choose **Voice clean**.
+2. **Add your recording.** Open a WAV, MP3, M4A, FLAC, OGG, WebM — or the MP4/MOV video itself. You can also press **Record** and talk straight into it.
+3. **Press Action.** Korkosh measures the noise and sets AI noise removal (RNNoise), the hum filter, Soften (the 2–5 kHz edge), the de-esser, EQ and compressor. A card shows each decision and why.
+4. **Pick a voice style** if the default is not right (see the table below). Changing the style after Action re-tunes everything for that style.
+5. **Compare.** Press `B` to flip between original and cleaned. `Space` plays and pauses, `L` loops a section.
+6. **Fine-tune if you want.** Drag the numbered dots on the EQ graph (left/right is frequency, up/down is boost or cut) or bend the compressor curve. Don't like it? **Undo action.**
+7. **Export.** Choose loudness, mono or stereo, and WAV 24-bit, WAV 16-bit or MP3 320k.
+
+## Which voice style should you pick?
+
+| Style | Best for | Loudness |
+|---|---|---|
+| **Pro voice-over** | Ads, documentaries, YouTube narration — clear and full | −14 LUFS |
+| **Conversational** | Podcasts, interviews, online classes — light, natural processing | −16 LUFS |
+| **Agent / AI voice** | Call centres, IVR, chatbots and AI agents — less low rumble, even level, clear on phones and small speakers | −16 LUFS |
+| **Soften harsh voice** | Very scratchy or sharp voices — strongest softening and de-essing | −16 LUFS |
+
+There are also Podcast and Radio styles for those specific sounds.
+
+## What is LUFS, and why −14?
+
+LUFS measures how loud audio *feels*, not just its peaks. YouTube and Spotify turn everything to roughly −14 LUFS, so a voice-over mastered there plays at a full, consistent level without being turned down or distorted. Korkosh measures loudness with the ITU BS.1770 method and adds a true-peak limiter, so nothing clips after export.
+
+## Three mistakes to avoid
+
+- **Don't run noise removal on music.** It is made for speech; on a song it removes the music too. Use Song mastering for songs ([my song mastering guide](../free-online-song-mastering-lufs/)).
+- **Don't record too hot.** Leave headroom; Korkosh sets the final loudness for you.
+- **Don't over-soften.** If the voice starts sounding dull, step back from Soften harsh voice to Pro voice-over.
+
+## Why it runs in your browser
+
+Voice-overs are often private: client scripts, unreleased songs, class recordings. Korkosh processes everything locally with the Web Audio API, so your audio never leaves your device. There is no account and no upload limit to hit.
+
+The full story of how I built it is in the [Korkosh case study](/work/korkosh/). If you write in Bangla, the [Bangla guide](../korkosh-harsh-voice-noise-remove-bangla/) covers the same steps.
+
+**Try it now:** [korkosh.vercel.app](https://korkosh.vercel.app/) — free, no sign-up.
+
+Quick answers:
+- Q: How do I remove background noise from a voice recording for free?
+  A: Open korkosh.vercel.app, choose Voice clean, open your file or press Record, and press Action. AI noise removal (RNNoise) removes fan, AC, traffic and hiss, and the hum filter removes 50/60 Hz buzz. Download as WAV or MP3.
+- Q: What loudness should a YouTube voice-over be?
+  A: Around −14 LUFS integrated with a true-peak limit, which is what Korkosh's Pro voice-over style targets. Podcasts and conversational audio usually sit around −16 LUFS.
+- Q: How do I make my voice sound less harsh?
+  A: Reduce the 2–5 kHz region where harshness lives and tame sibilance with a de-esser. In Korkosh, press Action, or choose the "Soften harsh voice" style for the strongest effect.
+- Q: Can I clean the audio of a video file?
+  A: Yes. Korkosh opens MP4 and MOV files directly and processes their audio, then you export the cleaned audio as WAV or MP3 and place it back in your editor.
+- Q: Is Korkosh safe for private recordings?
+  A: Yes. Korkosh runs entirely in your browser with the Web Audio API; recordings are never uploaded to a server.
+
+---
+
+## Free Online Song Mastering: Master Your Song to −14 LUFS in the Browser
+URL: https://rubelpublic.github.io/thoughts/free-online-song-mastering-lufs/
+Published: 2026-12-22 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- Mastering makes a finished mix sound balanced, punchy and loud enough to stand next to other songs on YouTube and Spotify.
+- Korkosh (korkosh.vercel.app) masters a song free in your browser: one Action sets tone, compressor, warmth, stereo width and loudness.
+- For YouTube and Spotify aim for about −14 LUFS with a true-peak limit; louder is not better once platforms normalise.
+- Everything stays adjustable on the EQ and compressor graphs, and the B key lets you compare with the original at the same level.
+
+I write and release Bangla songs on [YouTube](https://www.youtube.com/@raparrubel1156). Getting a mix to sound *finished* — as loud and polished as the next song in the playlist — used to mean exporting, sending it to someone, waiting and paying. So I built mastering into **[Korkosh](https://korkosh.vercel.app/)**, my free in-browser audio tool, and I master my own songs there now.
+
+## What does mastering actually do?
+
+Mastering is the last step after mixing. It does not fix a bad mix, but it makes a good mix:
+
+- **Balanced** — tone shaped so the song does not sound too boomy, thin or harsh on phones, earbuds and speakers.
+- **Glued** — gentle compression so the parts feel like one record and the level stays even.
+- **Wide and warm** — stereo image and a little saturation for depth.
+- **Loud enough** — set to the loudness streaming platforms expect, without clipping.
+
+## How to master a song with Korkosh
+
+1. **Open [korkosh.vercel.app](https://korkosh.vercel.app/)** and stay on **Song mastering**.
+2. **Open your mix** (WAV or FLAC is best; MP3, M4A and OGG also work).
+3. **Press Action.** Korkosh analyses the song and sets tone, compressor, warmth, width and loudness, then explains each choice.
+4. **Try a preset:** Balanced, Warm, Bright, Loud, Bass boost, Vocal up or Clean.
+5. **Compare fairly.** Press `B` to switch between Mastered and Original. Keep **Level-match** on, so you hear the change in tone, not just "louder sounds better".
+6. **Shape it by hand.** Drag the dots on the **Tone** graph; set threshold, ratio, attack and release on the **Compressor**; use **Warmth** for tape-style saturation and **Width** for the stereo image (100% leaves it as recorded).
+7. **Export** at your loudness target as WAV 24-bit, WAV 16-bit or MP3 320k.
+
+## Which loudness should you choose?
+
+| Where it goes | Target |
+|---|---|
+| YouTube, Spotify, most streaming | −14 LUFS |
+| Podcasts and spoken word | −16 LUFS |
+| A louder club or promo version | higher, but listen for distortion |
+
+Platforms turn loud songs *down* to their target. A master pushed to −8 LUFS does not play louder on YouTube; it just loses its punch. Korkosh measures loudness with ITU BS.1770 and finishes with a true-peak limiter, so the file will not clip after conversion.
+
+## A few honest limits
+
+- **Mastering cannot fix the mix.** If the vocal is buried or the bass is muddy in the mix, fix it there first; *Vocal up* and the EQ help only a little.
+- **Don't use AI noise removal on a song.** It is built for speech and will remove music. For voice recordings, see the [voice-over guide](../professional-voice-over-at-home-free/).
+- **Trust your ears over the numbers.** Use the meter as a guide, then listen on earbuds and a phone speaker before you publish.
+
+## Why I made it free
+
+Korkosh started as my own tool for my songs and video voice-overs. Musicians and creators around me have the same problems and often no budget for plugins, so I opened it to everyone: free, no account, and nothing uploaded. The story and technology are in the [Korkosh case study](/work/korkosh/), and the Bangla guide is [here](../korkosh-harsh-voice-noise-remove-bangla/).
+
+**Master your next song:** [korkosh.vercel.app](https://korkosh.vercel.app/)
+
+Quick answers:
+- Q: Can I master a song online for free?
+  A: Yes. Korkosh (korkosh.vercel.app) masters songs free in the browser with no sign-up. Open the song in Song mastering mode, press Action, adjust if you like, and download WAV or MP3.
+- Q: What LUFS should I master to for YouTube and Spotify?
+  A: About −14 LUFS integrated, with a true-peak limit around −1 dBTP. Both platforms normalise to roughly that level, so mastering much louder only adds distortion.
+- Q: Does Korkosh upload my song?
+  A: No. All processing happens in your browser with the Web Audio API, so unreleased songs never leave your device.
+- Q: What do the Korkosh mastering presets do?
+  A: Balanced is a neutral starting point; Warm adds body; Bright adds air; Loud pushes level; Bass boost lifts the low end; Vocal up brings the voice forward; Clean keeps processing light.
+- Q: Can I use AI noise removal on a song?
+  A: No. Noise removal is made for voices; on a song it removes the music too. Use Song mastering mode for music and Voice clean for speech.
+
+---
 
 ## n8n Automation for Beginners: Your First Workflow, Explained in Plain Language
 URL: https://rubelpublic.github.io/thoughts/n8n-automation-guide-bangla/

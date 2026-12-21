@@ -56,6 +56,19 @@ AI Creative Studio is a pair of free Gemini apps built by Rapar Rubel. The women
 - Also called: Virtual Women's Clothing Creative Studio, Virtual Men's Clothing Creative Studio
 - Sources: https://rubelpublic.github.io/studio/
 
+## Korkosh
+
+Korkosh (কর্কশ) is a free web app by Rapar Rubel that fixes harsh, hoarse or sibilant voices, removes background noise (RNNoise) and 50/60 Hz hum, polishes voice-overs with styles such as Pro voice-over, Conversational and Agent / AI voice, and masters songs to streaming loudness (−14 LUFS). One Action button detects voice or music and explains every change. All processing happens in the browser; no audio is uploaded and no sign-up is needed. Rapar Rubel built it first for his own songs and video voice-overs, then opened it to everyone.
+
+- Category: Free audio tool (voice cleaning and song mastering)
+- Rapar Rubel's role: creator (idea, product design, audio chain, build and launch)
+- Status: active
+- Link: https://korkosh.vercel.app/
+- Technology: Web Audio API, RNNoise (WebAssembly), ITU BS.1770 loudness, Web app
+- Features: Harsh voice softening (2–5 kHz); De-esser; AI noise removal (RNNoise); 50/60 Hz hum removal; Voice-over styles; Song mastering to −14 LUFS; Runs in the browser, nothing uploaded; Free, no sign-up
+- Also called: কর্কশ, Korkosh voice cleaner
+- Sources: https://rubelpublic.github.io/work/korkosh/, https://korkosh.vercel.app/
+
 ## Hand-Controlled 3D Particles
 
 A lab experiment by Rapar Rubel: raise 1 to 5 fingers to switch the particle shape (sphere, heart, flower, Saturn, firework), pinch to expand and move your hand to rotate. Hand tracking runs locally in the browser with MediaPipe.

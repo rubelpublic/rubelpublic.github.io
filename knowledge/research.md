@@ -1,8 +1,32 @@
 # Writing (Thoughts)
 
-> 22 articles by Rapar Rubel on AI for Bangladeshi businesses, content and his own products.
+> 25 articles by Rapar Rubel on AI for Bangladeshi businesses, content and his own products.
 
 Updated 2026-12-12. Machine-readable version: https://rubelpublic.github.io/api/v1/index.json
+
+## Professional Voice-Over at Home, Free: Remove Noise, Hum and Harshness in Your Browser
+
+Make a home voice-over sound professional for free: remove background noise and hum, soften a harsh voice, de-ess and set YouTube loudness with Korkosh.
+
+- URL: https://rubelpublic.github.io/thoughts/professional-voice-over-at-home-free/
+- Published: 2026-12-22
+- Short answer: Most "bad" voice-overs are recording problems, not voice problems — room noise, mains hum, a harsh 2–5 kHz edge, sharp "s" sounds and the wrong loudness. Korkosh (korkosh.vercel.app) is a free, in-browser tool that fixes all five with one Action button, and explains each change. Pick a style for the job: Pro voice-over (−14 LUFS), Conversational (−16), Agent / AI voice (−16, clear on phones) or Soften harsh voice. Nothing is uploaded and there is no sign-up; you download WAV or MP3.
+
+## কর্কশ গলা ঠিক করার উপায়: ভয়েস থেকে নয়েজ, হাম আর তীক্ষ্ণ “স” সরান ফ্রি-তে
+
+কর্কশ বা খরখরে গলা নরম করা, ফ্যান-এসির নয়েজ ও বিদ্যুতের হাম সরানো, তীক্ষ্ণ “স” কমানো — ফ্রি অনলাইন টুল কর্কশ দিয়ে ধাপে ধাপে বাংলা গাইড।
+
+- URL: https://rubelpublic.github.io/thoughts/korkosh-harsh-voice-noise-remove-bangla/
+- Published: 2026-12-22
+- Short answer: কর্কশ (korkosh.vercel.app) একটি ফ্রি অনলাইন টুল, যা কর্কশ বা খরখরে গলা নরম করে, তীক্ষ্ণ “স/শ” কমায়, নয়েজ ও হাম সরায়। ফাইল খুলুন বা রেকর্ড করুন, Action চাপুন — টুলটি নিজেই বোঝে এটা কণ্ঠ না গান, তারপর কী করল তা কারণসহ দেখায়। সব কাজ আপনার ব্রাউজারেই হয়; গান বা রেকর্ডিং কোনো সার্ভারে যায় না, সাইন-আপও লাগে না। ইউটিউবের জন্য −14 LUFS, পডকাস্টের জন্য −16 LUFS রেখে WAV বা MP3-তে ডাউনলোড করুন।
+
+## Free Online Song Mastering: Master Your Song to −14 LUFS in the Browser
+
+How I master my own Bangla songs for YouTube and Spotify, free: tone, compression, warmth, width and −14 LUFS loudness with Korkosh, in your browser.
+
+- URL: https://rubelpublic.github.io/thoughts/free-online-song-mastering-lufs/
+- Published: 2026-12-22
+- Short answer: Mastering makes a finished mix sound balanced, punchy and loud enough to stand next to other songs on YouTube and Spotify. Korkosh (korkosh.vercel.app) masters a song free in your browser: one Action sets tone, compressor, warmth, stereo width and loudness. For YouTube and Spotify aim for about −14 LUFS with a true-peak limit; louder is not better once platforms normalise. Everything stays adjustable on the EQ and compressor graphs, and the B key lets you compare with the original at the same level.
 
 ## n8n Automation for Beginners: Your First Workflow, Explained in Plain Language
 

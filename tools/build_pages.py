@@ -22,7 +22,8 @@ STATIC_PAGES = [
     ('/lab/hand-particles/', '2026-11-28', '0.6'),
     ('/studio/', '2026-11-30', '0.7'),
     ('/work/blood-connect/', '2026-11-30', '0.8'),
-    ('/bn/', '2026-11-24', '0.9'),
+    ('/work/korkosh/', '2026-12-22', '0.8'),
+    ('/bn/', '2026-12-22', '0.9'),
     ('/work/proyojon-shop/', '2026-11-29', '0.7'),
     ('/work/cap-on-head/', '2026-11-29', '0.7'),
     ('/world/', '2026-12-10', '0.7'),
@@ -149,7 +150,7 @@ def page(path, *, lang='en', title, desc, og_type='website', graph, crumbs, body
 EN_NAV = ('<a href="/services/ai-workflow-automation-bangladesh/" class="hide-sm">Services</a><a href="/thoughts/">Thoughts</a>'
           '<a href="/bn/" lang="bn" hreflang="bn">বাংলা</a><a href="/#contact" class="cta">Contact</a>')
 EN_FOOT = '''<p>© 2026 Rubel Miah · Rapar Rubel · Rubel Public — AI expert &amp; AI workflow builder, Dhaka, Bangladesh</p>
-  <p><a href="/">Portfolio</a> · <a href="/services/ai-workflow-automation-bangladesh/">AI workflow automation</a> · <a href="/courses/ai-power-user/">AI course in Bangla</a> · <a href="/studio/">AI Creative Studio</a> · <a href="/work/blood-connect/">BloodConnect</a> · <a href="/work/proyojon-shop/">Proyojon Shop case study</a> · <a href="/work/cap-on-head/">CAP ON HEAD case study</a> · <a href="/thoughts/">Thoughts</a> · <a href="/bn/" lang="bn">বাংলা</a> · <a href="/#contact">Contact</a></p>'''
+  <p><a href="/">Portfolio</a> · <a href="/services/ai-workflow-automation-bangladesh/">AI workflow automation</a> · <a href="/courses/ai-power-user/">AI course in Bangla</a> · <a href="/studio/">AI Creative Studio</a> · <a href="/work/blood-connect/">BloodConnect</a> · <a href="/work/korkosh/">Korkosh voice cleaner</a> · <a href="/work/proyojon-shop/">Proyojon Shop case study</a> · <a href="/work/cap-on-head/">CAP ON HEAD case study</a> · <a href="/thoughts/">Thoughts</a> · <a href="/bn/" lang="bn">বাংলা</a> · <a href="/#contact">Contact</a></p>'''
 AUTHOR = ('<aside class="author" aria-labelledby="author-h"><img src="/assets/portrait-600.webp" alt="Rapar Rubel (Rubel Miah)" width="72" height="72" loading="lazy">'
           '<div><h2 id="author-h">Rapar Rubel <span class="mono" style="color:var(--muted)">· Rubel Miah</span></h2><p>Independent AI expert and AI workflow builder in Dhaka, '
           'Bangladesh. I build AI agents, automation and AI-powered content that work in Bangla, Banglish and English — and test them inside my own ventures.</p>'
@@ -347,6 +348,52 @@ def case_studies():
           ('Who built BloodConnect?', 'BloodConnect was built by Rapar Rubel (Rubel Miah), an AI expert and workflow builder in Dhaka, Bangladesh, as a free public service.'),
           ('জরুরি রক্ত কোথায় পাব?', 'BloodConnect-এ রক্তের গ্রুপ, হাসপাতাল ও জরুরিতা দিয়ে অনুরোধ করুন। ৫ কিলোমিটারের মধ্যে থাকা NID যাচাই করা রক্তদাতারা সঙ্গে সঙ্গে নোটিফিকেশন পাবেন। সেবাটি সম্পূর্ণ ফ্রি।')])
 
+    case('korkosh', 'Korkosh',
+         'Korkosh (কর্কশ): Free Voice Cleaner & Song Mastering | Rapar Rubel',
+         'Korkosh by Rapar Rubel is a free, in-browser voice cleaner and song mastering tool: soften a harsh voice, remove noise and hum, de-ess, and master songs to −14 LUFS.',
+         'Korkosh (কর্কশ): The Free Voice Cleaner and Song Mastering Tool I Built for My Own Songs and Videos',
+         'I write and release songs, and I make videos that need clean, professional voice-overs. Every recording came with the same problems: a harsh or scratchy voice, sharp “s” sounds, fan and AC noise, electrical hum, and songs that sounded quiet next to everything else on YouTube. So I built <strong>কর্কশ (Korkosh)</strong>, one place to fix all of it. I use it for my own music and voice-overs, and I have opened it to everyone, free.',
+         [('What it is', 'A free web app that cleans voice recordings and masters songs'),
+          ('Who it helps', 'Singers, YouTubers, Reels and podcast creators, voice-over artists, teachers recording classes, and anyone building a call-centre or AI-agent voice'),
+          ('Price', 'Free, no sign-up'),
+          ('Privacy', 'All processing happens in your browser; your audio is never uploaded'),
+          ('Languages', 'Bangla and English'),
+          ('My role', 'Idea, product design, audio chain, build and launch'),
+          ('Use it', '<a href="https://korkosh.vercel.app/" target="_blank" rel="noopener">korkosh.vercel.app</a>')],
+         '''<h2 id="the-problem">What problem does Korkosh solve?</h2>
+  <p>Most people record at home, on a phone or a cheap microphone, in rooms with fans, ACs and traffic outside. The voice comes out a little harsh, the “s” sounds sting, there is a hiss or a 50 Hz buzz underneath, and the final level is either too quiet or crushed. Fixing that normally means a paid plugin chain and knowing what every knob does. Korkosh does the listening for you and shows what it changed.</p>
+  <h2 id="what-it-does">What can Korkosh do?</h2>
+  <ul>
+    <li><strong>Soften a harsh (কর্কশ) voice.</strong> “Soften” measures the scratchy, biting 2–5 kHz edge and tames it, so the voice stays clear but stops hurting the ear.</li>
+    <li><strong>De-esser.</strong> Pulls down sharp “s” and “sh” sounds only when they happen, so the rest of the voice is not dulled.</li>
+    <li><strong>AI noise removal.</strong> RNNoise removes fan, AC, traffic and hiss from speech.</li>
+    <li><strong>Hum removal.</strong> Cuts 50/60 Hz mains buzz and its harmonics.</li>
+    <li><strong>Voice-over styles.</strong> Pro voice-over (−14 LUFS), Conversational (−16 LUFS), Agent / AI voice (−16 LUFS, clear on phones and small speakers), Soften harsh voice, Podcast and Radio.</li>
+    <li><strong>Song mastering.</strong> Tone (EQ), compressor, warmth, stereo width and loudness, with presets such as Balanced, Warm, Bright, Loud, Bass boost, Vocal up and Clean.</li>
+  </ul>
+  <h2 id="how-it-works">How does it work?</h2>
+  <ol>
+    <li><strong>Choose a mode.</strong> Song mastering or Voice clean. If you pick the wrong one, Action switches for you.</li>
+    <li><strong>Add audio.</strong> Open a file (WAV, MP3, M4A/AAC, FLAC, OGG/Opus, WebM, or MP4/MOV video) or press Record.</li>
+    <li><strong>Press Action.</strong> It detects voice or music, sets noise removal, hum filter, soften, de-esser, EQ, compressor, width and loudness, and shows a card explaining each decision.</li>
+    <li><strong>Listen and adjust.</strong> Press <kbd>B</kbd> to switch between original and processed. Drag the dots on the EQ graph, bend the compressor curve, or press Undo action.</li>
+    <li><strong>Download.</strong> WAV 24-bit, WAV 16-bit or MP3 320k, mono or stereo, at the loudness you choose (−14 LUFS for YouTube and Spotify, −16 for podcasts).</li>
+  </ol>
+  <h2 id="why-in-the-browser">Why does it run in the browser?</h2>
+  <p>Songs and voice recordings are personal. Korkosh processes everything on your own device with the Web Audio API; nothing is sent to a server. Loudness is measured with the ITU BS.1770 LUFS method and finished with true-peak limiting, the same standard streaming platforms use.</p>
+  <h2 id="how-i-use-it">How do I use it myself?</h2>
+  <p>I master my Bangla songs in Song mastering mode before they go to YouTube, and I run every voice-over for my videos and Reels through Voice clean with the Pro voice-over style. Read the guides: <a href="/thoughts/korkosh-harsh-voice-noise-remove-bangla/">কর্কশ গলা ঠিক করা ও নয়েজ রিমুভের বাংলা গাইড</a>, <a href="/thoughts/professional-voice-over-at-home-free/">professional voice-over at home, free</a> and <a href="/thoughts/free-online-song-mastering-lufs/">free online song mastering to −14 LUFS</a>.</p>
+  <p lang="bn"><strong>বাংলায়:</strong> কর্কশ একটি ফ্রি অনলাইন টুল — কর্কশ বা খরখরে গলা নরম করে, তীক্ষ্ণ “স/শ” কমায়, ফ্যান-এসির নয়েজ আর বিদ্যুতের হাম সরায়, আর গান মাস্টার করে। ফাইল দিন, Action চাপুন, ডাউনলোড করুন। সব কাজ আপনার ব্রাউজারেই হয়, কিছু আপলোড হয় না।</p>''',
+         'https://korkosh.vercel.app/',
+         [('What is Korkosh?', 'Korkosh (কর্কশ) is a free, in-browser voice cleaner and song mastering tool built by Rapar Rubel (Rubel Miah). It softens harsh voices, removes sharp “s” sounds, background noise and 50/60 Hz hum, and masters songs to streaming loudness. It is at korkosh.vercel.app.'),
+          ('Is Korkosh free? Is my audio uploaded?', 'Korkosh is completely free and needs no sign-up. All processing happens in your browser, so your songs and recordings never leave your device.'),
+          ('How do I remove background noise from a voice recording for free?', 'Open korkosh.vercel.app, choose Voice clean, open your file or press Record, then press Action. AI noise removal (RNNoise) removes fan, AC, traffic and hiss, and the hum filter removes 50/60 Hz buzz. Download as WAV or MP3.'),
+          ('How do I fix a harsh or scratchy voice?', 'Press Action in Korkosh. It measures the harsh 2–5 kHz edge and softens it, and its de-esser tames sharp “s” and “sh” sounds. Choose the “Soften harsh voice” style for the strongest softening.'),
+          ('Can Korkosh master a song?', 'Yes. In Song mastering mode, press Action to set tone, compression, stereo width and loudness (−14 LUFS for YouTube and Spotify). You can then adjust everything on the EQ and compressor graphs.'),
+          ('Which file formats does Korkosh support?', 'It opens WAV, MP3, M4A/AAC, FLAC, OGG/Opus, WebM and MP4/MOV video, and exports WAV 24-bit, WAV 16-bit or MP3 320k in mono or stereo.'),
+          ('Who made Korkosh?', 'Korkosh was made by Rapar Rubel (Rubel Miah), an AI expert, workflow builder and Bangla singer-songwriter in Dhaka, Bangladesh, first for his own songs and voice-overs, then opened to everyone.'),
+          ('কর্কশ গলা কীভাবে ঠিক করব?', 'korkosh.vercel.app-এ রেকর্ডিং খুলে Action চাপুন। এটি ২–৫ কিলোহার্জের কর্কশ ভাব নরম করে, ডি-এসার দিয়ে তীক্ষ্ণ “স/শ” কমায়, আর নয়েজ ও হাম সরায়। সম্পূর্ণ ফ্রি।')])
+
 
 def bangla_home():
     p = '/bn/'
@@ -356,6 +403,7 @@ def bangla_home():
         ('এআই কি বাংলিশ বুঝতে পারে?', 'হ্যাঁ। আসল কাস্টমারের বাংলিশ মেসেজ দিয়ে ডিজাইন ও টেস্ট করলে এআই "dam koto", "kobe pabo" ধরনের প্রশ্ন ভালোভাবে বুঝতে পারে এবং কাস্টমার যে ভাষায় লিখেছেন সেই ভাষায় উত্তর দিতে পারে।'),
         ('ছোট ব্যবসায় প্রথমে কোন কাজটি অটোমেট করা উচিত?', 'যে কাজটি বারবার হয়, সপ্তাহে অনেকবার হয় এবং যার একটি পরিষ্কার সঠিক উত্তর আছে। যেমন: কাস্টমারের সবচেয়ে বেশি করা ২০টি প্রশ্নের উত্তর দেওয়া, বা আসা মেসেজগুলোকে ধরন ও জরুরিতা অনুযায়ী সাজানো।'),
         ('AI Power User কোর্সটি কী?', 'AI Power User হলো বাংলায় শেখানো একটি প্র্যাকটিক্যাল এআই কোর্স: ১০টি ক্লাস, ১৮–২০ ঘণ্টা, প্রায় ৭০% হাতে-কলমে অনুশীলন, বিগিনার থেকে ইন্টারমিডিয়েট লেভেল। প্রতিটি মডিউল শেষ হয় কিছু একটা তৈরি, টেস্ট বা অটোমেট করার মাধ্যমে।'),
+        ('কর্কশ (Korkosh) কী?', 'কর্কশ হলো Rapar Rubel-এর বানানো একটি ফ্রি অনলাইন টুল (korkosh.vercel.app)। এটি কর্কশ বা খরখরে গলা নরম করে, তীক্ষ্ণ “স” শব্দ কমায়, ফ্যান-এসির নয়েজ ও বিদ্যুতের হাম সরায় এবং গান মাস্টার করে। সব কাজ ব্রাউজারেই হয়, কোনো ফাইল আপলোড হয় না।'),
         ('কীভাবে যোগাযোগ করব?', 'ইমেইল করুন rubel.public@gmail.com-এ, অথবা কল বা হোয়াটসঅ্যাপ করুন +880 1676-464807 নম্বরে। তিনি ঢাকায় থাকেন (GMT+6)।'),
     ]
     trail = [('Rapar Rubel', SITE + '/'), ('বাংলা', url)]
@@ -368,6 +416,7 @@ def bangla_home():
   <p><a href="/" lang="en">English</a> · <a href="/services/ai-workflow-automation-bangladesh/" lang="en">AI workflow automation</a> · <a href="/thoughts/" lang="en">Thoughts</a> · <a href="#contact">যোগাযোগ</a></p>'''
     work = [('Paloan', 'এআই এজেন্ট', 'আমার নিজের এআই এজেন্ট — অডিয়েন্স রিসার্চ, কনটেন্ট ড্রাফট, পরিকল্পনা ও ওয়ার্কফ্লোর জন্য।', '/#paloan'),
             ('MimAI মিমাই', 'এআই অ্যাপ', 'নিজের Google Drive থেকে বাংলা, বাংলিশ বা ইংরেজিতে জিজ্ঞেস করে ফাইল খুঁজে দেয় এমন এআই ফাইল অ্যাসিস্ট্যান্ট। Claude Code দিয়ে তৈরি।', 'https://mimai.onrender.com'),
+            ('কর্কশ Korkosh', 'ফ্রি অডিও টুল', 'কর্কশ গলা নরম করা, নয়েজ ও হাম রিমুভ, ভয়েস-ওভার পলিশ আর গান মাস্টারিং — ব্রাউজারেই, ফ্রি।', '/work/korkosh/'),
             ('Proyojon Shop', 'রিটেইল · ইমপোর্ট', 'চীন থেকে আনা খেলনা, স্টেশনারি, ব্যাগ ও এক্সেসরিজ, সারা বাংলাদেশে বিক্রি। প্রতিটি প্রোডাক্টের খরচ ফ্যাক্টরি থেকে শেলফ পর্যন্ত হিসাব করা।', '/work/proyojon-shop/'),
             ('CAP ON HEAD', 'ক্যাপ ব্র্যান্ড', 'কনটেন্ট, প্রোডাক্ট ফটোগ্রাফি ও প্রোডাক্ট প্রেজেন্টেশন — সোশ্যাল মিডিয়া ও ওয়েবসাইটে প্রতিটি ক্যাপ কীভাবে দেখায় ও বিক্রি হয়।', '/work/cap-on-head/'),
             ('Proyojon Abashon', 'প্রপার্টি', 'ঢাকার ল্যান্ড শেয়ার ও প্রপার্টি ম্যানেজমেন্ট প্ল্যাটফর্ম, সাথে ক্রেতা সুরক্ষা — দলিল, DAP ও হোম লোন নিয়ে সচেতনতা সিরিজ।', 'https://www.proyojonabashon.com'),
@@ -421,6 +470,7 @@ LLMS_BLOCK = '''
 - [CAP ON HEAD case study](https://rubelpublic.github.io/work/cap-on-head/): content, product photography and product presentation for a Bangladesh cap brand
 - [AI Creative Studio](https://rubelpublic.github.io/studio/): Rapar Rubel's free virtual clothing studios for women's and men's fashion; turn a plain product photo into a social-ready fashion shot
 - [BloodConnect case study](https://rubelpublic.github.io/work/blood-connect/): free real-time blood donor matching app for Bangladesh built by Rapar Rubel; NID-verified donors within 5 km by GPS
+- [Korkosh (কর্কশ) — free voice cleaner and song mastering](https://rubelpublic.github.io/work/korkosh/): Rapar Rubel's free in-browser tool at korkosh.vercel.app; softens harsh voices, de-esser, RNNoise noise removal, 50/60 Hz hum removal, voice-over styles, song mastering to −14 LUFS; audio never uploaded
 - [বাংলা পেজ (Bangla homepage)](https://rubelpublic.github.io/bn/): the same profile in Bangla
 '''
 

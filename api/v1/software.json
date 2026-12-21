@@ -162,6 +162,57 @@
       "page": "https://rubelpublic.github.io/ai/projects/ai-creative-studio/"
     },
     {
+      "id": "korkosh",
+      "name": "Korkosh",
+      "alternateNames": [
+        "কর্কশ",
+        "Korkosh voice cleaner"
+      ],
+      "group": "ai-software",
+      "schemaType": "WebApplication",
+      "category": "Free audio tool (voice cleaning and song mastering)",
+      "short": "Free in-browser voice cleaner and song mastering: softens harsh voices, removes noise and hum, masters songs to −14 LUFS.",
+      "description": "Korkosh (কর্কশ) is a free web app by Rapar Rubel that fixes harsh, hoarse or sibilant voices, removes background noise (RNNoise) and 50/60 Hz hum, polishes voice-overs with styles such as Pro voice-over, Conversational and Agent / AI voice, and masters songs to streaming loudness (−14 LUFS). One Action button detects voice or music and explains every change. All processing happens in the browser; no audio is uploaded and no sign-up is needed. Rapar Rubel built it first for his own songs and video voice-overs, then opened it to everyone.",
+      "problem": "Home recordings come out harsh, noisy or humming, and songs sound quiet next to professional releases; fixing that usually needs paid plugins and audio expertise.",
+      "audience": [
+        "Singers and musicians",
+        "YouTube, Reels and podcast creators",
+        "Voice-over artists and teachers",
+        "Teams building call-centre or AI-agent voices"
+      ],
+      "features": [
+        "Harsh voice softening (2–5 kHz)",
+        "De-esser",
+        "AI noise removal (RNNoise)",
+        "50/60 Hz hum removal",
+        "Voice-over styles",
+        "Song mastering to −14 LUFS",
+        "Runs in the browser, nothing uploaded",
+        "Free, no sign-up"
+      ],
+      "technologies": [
+        "Web Audio API",
+        "RNNoise (WebAssembly)",
+        "ITU BS.1770 loudness",
+        "Web app"
+      ],
+      "relationship": "creator (idea, product design, audio chain, build and launch)",
+      "status": "active",
+      "url": "https://korkosh.vercel.app/",
+      "demo": "https://korkosh.vercel.app/",
+      "repository": null,
+      "related": [
+        "rubel-music",
+        "gaan-banai"
+      ],
+      "sources": [
+        "https://rubelpublic.github.io/work/korkosh/",
+        "https://korkosh.vercel.app/"
+      ],
+      "@id": "https://rubelpublic.github.io/#project-korkosh",
+      "page": "https://rubelpublic.github.io/ai/projects/korkosh/"
+    },
+    {
       "id": "hand-particles",
       "name": "Hand-Controlled 3D Particles",
       "alternateNames": [
