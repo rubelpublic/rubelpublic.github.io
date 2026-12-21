@@ -307,13 +307,13 @@ Gaan Banai ("make a song") — MusicDirector is Rapar Rubel's creative-AI music 
 
 ## Rubel Music
 
-Under the name Rapar Rubel he writes and releases Bangla songs: sad songs, pop hip-hop, ukulele versions and animated, AI-assisted music videos. They are on YouTube and playable on the portfolio.
+Under the name Rapar Rubel he writes, sings and releases Bangla songs: the album Nikhoj Shongbad (নিখোঁজ সংবাদ, 2026) with the title track and Ekta Bikel, the new song Sei Dinguli Kothay Rakhi, pop hip-hop like Signal Nai, ukulele versions and animated, AI-assisted music videos. They are on YouTube and playable on the portfolio.
 
 - Category: Music
 - Rapar Rubel's role: songwriter and artist
 - Status: active
 - Link: https://www.youtube.com/@raparrubel1156
 - Try it: https://rubelpublic.github.io/#music
-- Features: Original Bangla songs; Animated and AI-assisted music videos; Ukulele versions
+- Features: Album: Nikhoj Shongbad (নিখোঁজ সংবাদ); Original Bangla songs; Animated and AI-assisted music videos; Ukulele versions
 - Also called: Rapar Rubel Music
 - Sources: https://rubelpublic.github.io/#music

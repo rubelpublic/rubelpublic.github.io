@@ -15,12 +15,13 @@
     "schemaType": "MusicPlaylist",
     "category": "Music",
     "short": "Bangla songs written and released by Rapar Rubel on YouTube, often with animated, AI-assisted music videos.",
-    "description": "Under the name Rapar Rubel he writes and releases Bangla songs: sad songs, pop hip-hop, ukulele versions and animated, AI-assisted music videos. They are on YouTube and playable on the portfolio.",
+    "description": "Under the name Rapar Rubel he writes, sings and releases Bangla songs: the album Nikhoj Shongbad (নিখোঁজ সংবাদ, 2026) with the title track and Ekta Bikel, the new song Sei Dinguli Kothay Rakhi, pop hip-hop like Signal Nai, ukulele versions and animated, AI-assisted music videos. They are on YouTube and playable on the portfolio.",
     "problem": "",
     "audience": [
       "Bangla music listeners"
     ],
     "features": [
+      "Album: Nikhoj Shongbad (নিখোঁজ সংবাদ)",
       "Original Bangla songs",
       "Animated and AI-assisted music videos",
       "Ukulele versions"
