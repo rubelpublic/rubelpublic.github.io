@@ -1,5 +1,6 @@
 ---
 title: Professional Voice-Over at Home, Free: Remove Noise, Hum and Harshness in Your Browser
+seo_title: Professional Voice-Over at Home, Free (Browser Tool)
 slug: professional-voice-over-at-home-free
 description: Make a home voice-over sound professional for free: remove background noise and hum, soften a harsh voice, de-ess and set YouTube loudness with Korkosh.
 date: 2026-12-22

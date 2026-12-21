@@ -1,5 +1,6 @@
 ---
 title: WhatsApp AI Chatbot for Businesses in Bangladesh (2026 Guide)
+seo_title: WhatsApp AI Chatbot for Bangladeshi Businesses (2026)
 slug: whatsapp-ai-chatbot-bangladesh
 description: How a WhatsApp AI chatbot works for a Bangladeshi business in 2026: what you need, what Meta charges per message, and how to make it understand Banglish.
 date: 2026-11-28

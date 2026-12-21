@@ -1,5 +1,6 @@
 ---
 title: AI Jobs in Bangladesh: Real Roles, Skills That Get Hired, and How to Start
+seo_title: AI Jobs in Bangladesh: Roles, Skills and How to Start
 slug: ai-jobs-in-bangladesh
 description: AI jobs in Bangladesh in 2026: real AI and AI-assisted roles, the skills employers and clients pay for, and a 90-day plan to get started.
 date: 2026-12-15

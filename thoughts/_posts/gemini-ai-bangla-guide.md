@@ -1,5 +1,6 @@
 ---
 title: Gemini AI in Bangla: How to Use Google Gemini in Bangla (and When to Pick It Over ChatGPT)
+seo_title: Gemini AI in Bangla: How to Use Google Gemini
 slug: gemini-ai-bangla-guide
 description: How to use Google Gemini AI in Bangla and Banglish, with Gmail and Docs, plus an honest Gemini vs ChatGPT comparison for Bangladeshi users.
 date: 2026-12-15

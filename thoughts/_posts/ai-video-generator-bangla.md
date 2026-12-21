@@ -1,5 +1,6 @@
 ---
 title: AI Video Generator in Bangla: How to Make AI Videos for Bangladeshi Audiences
+seo_title: AI Video Generator in Bangla: Make AI Videos
 slug: ai-video-generator-bangla
 description: AI video generator in Bangla: the four kinds of AI video tool, a 6-step workflow with Bangla script, voice and captions, and costs to expect.
 date: 2026-12-15

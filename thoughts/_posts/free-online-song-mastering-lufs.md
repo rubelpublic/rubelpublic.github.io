@@ -1,5 +1,6 @@
 ---
 title: Free Online Song Mastering: Master Your Song to −14 LUFS in the Browser
+seo_title: Free Online Song Mastering to −14 LUFS in Your Browser
 slug: free-online-song-mastering-lufs
 description: How I master my own Bangla songs for YouTube and Spotify, free: tone, compression, warmth, width and −14 LUFS loudness with Korkosh, in your browser.
 date: 2026-12-22

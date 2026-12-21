@@ -1,5 +1,6 @@
 ---
 title: AI for Real Estate in Bangladesh: What Buyers Fear and Where AI Helps
+seo_title: AI for Real Estate in Bangladesh: Where AI Helps
 slug: ai-for-real-estate-bangladesh
 description: How AI helps real estate in Bangladesh: answering buyer questions on deeds and DAP, sorting enquiries and building trust. A Proyojon Abashon case.
 date: 2026-11-28

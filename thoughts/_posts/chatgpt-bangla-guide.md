@@ -1,5 +1,6 @@
 ---
 title: ChatGPT in Bangla: How to Use ChatGPT in Bangla and Banglish (2026 Guide)
+seo_title: ChatGPT in Bangla: Use It in Bangla and Banglish
 slug: chatgpt-bangla-guide
 description: How to use ChatGPT in Bangla and Banglish: typing, voice, 12 ready-to-copy Bangla prompts, and where it still makes mistakes. 2026 guide.
 date: 2026-12-15

@@ -312,8 +312,8 @@ def case_studies():
           ('What is CAP ON HEAD?', 'CAP ON HEAD is a cap brand in Bangladesh that sells caps through social media and its website, caponhead.com.')])
 
     case('blood-connect', 'BloodConnect',
-         'BloodConnect: Find a Blood Donor in Bangladesh Fast | Rapar Rubel',
-         'BloodConnect by Rapar Rubel is a free, real-time blood donor app for Bangladesh: post a request, get NID-verified donors within 5 km by GPS, track them to the hospital.',
+         'BloodConnect: Find a Blood Donor Fast | Rapar Rubel',
+         'BloodConnect by Rapar Rubel: a free, real-time blood donor app for Bangladesh. Post a request, reach NID-verified donors within 5 km and track them by GPS.',
          'BloodConnect: A Free, Real-Time Way to Find a Blood Donor in Bangladesh',
          'BloodConnect (রক্তের সংযোগ) connects patients who need blood with verified donors nearby, in real time. I built it because I learned from my own life what a single bag of blood is worth, and how much running around a family goes through to find one at the wrong hour. It is open and free for everyone.',
          [('What it is', 'A free web app that matches blood requests with nearby, verified donors'), ('Where', 'Bangladesh, live in Dhaka, Chittagong and Sylhet'),
@@ -349,8 +349,8 @@ def case_studies():
           ('জরুরি রক্ত কোথায় পাব?', 'BloodConnect-এ রক্তের গ্রুপ, হাসপাতাল ও জরুরিতা দিয়ে অনুরোধ করুন। ৫ কিলোমিটারের মধ্যে থাকা NID যাচাই করা রক্তদাতারা সঙ্গে সঙ্গে নোটিফিকেশন পাবেন। সেবাটি সম্পূর্ণ ফ্রি।')])
 
     case('korkosh', 'Korkosh',
-         'Korkosh (কর্কশ): Free Voice Cleaner & Song Mastering | Rapar Rubel',
-         'Korkosh by Rapar Rubel is a free, in-browser voice cleaner and song mastering tool: soften a harsh voice, remove noise and hum, de-ess, and master songs to −14 LUFS.',
+         'Korkosh: Free Voice Cleaner & Song Mastering | Rapar Rubel',
+         'Korkosh by Rapar Rubel: a free in-browser voice cleaner and song mastering tool. Soften a harsh voice, remove noise and hum, and master songs to −14 LUFS.',
          'Korkosh (কর্কশ): The Free Voice Cleaner and Song Mastering Tool I Built for My Own Songs and Videos',
          'I write and release songs, and I make videos that need clean, professional voice-overs. Every recording came with the same problems: a harsh or scratchy voice, sharp “s” sounds, fan and AC noise, electrical hum, and songs that sounded quiet next to everything else on YouTube. So I built <strong>কর্কশ (Korkosh)</strong>, one place to fix all of it. I use it for my own music and voice-overs, and I have opened it to everyone, free.',
          [('What it is', 'A free web app that cleans voice recordings and masters songs'),
@@ -595,7 +595,7 @@ def studio():
              '.st-shot{all:unset;cursor:pointer;display:block;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1)}'
              '.st-shot:hover,.st-shot:focus-visible{transform:translateY(-4px)}.st-shot:focus-visible{outline:2px solid var(--marigold);outline-offset:4px}'
              '.st-shot img{display:block;width:100%;height:auto}.st-card .btn{justify-self:start;border:0;cursor:pointer}.st-note{color:var(--muted);font-size:15px}</style>\n')
-    page(p, title='AI Creative Studio: Virtual Clothing Product Shoots | Rapar Rubel',
+    page(p, title='AI Clothing Product Shoots: Virtual Studio | Rapar Rubel',
          desc='Turn a plain clothing product photo into an elegant, social-ready fashion image. Free AI studios for women’s and men’s clothing by Rapar Rubel, on Gemini.',
          graph=graph, crumbs=trail, body=body, nav=EN_NAV, footer=EN_FOOT, extra_head=extra)
 

@@ -1,5 +1,6 @@
 ---
 title: n8n Automation for Beginners: Your First Workflow, Explained in Plain Language
+seo_title: n8n Automation for Beginners: Your First Workflow
 slug: n8n-automation-guide-bangla
 description: n8n automation for beginners: triggers, nodes and data, a first workflow in an hour, adding AI, and real n8n ideas for businesses in Bangladesh.
 date: 2026-12-15

@@ -1,5 +1,6 @@
 ---
 title: AI Course in Bangladesh: How to Choose One That Actually Teaches You to Use AI
+seo_title: AI Course in Bangladesh: How to Choose the Right One
 slug: ai-course-in-bangladesh
 description: How to choose an AI course in Bangladesh in 2026: the three kinds of AI course, what a practical course should cover, red flags and prices.
 date: 2026-12-15

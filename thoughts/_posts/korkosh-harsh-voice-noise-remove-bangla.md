@@ -1,5 +1,6 @@
 ---
 title: কর্কশ গলা ঠিক করার উপায়: ভয়েস থেকে নয়েজ, হাম আর তীক্ষ্ণ “স” সরান ফ্রি-তে
+seo_title: কর্কশ গলা ঠিক করার উপায়: নয়েজ ও হাম সরান ফ্রি-তে
 og_title: Fix a Harsh Voice and Remove Noise, Free (Bangla Guide)
 slug: korkosh-harsh-voice-noise-remove-bangla
 lang: bn
