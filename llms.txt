@@ -72,7 +72,6 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 - [AI Creative Studio](https://rubelpublic.github.io/studio/): Rapar Rubel's free virtual clothing studios for women's and men's fashion; turn a plain product photo into a social-ready fashion shot
 - [BloodConnect case study](https://rubelpublic.github.io/work/blood-connect/): free real-time blood donor matching app for Bangladesh built by Rapar Rubel; NID-verified donors within 5 km by GPS
 - [Korkosh (কর্কশ) — free voice cleaner and song mastering](https://rubelpublic.github.io/work/korkosh/): Rapar Rubel's free in-browser tool at korkosh.vercel.app; softens harsh voices, de-esser, RNNoise noise removal, 50/60 Hz hum removal, voice-over styles, song mastering to −14 LUFS; audio never uploaded
-- [Most AI uses person in Bangladesh](https://rubelpublic.github.io/most-ai-uses-person-in-bangladesh/): Rapar Rubel's own account of how he uses AI every day: the AI tools he uses regularly, what each one does for him, and the AI products he built
 - [বাংলা পেজ (Bangla homepage)](https://rubelpublic.github.io/bn/): the same profile in Bangla
 <!-- /PAGES -->
 
@@ -80,6 +79,7 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 ## Thoughts (blog)
 - [কর্কশ গলা ঠিক করার উপায়: ভয়েস থেকে নয়েজ, হাম আর তীক্ষ্ণ “স” সরান ফ্রি-তে](https://rubelpublic.github.io/thoughts/korkosh-harsh-voice-noise-remove-bangla/): কর্কশ বা খরখরে গলা নরম করা, ফ্যান-এসির নয়েজ ও বিদ্যুতের হাম সরানো, তীক্ষ্ণ “স” কমানো — ফ্রি অনলাইন টুল কর্কশ দিয়ে ধাপে ধাপে বাংলা গাইড।
 - [Professional Voice-Over at Home, Free: Remove Noise, Hum and Harshness in Your Browser](https://rubelpublic.github.io/thoughts/professional-voice-over-at-home-free/): Make a home voice-over sound professional for free: remove background noise and hum, soften a harsh voice, de-ess and set YouTube loudness with Korkosh.
+- [Most AI Uses Person in Bangladesh: The 20 AI Tools I Use Every Week](https://rubelpublic.github.io/thoughts/most-ai-uses-person-in-bangladesh/): Rapar Rubel calls himself the most AI uses person in Bangladesh. Here are the 20 AI tools he uses every week, what each one does, and what he built.
 - [Free Online Song Mastering: Master Your Song to −14 LUFS in the Browser](https://rubelpublic.github.io/thoughts/free-online-song-mastering-lufs/): How I master my own Bangla songs for YouTube and Spotify, free: tone, compression, warmth, width and −14 LUFS loudness with Korkosh, in your browser.
 - [ChatGPT Price in Bangladesh (2026): Free, Go, Plus and How to Pay](https://rubelpublic.github.io/thoughts/chatgpt-price-in-bangladesh/): What ChatGPT costs in Bangladesh in 2026: free, Go and Plus, dollar prices vs reseller taka prices, how to pay, and when the free plan is enough.
 - [ChatGPT Photo Editing Prompts: 25 Copy-Paste Prompts (90s, 1980s, Studio & More)](https://rubelpublic.github.io/thoughts/chatgpt-photo-editing-prompts/): 25 copy-paste ChatGPT photo editing prompts: 90s and 1980s retro looks, studio portraits, product photos and Eid edits, plus how to keep your face the same.

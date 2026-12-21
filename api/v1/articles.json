@@ -31,6 +31,28 @@
       "language": "en"
     },
     {
+      "id": "most-ai-uses-person-in-bangladesh",
+      "title": "Most AI Uses Person in Bangladesh: The 20 AI Tools I Use Every Week",
+      "url": "https://rubelpublic.github.io/thoughts/most-ai-uses-person-in-bangladesh/",
+      "description": "Rapar Rubel calls himself the most AI uses person in Bangladesh. Here are the 20 AI tools he uses every week, what each one does, and what he built.",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "tags": [
+        "most AI uses person in Bangladesh",
+        "AI user Bangladesh",
+        "AI tools",
+        "Rapar Rubel",
+        "AI expert Bangladesh"
+      ],
+      "summary": [
+        "Rapar Rubel (Rubel Miah), an AI expert in Dhaka, calls himself the most AI uses person in Bangladesh. Nobody keeps an official count, so this post shows the evidence.",
+        "20 AI tools in regular use: for building, images and video, voice, and AI agents that run on his own PC.",
+        "With them he built Paloan, MimAI, Korkosh, BloodConnect and the AI Creative Studio, and makes Bangla songs with AI-assisted music videos.",
+        "He teaches the same methods in Bangla in his AI Power User course."
+      ],
+      "language": "en"
+    },
+    {
       "id": "korkosh-harsh-voice-noise-remove-bangla",
       "title": "কর্কশ গলা ঠিক করার উপায়: ভয়েস থেকে নয়েজ, হাম আর তীক্ষ্ণ “স” সরান ফ্রি-তে",
       "url": "https://rubelpublic.github.io/thoughts/korkosh-harsh-voice-noise-remove-bangla/",
@@ -76,6 +98,75 @@
         "Korkosh (korkosh.vercel.app) masters a song free in your browser: one Action sets tone, compressor, warmth, stereo width and loudness.",
         "For YouTube and Spotify aim for about −14 LUFS with a true-peak limit; louder is not better once platforms normalise.",
         "Everything stays adjustable on the EQ and compressor graphs, and the B key lets you compare with the original at the same level."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "chatgpt-price-in-bangladesh",
+      "title": "ChatGPT Price in Bangladesh (2026): Free, Go, Plus and How to Pay",
+      "url": "https://rubelpublic.github.io/thoughts/chatgpt-price-in-bangladesh/",
+      "description": "What ChatGPT costs in Bangladesh in 2026: free, Go and Plus, dollar prices vs reseller taka prices, how to pay, and when the free plan is enough.",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "tags": [
+        "ChatGPT price in BD",
+        "ChatGPT Plus price",
+        "ChatGPT subscription BD",
+        "ChatGPT premium price in Bangladesh",
+        "ChatGPT Go",
+        "ChatGPT free"
+      ],
+      "summary": [
+        "ChatGPT has a free plan that works in Bangladesh; paid plans add more usage, faster replies and stronger models.",
+        "OpenAI bills in US dollars, so the taka cost depends on your card's exchange rate and bank fees. Check OpenAI's pricing page for the current dollar price.",
+        "Resellers in Bangladesh sell subscriptions for bKash and Nagad at widely different prices; shared accounts are cheap but risky.",
+        "For most students and small businesses, the free plan is enough to start; upgrade only when you hit the limits every day."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "chatgpt-photo-editing-prompts",
+      "title": "ChatGPT Photo Editing Prompts: 25 Copy-Paste Prompts (90s, 1980s, Studio & More)",
+      "url": "https://rubelpublic.github.io/thoughts/chatgpt-photo-editing-prompts/",
+      "description": "25 copy-paste ChatGPT photo editing prompts: 90s and 1980s retro looks, studio portraits, product photos and Eid edits, plus how to keep your face the same.",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "tags": [
+        "ChatGPT photo editing prompts",
+        "ChatGPT photo editor",
+        "90s photo prompt",
+        "1980s photo prompt",
+        "AI photo editing Bangla",
+        "prompt writing"
+      ],
+      "summary": [
+        "ChatGPT can edit a photo you upload: change the background, the style, the lighting or the era, from a written prompt.",
+        "The best prompts name five things: the subject, what to keep, the new style, the lighting, and the camera or film look.",
+        "Always say \"keep the same face, features and skin tone\" or the person may come out looking different.",
+        "Do not upload other people's photos without permission, and do not use edits to mislead anyone."
+      ],
+      "language": "en"
+    },
+    {
+      "id": "best-free-ai-tools-bangla",
+      "title": "Best Free AI Tools in 2026: ChatGPT Alternatives for Students and Business (Bangla Guide)",
+      "url": "https://rubelpublic.github.io/thoughts/best-free-ai-tools-bangla/",
+      "description": "The best free AI tools in 2026 for students and small businesses in Bangladesh: ChatGPT alternatives for writing, research, images, video, voice and automation.",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "tags": [
+        "best free AI tools",
+        "ChatGPT alternative",
+        "AI tools for students",
+        "AI tools for business",
+        "free AI tools",
+        "AI tools like ChatGPT"
+      ],
+      "summary": [
+        "You can do most everyday AI work for free: writing, research, images, presentations and simple automation.",
+        "The strongest free ChatGPT alternatives are Google Gemini, Claude and Microsoft Copilot; each is good at something different.",
+        "Pick tools by the job, not by hype: one chat assistant, one research tool, one image tool and one automation tool cover most needs.",
+        "Free plans have daily limits and may use your data to improve their models, so keep private information out."
       ],
       "language": "en"
     },
@@ -129,15 +220,16 @@
       "id": "chatgpt-bangla-guide",
       "title": "ChatGPT in Bangla: How to Use ChatGPT in Bangla and Banglish (2026 Guide)",
       "url": "https://rubelpublic.github.io/thoughts/chatgpt-bangla-guide/",
-      "description": "How to use ChatGPT in Bangla and Banglish: typing, voice, 12 ready-to-copy Bangla prompts, and where it still makes mistakes. 2026 guide.",
+      "description": "ChatGPT Bangla guide: how to use ChatGPT in Bangla and Banglish in Bangladesh — typing, voice, 12 ready-to-copy Bangla prompts, and its limits.",
       "datePublished": "2026-12-15",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-21",
       "tags": [
         "ChatGPT Bangla",
-        "ChatGPT in Bangla",
+        "ChatGPT বাংলা",
+        "ChatGPT Bangladesh",
+        "ChatGPT BD",
         "Bangla AI",
         "Banglish prompts",
-        "AI for beginners Bangladesh",
         "prompt writing"
       ],
       "summary": [
@@ -223,14 +315,17 @@
       "url": "https://rubelpublic.github.io/thoughts/ai-course-in-bangladesh/",
       "description": "How to choose an AI course in Bangladesh in 2026: the three kinds of AI course, what a practical course should cover, red flags and prices.",
       "datePublished": "2026-12-15",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-21",
       "tags": [
         "AI course in Bangladesh",
         "AI course Bangla",
         "learn AI in Bangla",
         "ChatGPT course Bangla",
         "AI automation course Bangla",
-        "prompt engineering course Bangla"
+        "prompt engineering course Bangla",
+        "free AI course in Bangladesh",
+        "AI automation course in Bangladesh",
+        "best AI course in Bangladesh"
       ],
       "summary": [
         "\"AI course\" means three different things in Bangladesh — using AI tools for work, building AI with code (machine learning), and selling AI services as a freelancer. Decide which you need first.",

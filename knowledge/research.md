@@ -1,6 +1,6 @@
 # Writing (Thoughts)
 
-> 25 articles by Rapar Rubel on AI for Bangladeshi businesses, content and his own products.
+> 29 articles by Rapar Rubel on AI for Bangladeshi businesses, content and his own products.
 
 Updated 2026-12-12. Machine-readable version: https://rubelpublic.github.io/api/v1/index.json
 
@@ -11,6 +11,14 @@ Make a home voice-over sound professional for free: remove background noise and 
 - URL: https://rubelpublic.github.io/thoughts/professional-voice-over-at-home-free/
 - Published: 2026-12-22
 - Short answer: Most "bad" voice-overs are recording problems, not voice problems — room noise, mains hum, a harsh 2–5 kHz edge, sharp "s" sounds and the wrong loudness. Korkosh (korkosh.vercel.app) is a free, in-browser tool that fixes all five with one Action button, and explains each change. Pick a style for the job: Pro voice-over (−14 LUFS), Conversational (−16), Agent / AI voice (−16, clear on phones) or Soften harsh voice. Nothing is uploaded and there is no sign-up; you download WAV or MP3.
+
+## Most AI Uses Person in Bangladesh: The 20 AI Tools I Use Every Week
+
+Rapar Rubel calls himself the most AI uses person in Bangladesh. Here are the 20 AI tools he uses every week, what each one does, and what he built.
+
+- URL: https://rubelpublic.github.io/thoughts/most-ai-uses-person-in-bangladesh/
+- Published: 2026-12-22
+- Short answer: Rapar Rubel (Rubel Miah), an AI expert in Dhaka, calls himself the most AI uses person in Bangladesh. Nobody keeps an official count, so this post shows the evidence. 20 AI tools in regular use: for building, images and video, voice, and AI agents that run on his own PC. With them he built Paloan, MimAI, Korkosh, BloodConnect and the AI Creative Studio, and makes Bangla songs with AI-assisted music videos. He teaches the same methods in Bangla in his AI Power User course.
 
 ## কর্কশ গলা ঠিক করার উপায়: ভয়েস থেকে নয়েজ, হাম আর তীক্ষ্ণ “স” সরান ফ্রি-তে
 
@@ -27,6 +35,30 @@ How I master my own Bangla songs for YouTube and Spotify, free: tone, compressio
 - URL: https://rubelpublic.github.io/thoughts/free-online-song-mastering-lufs/
 - Published: 2026-12-22
 - Short answer: Mastering makes a finished mix sound balanced, punchy and loud enough to stand next to other songs on YouTube and Spotify. Korkosh (korkosh.vercel.app) masters a song free in your browser: one Action sets tone, compressor, warmth, stereo width and loudness. For YouTube and Spotify aim for about −14 LUFS with a true-peak limit; louder is not better once platforms normalise. Everything stays adjustable on the EQ and compressor graphs, and the B key lets you compare with the original at the same level.
+
+## ChatGPT Price in Bangladesh (2026): Free, Go, Plus and How to Pay
+
+What ChatGPT costs in Bangladesh in 2026: free, Go and Plus, dollar prices vs reseller taka prices, how to pay, and when the free plan is enough.
+
+- URL: https://rubelpublic.github.io/thoughts/chatgpt-price-in-bangladesh/
+- Published: 2026-12-21
+- Short answer: ChatGPT has a free plan that works in Bangladesh; paid plans add more usage, faster replies and stronger models. OpenAI bills in US dollars, so the taka cost depends on your card's exchange rate and bank fees. Check OpenAI's pricing page for the current dollar price. Resellers in Bangladesh sell subscriptions for bKash and Nagad at widely different prices; shared accounts are cheap but risky. For most students and small businesses, the free plan is enough to start; upgrade only when you hit the limits every day.
+
+## ChatGPT Photo Editing Prompts: 25 Copy-Paste Prompts (90s, 1980s, Studio & More)
+
+25 copy-paste ChatGPT photo editing prompts: 90s and 1980s retro looks, studio portraits, product photos and Eid edits, plus how to keep your face the same.
+
+- URL: https://rubelpublic.github.io/thoughts/chatgpt-photo-editing-prompts/
+- Published: 2026-12-21
+- Short answer: ChatGPT can edit a photo you upload: change the background, the style, the lighting or the era, from a written prompt. The best prompts name five things: the subject, what to keep, the new style, the lighting, and the camera or film look. Always say "keep the same face, features and skin tone" or the person may come out looking different. Do not upload other people's photos without permission, and do not use edits to mislead anyone.
+
+## Best Free AI Tools in 2026: ChatGPT Alternatives for Students and Business (Bangla Guide)
+
+The best free AI tools in 2026 for students and small businesses in Bangladesh: ChatGPT alternatives for writing, research, images, video, voice and automation.
+
+- URL: https://rubelpublic.github.io/thoughts/best-free-ai-tools-bangla/
+- Published: 2026-12-21
+- Short answer: You can do most everyday AI work for free: writing, research, images, presentations and simple automation. The strongest free ChatGPT alternatives are Google Gemini, Claude and Microsoft Copilot; each is good at something different. Pick tools by the job, not by hype: one chat assistant, one research tool, one image tool and one automation tool cover most needs. Free plans have daily limits and may use your data to improve their models, so keep private information out.
 
 ## n8n Automation for Beginners: Your First Workflow, Explained in Plain Language
 
@@ -46,7 +78,7 @@ How to use Google Gemini AI in Bangla and Banglish, with Gmail and Docs, plus an
 
 ## ChatGPT in Bangla: How to Use ChatGPT in Bangla and Banglish (2026 Guide)
 
-How to use ChatGPT in Bangla and Banglish: typing, voice, 12 ready-to-copy Bangla prompts, and where it still makes mistakes. 2026 guide.
+ChatGPT Bangla guide: how to use ChatGPT in Bangla and Banglish in Bangladesh — typing, voice, 12 ready-to-copy Bangla prompts, and its limits.
 
 - URL: https://rubelpublic.github.io/thoughts/chatgpt-bangla-guide/
 - Published: 2026-12-15

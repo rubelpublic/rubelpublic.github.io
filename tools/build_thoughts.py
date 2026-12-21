@@ -358,7 +358,7 @@ def main():
     posts.sort(key=lambda p: (p['date'], p['title']), reverse=True)
     for p in posts:
         build_post(p, posts)
-    build_index(posts); build_feed(posts); build_home_strip(posts); build_sitemap(posts); build_llms(posts); build_llms_full(posts)
+    build_index(posts); build_feed(posts); build_home_strip([q for q in posts if q.get('home','yes') != 'no']); build_sitemap(posts); build_llms(posts); build_llms_full(posts)
     print(f'Built {len(posts)} posts:')
     for p in posts:
         print(f"  /thoughts/{p['slug']}/  ({p['minutes']} min, {len(p['description'])}-char description)")
