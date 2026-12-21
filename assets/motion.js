@@ -2,7 +2,7 @@
 //  1. Hero reel: project screenshots flip inside the hero line.
 //  2. Travelling logo: the header "rr" badge undocks, flies to the Brands band as a thick 3D badge, spins with
 //     the scroll, then docks back into the header.
-//  3. "Shipped." showcase: pinned horizontal gallery on desktop (swipe carousel on phones) with stamp pop-ins.
+//  3. "Shipped." showcase: horizontal swipe/scroll carousel with stamp pop-ins.
 //  4. Guide: a tiny Rapar Rubel that changes pose and says a line for each section; click it to ask Paloan.
 (() => {
   const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
@@ -128,7 +128,7 @@
   let shTop = 0, shLen = 0, shPin = false, shVisible = false;
   function measureShipped() {
     if (!sh) return;
-    shPin = W >= 900 && !reduce;
+    shPin = false; // shipped is a normal swipe/scroll carousel now (was a 12-screen pinned scroll)
     if (!shPin) { sh.style.height = ''; track.style.transform = ''; return; }
     const dist = track.scrollWidth - W; sh.style.height = (dist + H) + 'px';
     shTop = sh.getBoundingClientRect().top + scrollY; shLen = dist;

@@ -39,7 +39,7 @@ DeshiChef AI is a Gemini app by Rapar Rubel. You tell it what is in your kitchen
 - Category: AI app (food)
 - Rapar Rubel's role: creator
 - Status: active
-- Link: https://rubelpublic.github.io/#shipped
+- Link: https://share.gemini.google/JwUKwuxbEID3
 - Technology: Google Gemini app
 - Features: Recipe from the ingredients you have; Step-by-step instructions in Bangla
 - Also called: DeshiChef
