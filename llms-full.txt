@@ -80,9 +80,12 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 - [কর্কশ গলা ঠিক করার উপায়: ভয়েস থেকে নয়েজ, হাম আর তীক্ষ্ণ “স” সরান ফ্রি-তে](https://rubelpublic.github.io/thoughts/korkosh-harsh-voice-noise-remove-bangla/): কর্কশ বা খরখরে গলা নরম করা, ফ্যান-এসির নয়েজ ও বিদ্যুতের হাম সরানো, তীক্ষ্ণ “স” কমানো — ফ্রি অনলাইন টুল কর্কশ দিয়ে ধাপে ধাপে বাংলা গাইড।
 - [Professional Voice-Over at Home, Free: Remove Noise, Hum and Harshness in Your Browser](https://rubelpublic.github.io/thoughts/professional-voice-over-at-home-free/): Make a home voice-over sound professional for free: remove background noise and hum, soften a harsh voice, de-ess and set YouTube loudness with Korkosh.
 - [Free Online Song Mastering: Master Your Song to −14 LUFS in the Browser](https://rubelpublic.github.io/thoughts/free-online-song-mastering-lufs/): How I master my own Bangla songs for YouTube and Spotify, free: tone, compression, warmth, width and −14 LUFS loudness with Korkosh, in your browser.
+- [ChatGPT Price in Bangladesh (2026): Free, Go, Plus and How to Pay](https://rubelpublic.github.io/thoughts/chatgpt-price-in-bangladesh/): What ChatGPT costs in Bangladesh in 2026: free, Go and Plus, dollar prices vs reseller taka prices, how to pay, and when the free plan is enough.
+- [ChatGPT Photo Editing Prompts: 25 Copy-Paste Prompts (90s, 1980s, Studio & More)](https://rubelpublic.github.io/thoughts/chatgpt-photo-editing-prompts/): 25 copy-paste ChatGPT photo editing prompts: 90s and 1980s retro looks, studio portraits, product photos and Eid edits, plus how to keep your face the same.
+- [Best Free AI Tools in 2026: ChatGPT Alternatives for Students and Business (Bangla Guide)](https://rubelpublic.github.io/thoughts/best-free-ai-tools-bangla/): The best free AI tools in 2026 for students and small businesses in Bangladesh: ChatGPT alternatives for writing, research, images, video, voice and automation.
 - [n8n Automation for Beginners: Your First Workflow, Explained in Plain Language](https://rubelpublic.github.io/thoughts/n8n-automation-guide-bangla/): n8n automation for beginners: triggers, nodes and data, a first workflow in an hour, adding AI, and real n8n ideas for businesses in Bangladesh.
 - [Gemini AI in Bangla: How to Use Google Gemini in Bangla (and When to Pick It Over ChatGPT)](https://rubelpublic.github.io/thoughts/gemini-ai-bangla-guide/): How to use Google Gemini AI in Bangla and Banglish, with Gmail and Docs, plus an honest Gemini vs ChatGPT comparison for Bangladeshi users.
-- [ChatGPT in Bangla: How to Use ChatGPT in Bangla and Banglish (2026 Guide)](https://rubelpublic.github.io/thoughts/chatgpt-bangla-guide/): How to use ChatGPT in Bangla and Banglish: typing, voice, 12 ready-to-copy Bangla prompts, and where it still makes mistakes. 2026 guide.
+- [ChatGPT in Bangla: How to Use ChatGPT in Bangla and Banglish (2026 Guide)](https://rubelpublic.github.io/thoughts/chatgpt-bangla-guide/): ChatGPT Bangla guide: how to use ChatGPT in Bangla and Banglish in Bangladesh — typing, voice, 12 ready-to-copy Bangla prompts, and its limits.
 - [AI Voice in Bangla: Bangla Text to Speech and AI Voice-Over, Explained](https://rubelpublic.github.io/thoughts/ai-voice-bangla-text-to-speech/): AI voice in Bangla: Bangla text to speech options, how to get natural pronunciation, voice cloning rules, and where AI voice works best.
 - [AI Video Generator in Bangla: How to Make AI Videos for Bangladeshi Audiences](https://rubelpublic.github.io/thoughts/ai-video-generator-bangla/): AI video generator in Bangla: the four kinds of AI video tool, a 6-step workflow with Bangla script, voice and captions, and costs to expect.
 - [AI Jobs in Bangladesh: Real Roles, Skills That Get Hired, and How to Start](https://rubelpublic.github.io/thoughts/ai-jobs-in-bangladesh/): AI jobs in Bangladesh in 2026: real AI and AI-assisted roles, the skills employers and clients pay for, and a 90-day plan to get started.
@@ -329,6 +332,250 @@ Quick answers:
 
 ---
 
+## ChatGPT Price in Bangladesh (2026): Free, Go, Plus and How to Pay
+URL: https://rubelpublic.github.io/thoughts/chatgpt-price-in-bangladesh/
+Published: 2026-12-21 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- ChatGPT has a free plan that works in Bangladesh; paid plans add more usage, faster replies and stronger models.
+- OpenAI bills in US dollars, so the taka cost depends on your card's exchange rate and bank fees. Check OpenAI's pricing page for the current dollar price.
+- Resellers in Bangladesh sell subscriptions for bKash and Nagad at widely different prices; shared accounts are cheap but risky.
+- For most students and small businesses, the free plan is enough to start; upgrade only when you hit the limits every day.
+
+"ChatGPT er dam koto?" There are really three answers: free, a cheaper paid plan, and Plus. Here is what each gives you in Bangladesh, what it actually costs in taka, and how to pay.
+
+> Prices change. OpenAI sets its prices in US dollars on its official pricing page (chatgpt.com/pricing) — check it before you pay. Taka figures below are approximate or come from reseller listings in December 2026.
+
+## What plans does ChatGPT have?
+
+| Plan | Who it's for | What you get |
+|---|---|---|
+| **Free** | Trying it out, light daily use | Chat, voice, file and image uploads, with daily limits on the strongest model and image creation |
+| **Go** | Regular users on a budget | More messages and uploads than free, at a lower price than Plus (availability and price vary by country) |
+| **Plus** | Daily work use | Much higher limits, the latest models, image and video features, deeper research |
+| **Pro / Business** | Heavy users and teams | Highest limits, team admin and data controls |
+
+## How much does it cost in taka?
+
+**Officially:** OpenAI charges in US dollars. ChatGPT Plus has long been about **$20 a month**. On a Bangladeshi dual-currency card, after the exchange rate and bank fees, that is roughly **৳2,400–2,800 a month**. Go costs less; check its current dollar price on OpenAI's pricing page.
+
+**Through resellers:** many Bangladeshi shops sell subscriptions for bKash or Nagad. In December 2026 their listings ranged widely — for example around ৳700–1,300 for Go and ৳2,600–2,800 for Plus (see [Tech Haat](https://tech-haat.com/chatgpt-subscription-price-in-bangladesh/) and [AI Premium Shop](https://aipremiumshop.com/chatgpt-go-bangladesh)). Very cheap offers (a few hundred taka for "Plus") are usually **shared accounts**.
+
+## How do you pay for ChatGPT from Bangladesh?
+
+1. **Your own international card (best).** A dual-currency debit or credit card, or a virtual USD card from your bank. Subscribe at chatgpt.com, inside your own account.
+2. **A trusted reseller on your own account.** Some shops activate a subscription on *your* login after you pay by bKash. Check reviews first.
+3. **Shared accounts (avoid for real work).** Cheap, but others can read your chats, and the account can be blocked at any time.
+
+## Is the free plan enough?
+
+For most people starting out — yes. Use free ChatGPT if you:
+
+- write a few emails, captions or summaries a day,
+- are a student checking ideas and explanations,
+- are testing whether AI helps your business at all.
+
+Upgrade when you hit the limit **every day**, need image creation regularly, or use it for client work. A small business that saves even a few hours a week usually earns the subscription back — the same logic I explain in [AI for Small Business in Bangladesh](../ai-for-small-business-bangladesh/).
+
+## Are there free alternatives?
+
+Yes. Google Gemini, Microsoft Copilot and Claude all have free plans that work in Bangladesh. I compare them in [Gemini AI in Bangla](../gemini-ai-bangla-guide/) and [Best Free AI Tools](../best-free-ai-tools-bangla/).
+
+## Getting more from whichever plan you choose
+
+The plan matters less than how you use it. Clear prompts in Bangla or Banglish get better answers on any plan — start with [ChatGPT in Bangla](../chatgpt-bangla-guide/) and [ChatGPT photo editing prompts](../chatgpt-photo-editing-prompts/). To learn properly, with practice, see the [AI Power User course](/courses/ai-power-user/), taught in Bangla.
+
+Quick answers:
+- Q: How much is ChatGPT Plus in Bangladesh?
+  A: OpenAI charges ChatGPT Plus in US dollars, long priced at about 20 dollars a month, so with bank fees it usually costs roughly 2,400 to 2,800 taka a month on a dual-currency card. Resellers who accept bKash list prices in a similar range. Always check OpenAI's own pricing page for the current price.
+- Q: Is ChatGPT free in Bangladesh?
+  A: Yes. The free plan works in Bangladesh on the website and the mobile app, with limits on how much you can use the strongest model and features like image creation each day.
+- Q: Can I pay for ChatGPT with bKash?
+  A: OpenAI's own checkout takes international cards, not bKash or Nagad. Some Bangladeshi resellers accept bKash and activate the subscription for you; check the seller's reputation, and prefer a subscription on your own account over a shared one.
+- Q: Is a shared ChatGPT account safe?
+  A: Shared accounts are cheaper but risky: other people can read your chats, the account can be blocked, and you lose access without notice. Do not put private or business information in a shared account.
+
+---
+
+## ChatGPT Photo Editing Prompts: 25 Copy-Paste Prompts (90s, 1980s, Studio & More)
+URL: https://rubelpublic.github.io/thoughts/chatgpt-photo-editing-prompts/
+Published: 2026-12-21 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- ChatGPT can edit a photo you upload: change the background, the style, the lighting or the era, from a written prompt.
+- The best prompts name five things: the subject, what to keep, the new style, the lighting, and the camera or film look.
+- Always say "keep the same face, features and skin tone" or the person may come out looking different.
+- Do not upload other people's photos without permission, and do not use edits to mislead anyone.
+
+ChatGPT can now edit your photos from a plain sentence. Upload a picture, describe the change, and it gives you a new version — a 90s film look, a clean studio portrait, a product shot on a white background. The difference between a strange result and a great one is almost always the **prompt**.
+
+Below are 25 prompts you can copy. Replace the words in [brackets] with your own details.
+
+## How do you edit a photo with ChatGPT?
+
+1. Open ChatGPT (app or website) and start a new chat.
+2. Tap the **+** or attachment icon and upload your photo.
+3. Paste one of the prompts below and send.
+4. If something is off, reply with **one** correction at a time: "make the background darker", "keep my glasses".
+
+## What makes a good photo editing prompt?
+
+Every strong prompt names five things:
+
+- **Subject** — who or what is in the photo
+- **What to keep** — "same face, features, skin tone, hairstyle"
+- **New style** — the era, mood or setting you want
+- **Lighting** — soft window light, golden hour, studio flash
+- **Camera look** — film grain, DSLR portrait, phone photo
+
+The single most useful line is: **"Keep the same face, features and skin tone."** Without it, the person in the picture can come out looking like someone else.
+
+## Retro prompts: 90s and 1980s photos
+
+1. **90s film photo:** "Turn this photo into a 1990s film photograph. Keep the same face, features, hairstyle and skin tone. Warm faded colours, soft grain, slight flash glare, a 90s outfit and background. Shot on a point-and-shoot film camera."
+2. **90s Bangladeshi studio portrait:** "Make this look like a 1990s Dhaka photo-studio portrait: painted backdrop, soft front flash, slightly soft focus, warm colours. Keep the same face and expression."
+3. **1980s photo:** "Recreate this photo as a 1980s colour print: muted reds and yellows, film grain, rounded corners, 80s clothing and hairstyle. Keep the same face, features and skin tone."
+4. **Old family album:** "Make this look like a photo from an old family album: slightly faded, light scratches, white border, natural daylight. Do not change the person's face."
+5. **Black-and-white classic:** "Convert this into a classic black-and-white portrait with deep contrast and soft side light. Keep every facial feature the same."
+
+## Portrait and profile photo prompts
+
+6. **LinkedIn headshot:** "Turn this into a professional headshot: plain light-grey background, soft studio lighting, neat formal shirt, shoulders up. Keep the same face, features and skin tone."
+7. **CV photo:** "Make a clean passport-style CV photo: white background, even lighting, facing forward, formal clothes. Do not change the face."
+8. **Cinematic portrait:** "Give this photo a cinematic look: moody evening light, shallow depth of field, teal-and-orange colour grade. Keep the same face and expression."
+9. **Golden hour:** "Relight this photo as if taken at golden hour outdoors: warm sunlight from the side, soft background blur. Keep my face exactly the same."
+10. **Remove background clutter:** "Remove the people and clutter behind me and replace the background with a clean, softly blurred park. Keep me unchanged."
+
+## Festival and event prompts
+
+11. **Eid look:** "Edit this photo into an Eid portrait: festive panjabi [or saree], soft warm lights in the background, gentle smile. Keep the same face, features and skin tone."
+12. **Wedding (Holud) style:** "Give this photo a gaye holud look: yellow and marigold decorations, warm light, festive mood. Keep the person's face unchanged."
+13. **Pohela Boishakh:** "Place me at a Pohela Boishakh celebration: red-and-white clothes, alpona patterns, bright daylight. Keep the same face."
+14. **Graduation:** "Add a graduation gown and cap, campus background, bright daylight. Keep my face and expression the same."
+
+## Product photo prompts (for online sellers)
+
+15. **White background:** "Place this product on a pure white background with a soft shadow underneath. Keep the product's shape, colour, logo and text exactly the same."
+16. **Lifestyle shot:** "Put this [product] on a wooden table in a bright, modern room with natural window light. Do not change the product itself."
+17. **Clothing flat-lay:** "Turn this clothing photo into a neat flat-lay on a light beige surface, top-down view, soft shadows. Keep the fabric colour and print exactly the same."
+18. **Food photo:** "Make this food look like a restaurant menu photo: clean plate, soft top light, slight steam, shallow depth of field. Keep the same dish."
+19. **Social media post:** "Create a square Facebook post from this product photo: product on the left, empty space on the right for text, brand colours [colour]. Keep the product unchanged."
+
+If you sell online, pair these with good captions — I explain the thinking in [Content Starts in the Audience's Head](../content-starts-in-the-audiences-head/).
+
+## Fun and creative prompts
+
+20. **Cartoon / Pixar style:** "Turn this photo into a 3D animated-film character style. Keep my hairstyle, face shape and expression recognisable."
+21. **Anime style:** "Redraw this photo in a soft anime style with clean lines and pastel colours. Keep the same hairstyle and clothes."
+22. **Oil painting:** "Make this look like a classic oil painting with visible brush strokes and warm museum lighting."
+23. **Sketch:** "Turn this into a detailed pencil sketch on white paper."
+24. **Action figure box:** "Turn me into a toy action figure in a plastic box, with accessories for my job as [job]. Keep my face recognisable."
+25. **Season change:** "Change this outdoor photo from summer to monsoon: rain, wet streets, grey sky. Keep the people unchanged."
+
+## How do you fix a bad result?
+
+- **Face changed?** Reply: "Keep my exact original face. Only change the [background/style]."
+- **Too many changes at once?** Ask for one change, then the next.
+- **Text on the product went wrong?** Say "keep all text and logos exactly as in the original".
+- **Looks fake?** Ask for "natural, realistic lighting and skin texture".
+
+## Use it responsibly
+
+Edit your own photos, or others' only with permission. Don't use edits to mislead — for example, fake product results or documents. And never upload IDs, NIDs or private documents.
+
+Want to learn this properly, in Bangla, with practice? Photo and content prompting is part of the [AI Power User course](/courses/ai-power-user/). New to ChatGPT? Start with [ChatGPT in Bangla](../chatgpt-bangla-guide/).
+
+Quick answers:
+- Q: Can ChatGPT edit photos?
+  A: Yes. In the ChatGPT app or website you can upload a photo and describe the change you want, such as a new background, a 90s film look or studio lighting. ChatGPT creates a new edited image from your photo and prompt. Free accounts have lower daily image limits than paid plans.
+- Q: What is the best prompt for a 90s photo in ChatGPT?
+  A: Upload your photo and use: "Turn this photo into a 1990s film photograph. Keep the same face, features, hairstyle and skin tone. Add warm faded colours, soft grain, slight flash glare and a 90s outfit and background. Make it look like it was taken on a point-and-shoot film camera." Then adjust the outfit and place to suit you.
+- Q: Why does ChatGPT change my face when editing a photo?
+  A: Image models redraw the whole picture, so faces can drift. Reduce it by writing "keep the exact same face, features, skin tone and expression", by using a clear, front-facing photo, and by asking for small changes one at a time instead of many at once.
+- Q: Is it safe to upload my photo to ChatGPT?
+  A: Upload only photos you are comfortable sharing with an online service, and avoid photos of children, documents or other people without their permission. Check the app's data settings if you do not want your chats used to improve models.
+
+---
+
+## Best Free AI Tools in 2026: ChatGPT Alternatives for Students and Business (Bangla Guide)
+URL: https://rubelpublic.github.io/thoughts/best-free-ai-tools-bangla/
+Published: 2026-12-21 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- You can do most everyday AI work for free: writing, research, images, presentations and simple automation.
+- The strongest free ChatGPT alternatives are Google Gemini, Claude and Microsoft Copilot; each is good at something different.
+- Pick tools by the job, not by hype: one chat assistant, one research tool, one image tool and one automation tool cover most needs.
+- Free plans have daily limits and may use your data to improve their models, so keep private information out.
+
+You don't need a paid subscription to get real work done with AI. In 2026 the free plans of the main tools are good enough for most students, freelancers and small businesses in Bangladesh — if you pick the right tool for each job.
+
+## Which free AI chat assistant should you use?
+
+| Tool | Best at | Good to know |
+|---|---|---|
+| **ChatGPT (free)** | All-round writing, explaining, ideas, photo edits | Daily limits on the strongest model and images. [Bangla guide](../chatgpt-bangla-guide/) |
+| **Google Gemini** | Working with Gmail, Docs and YouTube; current info | Free with a Google account. [Bangla guide](../gemini-ai-bangla-guide/) |
+| **Claude** | Long documents, careful writing, analysis | Strong at reading PDFs and following detailed instructions |
+| **Microsoft Copilot** | Web answers with sources, quick images | Built into Edge and Windows |
+
+**Tip:** use two. When an answer matters, ask a second assistant the same question and compare.
+
+## Free AI tools by job
+
+### Research and study
+- **Perplexity** — answers with linked sources, good for research.
+- **NotebookLM** (Google) — upload your notes or PDFs and ask questions only from them; great for exam study.
+
+### Images and design
+- **Canva** (free plan with AI features) — posts, presentations, posters.
+- **ChatGPT, Gemini or Copilot** — create and edit images from a prompt. Ready-made prompts: [ChatGPT Photo Editing Prompts](../chatgpt-photo-editing-prompts/).
+
+### Video and voice
+- **CapCut** — short videos with auto captions.
+- AI voice tools for Bangla narration — see [AI Voice in Bangla](../ai-voice-bangla-text-to-speech/) and [AI Video Generator in Bangla](../ai-video-generator-bangla/).
+- **Korkosh** — my free in-browser tool to clean a harsh voice, remove noise and master songs: [Korkosh](/work/korkosh/).
+
+### Automation
+- **n8n** (free if you host it yourself) and **Make** (free plan) connect forms, sheets, email and messages. Start with [n8n Automation for Beginners](../n8n-automation-guide-bangla/) or the comparison [n8n vs Make vs Zapier](../n8n-vs-make-vs-zapier-bangladesh/).
+
+## Best free AI tools for students
+
+1. A chat assistant to **explain** topics in Bangla, step by step.
+2. **NotebookLM** to study from your own class notes.
+3. **Perplexity** to find sources for assignments.
+4. **Canva** for presentations.
+
+Use AI to understand and to check your work — not to copy answers. Teachers can spot generic AI text, and you learn less.
+
+## Best free AI tools for small businesses
+
+1. A chat assistant for **captions, replies and product descriptions** in Banglish and Bangla.
+2. **Canva** for posts and banners.
+3. **CapCut** for Reels and TikToks.
+4. **n8n or Make** to send new orders or form entries to a Google Sheet and your phone.
+
+When the free versions start limiting you every day, that's the moment to consider paying — see [ChatGPT Price in Bangladesh](../chatgpt-price-in-bangladesh/) — or to have one workflow built properly: [AI for Small Business in Bangladesh](../ai-for-small-business-bangladesh/).
+
+## What to be careful about
+
+- **Limits:** free plans cap daily use of the best models.
+- **Privacy:** don't paste NID numbers, passwords or customer data.
+- **Accuracy:** AI can sound confident and be wrong, especially on local laws, prices and dates.
+
+Want to learn these tools hands-on, in Bangla? That's exactly what the [AI Power User course](/courses/ai-power-user/) covers.
+
+Quick answers:
+- Q: What is the best free alternative to ChatGPT?
+  A: Google Gemini, Claude and Microsoft Copilot are the strongest free alternatives. Gemini works well with Google Docs and Gmail, Claude is strong at long documents and careful writing, and Copilot has image creation and web search built in.
+- Q: What are the best free AI tools for students?
+  A: A chat assistant (ChatGPT, Gemini or Claude) for explanations, NotebookLM for studying from your own notes and PDFs, Perplexity for research with sources, and Canva for presentations. Always check facts and write in your own words.
+- Q: What free AI tools are good for small businesses in Bangladesh?
+  A: A chat assistant for captions and replies in Bangla and Banglish, Canva for social posts, CapCut for short videos, and a free automation tool such as n8n (self-hosted) or Make's free plan to connect forms, sheets and messages.
+- Q: Do free AI tools understand Bangla?
+  A: The major assistants (ChatGPT, Gemini, Claude, Copilot) read and write Bangla and Banglish. Quality is good for everyday writing; check spelling in long formal Bangla text and always verify local facts and prices.
+
+---
+
 ## n8n Automation for Beginners: Your First Workflow, Explained in Plain Language
 URL: https://rubelpublic.github.io/thoughts/n8n-automation-guide-bangla/
 Published: 2026-12-15 · Author: Rapar Rubel (Rubel Miah)
@@ -560,6 +807,12 @@ Both handle Bangla well, and both have free plans. Gemini connects naturally wit
 ## From chatting to real work
 
 Chatting with ChatGPT is step one. The bigger win is putting AI inside your daily work — a chatbot that answers customers in Banglish, or an automation that turns messages into orders. That is what I build as an [AI workflow builder](../what-an-ai-workflow-builder-does/), and what the [AI Power User course](/courses/ai-power-user/) teaches, in Bangla, with hands-on practice.
+
+## What to read next
+
+- What it costs here: [ChatGPT Price in Bangladesh](../chatgpt-price-in-bangladesh/)
+- Editing photos with ChatGPT: [25 ChatGPT Photo Editing Prompts](../chatgpt-photo-editing-prompts/)
+- Free alternatives: [Best Free AI Tools in 2026](../best-free-ai-tools-bangla/)
 
 Quick answers:
 - Q: Can ChatGPT write in Bangla?
@@ -826,6 +1079,10 @@ Most people searching for an *AI course in Bangladesh* actually need the first o
 I teach **[AI Power User](/courses/ai-power-user/)**, a practical AI course in Bangla: 10 classes, 18–20 hours, about 70% hands-on, from beginner to intermediate. Six modules — Understand, Use, Create, Automate and Think with AI, plus a capstone where you build your own "Personal AI Operating System". It lives on Paloan Academy, costs ৳499 once, the first three lessons are free, and scholarships are available. I also run adapted batches for company teams.
 
 Whichever course you choose, use the checklist above — and choose the one that makes you **do** things with AI, not just watch.
+
+## Free AI tools to practise with
+
+Whichever course you choose, practise on free tools between classes: [Best Free AI Tools in 2026](../best-free-ai-tools-bangla/). For an AI automation course in Bangla with hands-on workflow building, see [AI Power User](/courses/ai-power-user/).
 
 Quick answers:
 - Q: Which AI course is best in Bangladesh for beginners?

@@ -18,7 +18,7 @@ PERSON_ID = SITE + '/#person'
 # (path, last modified, sitemap priority). build_thoughts.py reads this list for the sitemap.
 STATIC_PAGES = [
     ('/services/ai-workflow-automation-bangladesh/', '2026-11-29', '0.9'),
-    ('/courses/ai-power-user/', '2026-11-29', '0.8'),
+    ('/courses/ai-power-user/', '2026-12-21', '0.8'),
     ('/lab/hand-particles/', '2026-11-28', '0.6'),
     ('/studio/', '2026-11-30', '0.7'),
     ('/work/blood-connect/', '2026-11-30', '0.8'),
@@ -507,7 +507,7 @@ def course():
               'sameAs': 'https://paloan-academy.netlify.app/', 'isAccessibleForFree': False,
               'offers': {'@type': 'Offer', 'price': '499', 'priceCurrency': 'BDT', 'category': 'Paid', 'availability': 'https://schema.org/InStock', 'url': 'https://paloan-academy.netlify.app/courses/ai-fundamentals'},
               'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'Online', 'url': 'https://paloan-academy.netlify.app/courses/ai-fundamentals', 'inLanguage': 'bn', 'courseWorkload': 'PT20H'}},
-             {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': 'Practical AI Course in Bangla: AI Power User | Rapar Rubel',
+             {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': 'AI Automation Course in Bangla: AI Power User | Rapar Rubel',
               'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': url + '#course'}, 'dateModified': DATES[p]},
              crumbs_ld(trail), faq_ld(url, faqs)]
     mods = ''.join(f'<li><strong>{E(m)}.</strong> {E(d)}</li>' for m, d in modules)
@@ -540,7 +540,7 @@ def course():
 </article>
 <section class="cta"><h2>Start with a free lesson</h2><p>Three lessons are free on Paloan Academy. The full course is ৳499.</p>
   <a class="btn btn-primary" href="https://paloan-academy.netlify.app/courses/ai-fundamentals/learn/pillar01-lesson01" target="_blank" rel="noopener">Watch free lesson ↗</a><a class="btn btn-ghost" href="https://wa.me/8801676464807">Team batch? WhatsApp</a></section>'''
-    page(p, title='Practical AI Course in Bangla: AI Power User | Rapar Rubel',
+    page(p, title='AI Automation Course in Bangla: AI Power User | Rapar Rubel',
          desc='Practical AI course in Bangla by Rapar Rubel: 10 classes, 70% hands-on, ৳499 on Paloan Academy, first 3 lessons free. Prompting to automation.',
          graph=graph, crumbs=trail, body=body, nav=EN_NAV, footer=EN_FOOT)
 
