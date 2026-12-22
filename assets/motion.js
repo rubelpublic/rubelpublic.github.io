@@ -41,40 +41,83 @@
     }
     // ---------- 1c. the portrait looks at the cursor ----------
     // 35 pre-rendered poses of the same photo (5 tilts x 7 turns, made with LivePortrait from assets/hero/rubel.webp);
-    // only the head moves. Desktop with a mouse only; loaded after the hero is up so first paint is untouched.
+    // only the head moves. The four nearest poses are blended on a canvas, so the turn is continuous instead of
+    // stepping, and a soft spring drives it (a touch of follow-through). Idle: the eyes drift, then settle on you.
+    // Phones: a finger on the screen is the cursor, and between touches he looks around on his own.
+    // Sharpness: the canvas always draws at the poses' full 960x1200, blends lean on the nearest pose, and whenever
+    // he faces you again the original photo itself comes back.
+    // Loaded after the hero is up so first paint is untouched; skipped on Save-Data.
     const face = $('.hx-subject img', op);
-    if (face && !reduce && matchMedia('(pointer: fine) and (min-width: 761px)').matches) {
-      const ROWS = 5, COLS = 7, FX = 0.41, FY = 0.21; // face centre inside the image (fractions)
-      let on = false, shown = '', mx = 0, my = 0, lx = 0, ly = 0, have = false, raf = 0, idle = 0, seen = true;
-      new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(op);
+    const touch = matchMedia('(pointer: coarse), (max-width: 760px)').matches;
+    if (face && !reduce && !(navigator.connection && navigator.connection.saveData)) {
+      const ROWS = 5, COLS = 7, MAXC = 5, FX = 0.41, FY = 0.21; // face centre inside the image (fractions); col 6 smears the glasses
+      const frames = [], cv = document.createElement('canvas'), g = cv.getContext('2d');
+      cv.className = 'hx-look'; cv.setAttribute('aria-hidden', 'true');
+      let on = false, live = false, seen = true, raf = 0, last = 0, lastMove = 0, mx = 0, my = 0, have = false;
+      let pc = 3, pr = 2, vc = 0, vr = 0, drawn = '', tickRef, resting = false;                     // pose (continuous col,row) and its velocity
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) kick(); }).observe(op);
       const url = (r, c) => `assets/hero/look/r${r}c${c}.webp`;
+      const size = () => { cv.width = 960; cv.height = 1200; drawn = ''; }; // native size: no resampling on the canvas, the browser scales it once like the <img>
       const load = () => {
         const jobs = [];
-        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const i = new Image(); i.src = url(r, c); jobs.push(i.decode ? i.decode().catch(() => {}) : Promise.resolve()); }
-        Promise.all(jobs).then(() => { on = true; });
+        for (let r = 0; r < ROWS; r++) { frames[r] = []; for (let c = 0; c <= MAXC; c++) { const i = new Image(); i.src = url(r, c); frames[r][c] = i; jobs.push(i.decode ? i.decode().catch(() => {}) : Promise.resolve()); } }
+        Promise.all(jobs).then(() => { size(); face.parentNode.appendChild(cv); on = true; addEventListener('resize', size, { passive: true }); kick(); });
       };
       Promise.all(layers.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(() => setTimeout(load, 900));
+      const draw = () => {
+        const key = pc.toFixed(3) + ',' + pr.toFixed(3); if (key === drawn) return; drawn = key;
+        const c0 = Math.min(MAXC - 1, Math.floor(pc)), r0 = Math.min(ROWS - 2, Math.floor(pr));
+        const lean = f => { const k = Math.min(1, Math.max(0, (f - 0.2) / 0.6)); return k * k * (3 - 2 * k); }; // mostly one pose, short blends between: less ghosting
+        const fx = lean(pc - c0), fy = lean(pr - r0);
+        const W = cv.width, H = cv.height;
+        g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H);
+        g.globalCompositeOperation = 'lighter';                           // additive in premultiplied space = an exact blend, edges included
+        [[r0, c0, (1 - fx) * (1 - fy)], [r0, c0 + 1, fx * (1 - fy)], [r0 + 1, c0, (1 - fx) * fy], [r0 + 1, c0 + 1, fx * fy]]
+          .forEach(([r, c, w]) => { if (w > 0.004) { g.globalAlpha = w; g.drawImage(frames[r][c], 0, 0, W, H); } });
+      };
       const centre = () => { const r = face.getBoundingClientRect(); return [r.left + r.width * FX, r.top + r.height * FY]; };
-      const tick = () => {
-        raf = 0; if (!on || !seen) return;
-        lx += (mx - lx) * 0.16; ly += (my - ly) * 0.16;
+      const target = now => {
+        const p = parseFloat(op.style.getPropertyValue('--p')) || 0;     // scrolling away: he glances down at the page
+        const quiet = now - lastMove;
+        if (!have || quiet > 2600) {                                      // idle: a slow look around, settling back on the visitor
+          const t = now / 1000, amp = touch ? (have ? Math.min(0.8, Math.max(0, (quiet - 2600) / 1500)) : 0.8)
+            : Math.min(1, Math.max(0, (quiet - 2600) / 1500)) * (quiet > 9000 ? Math.max(0, 1 - (quiet - 9000) / 2000) : 1);
+          return [3 + amp * (0.9 * Math.sin(t * 0.5) + 0.35 * Math.sin(t * 1.3)), Math.min(ROWS - 1, 2 + amp * 0.45 * Math.sin(t * 0.37 + 1) + p * 1.6)];
+        }
         const [cx0, cy0] = centre();
         // scale by the room between the face and each edge, so every direction reaches its full turn
-        const ex = lx < cx0 ? Math.max(cx0, 160) : Math.max(innerWidth - cx0, 160);
-        const ey = ly < cy0 ? Math.max(cy0 - 40, 120) : Math.max(innerHeight - cy0, 160);
-        const dx = Math.max(-1, Math.min(1, (lx - cx0) / (ex * 0.8)));
-        const dy = Math.max(-1, Math.min(1, (ly - cy0) / (ey * 0.85)));
-        const c = Math.max(0, Math.min(COLS - 2, Math.round(3 - dx * 3))); // cursor right of the face -> turns right; widest left turn smears the glasses, so it is skipped
-        const r = Math.max(0, Math.min(ROWS - 1, Math.round(2 + dy * 2)));
-        const u = url(r, c); if (u !== shown) { face.src = u; shown = u; }
-        if (Math.abs(mx - lx) + Math.abs(my - ly) > 0.5) raf = requestAnimationFrame(tick);
+        const ex = mx < cx0 ? Math.max(cx0, 160) : Math.max(innerWidth - cx0, 160);
+        const ey = my < cy0 ? Math.max(cy0 - 40, 120) : Math.max(innerHeight - cy0, 160);
+        const dx = Math.max(-1, Math.min(1, (mx - cx0) / (ex * 0.8))), dy = Math.max(-1, Math.min(1, (my - cy0) / (ey * 0.85)));
+        const ease = v => Math.sign(v) * (1 - (1 - Math.abs(v)) ** 1.6);  // quicker off-centre, gentle at the limits
+        return [Math.max(0, Math.min(MAXC, 3 - ease(dx) * 3)), Math.max(0, Math.min(ROWS - 1, 2 + ease(dy) * 2 + p * 1.2))];
       };
-      const aim = (x, y) => { mx = x; my = y; if (!have) { lx = x; ly = y; have = true; } if (!raf) raf = requestAnimationFrame(tick); };
-      addEventListener('pointermove', e => {
-        aim(e.clientX, e.clientY);
-        clearTimeout(idle); idle = setTimeout(() => { const [a, b] = centre(); aim(a, b); }, 3000); // rest: look back at the visitor
-      }, { passive: true });
-      document.documentElement.addEventListener('pointerleave', () => { const [a, b] = centre(); aim(a, b); });
+      const tick = now => {
+        raf = 0; if (!on || !seen || document.hidden) { last = 0; return; }
+        const dt = last ? Math.min(3, (now - last) / 16.67) : 1; last = now;
+        const [tc, tr] = target(now);
+        for (let s = 0; s < Math.ceil(dt); s++) {                         // spring: stiffness .075, damping .8 -> settles with a hint of overshoot
+          const h = dt / Math.ceil(dt);
+          vc = (vc + (tc - pc) * 0.075 * h) * (0.8 ** h); vr = (vr + (tr - pr) * 0.075 * h) * (0.8 ** h);
+          pc = Math.max(0, Math.min(MAXC, pc + vc * h)); pr = Math.max(0, Math.min(ROWS - 1, pr + vr * h));
+        }
+        if (!live && (have || touch)) { live = true; cv.classList.add('on'); face.classList.add('hx-hide'); }
+        const home = Math.abs(pc - 3) + Math.abs(pr - 2) < 0.06 && Math.abs(vc) + Math.abs(vr) < 0.004;
+        if (live && home !== resting) { resting = home; cv.classList.toggle('on', !home); face.classList.toggle('hx-hide', !home); }
+        if (live && !resting) draw();
+        const idleish = !have || now - lastMove > 2600;
+        if (!touch && idleish && now - lastMove > 11500 && Math.abs(vc) + Math.abs(vr) < 0.0005 && Math.abs(tc - pc) + Math.abs(tr - pr) < 0.002) return; // fully settled: stop the loop
+        raf = requestAnimationFrame(tick);
+      };
+      tickRef = tick; let skip = false; const tick0 = tick;
+      if (touch) { const t2 = now => { skip = !skip; if (skip) { raf = requestAnimationFrame(t2); return; } tick0(now); if (raf) { cancelAnimationFrame(raf); raf = requestAnimationFrame(t2); } }; tickRef = t2; } // phones: 30fps is plenty, saves battery
+      function kick() { if (!raf) { last = 0; raf = requestAnimationFrame(tickRef); } }
+      const finger = e => { const t = e.touches[0]; if (!t) return; mx = t.clientX; my = t.clientY; have = true; lastMove = performance.now(); kick(); };
+      if (touch) { op.addEventListener('touchstart', finger, { passive: true }); op.addEventListener('touchmove', finger, { passive: true }); }
+      addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; have = true; lastMove = performance.now(); kick(); }, { passive: true });
+      addEventListener('scroll', kick, { passive: true });
+      op.addEventListener('pointerdown', () => { vr += 0.18; kick(); });   // click: a small nod
+      document.documentElement.addEventListener('pointerleave', () => { lastMove = performance.now() - 2600; kick(); });
     }
   }
 
