@@ -39,6 +39,43 @@
         if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002) praf = requestAnimationFrame(step); };
       addEventListener('pointermove', e => { if (!inView || calm) return; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; if (!praf) praf = requestAnimationFrame(step); }, { passive: true });
     }
+    // ---------- 1c. the portrait looks at the cursor ----------
+    // 35 pre-rendered poses of the same photo (5 tilts x 7 turns, made with LivePortrait from assets/hero/rubel.webp);
+    // only the head moves. Desktop with a mouse only; loaded after the hero is up so first paint is untouched.
+    const face = $('.hx-subject img', op);
+    if (face && !reduce && matchMedia('(pointer: fine) and (min-width: 761px)').matches) {
+      const ROWS = 5, COLS = 7, FX = 0.41, FY = 0.21; // face centre inside the image (fractions)
+      let on = false, shown = '', mx = 0, my = 0, lx = 0, ly = 0, have = false, raf = 0, idle = 0, seen = true;
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(op);
+      const url = (r, c) => `assets/hero/look/r${r}c${c}.webp`;
+      const load = () => {
+        const jobs = [];
+        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const i = new Image(); i.src = url(r, c); jobs.push(i.decode ? i.decode().catch(() => {}) : Promise.resolve()); }
+        Promise.all(jobs).then(() => { on = true; });
+      };
+      Promise.all(layers.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(() => setTimeout(load, 900));
+      const centre = () => { const r = face.getBoundingClientRect(); return [r.left + r.width * FX, r.top + r.height * FY]; };
+      const tick = () => {
+        raf = 0; if (!on || !seen) return;
+        lx += (mx - lx) * 0.16; ly += (my - ly) * 0.16;
+        const [cx0, cy0] = centre();
+        // scale by the room between the face and each edge, so every direction reaches its full turn
+        const ex = lx < cx0 ? Math.max(cx0, 160) : Math.max(innerWidth - cx0, 160);
+        const ey = ly < cy0 ? Math.max(cy0 - 40, 120) : Math.max(innerHeight - cy0, 160);
+        const dx = Math.max(-1, Math.min(1, (lx - cx0) / (ex * 0.8)));
+        const dy = Math.max(-1, Math.min(1, (ly - cy0) / (ey * 0.85)));
+        const c = Math.max(0, Math.min(COLS - 2, Math.round(3 - dx * 3))); // cursor right of the face -> turns right; widest left turn smears the glasses, so it is skipped
+        const r = Math.max(0, Math.min(ROWS - 1, Math.round(2 + dy * 2)));
+        const u = url(r, c); if (u !== shown) { face.src = u; shown = u; }
+        if (Math.abs(mx - lx) + Math.abs(my - ly) > 0.5) raf = requestAnimationFrame(tick);
+      };
+      const aim = (x, y) => { mx = x; my = y; if (!have) { lx = x; ly = y; have = true; } if (!raf) raf = requestAnimationFrame(tick); };
+      addEventListener('pointermove', e => {
+        aim(e.clientX, e.clientY);
+        clearTimeout(idle); idle = setTimeout(() => { const [a, b] = centre(); aim(a, b); }, 3000); // rest: look back at the visitor
+      }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => { const [a, b] = centre(); aim(a, b); });
+    }
   }
 
   // ---------- 2. travelling logo: a journey down the page ----------
