@@ -11,6 +11,9 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = x => x * x * (3 - 2 * x), lerp = (a, b, t) => a + (b - a) * t;
   let W = innerWidth, H = innerHeight;
+  // heavy set-up (textures, shaders) runs only while the hero is on screen and nobody is scrolling
+  let scrollT = 0; addEventListener('scroll', () => { scrollT = performance.now(); }, { passive: true });
+  const calmHero = async () => { while (scrollY > innerHeight * 0.6 || document.hidden || (scrollT && performance.now() - scrollT < 450)) await new Promise(r => setTimeout(r, 200)); };
 
   // ---------- 1. hero reel ----------
   const reel = $('.h-reel');
@@ -40,40 +43,78 @@
       addEventListener('pointermove', e => { if (!inView || calm) return; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; if (!praf) praf = requestAnimationFrame(step); }, { passive: true });
     }
     // ---------- 1c. the portrait looks at the cursor ----------
-    // 35 pre-rendered poses of the same photo (5 tilts x 7 turns, made with LivePortrait from assets/hero/rubel.webp);
-    // only the head moves. The four nearest poses are blended on a canvas, so the turn is continuous instead of
+    // 35 pre-rendered poses of the same photo (5 tilts x 7 turns, made with LivePortrait from assets/hero/rubel2.webp);
+    // only the head moves. The four nearest poses are morphed together (WebGL), so the turn is continuous instead of
     // stepping, and a soft spring drives it (a touch of follow-through). Idle: the eyes drift, then settle on you.
     // Phones: a finger on the screen is the cursor, and between touches he looks around on his own.
-    // Sharpness: the canvas always draws at the poses' full 960x1200, blends lean on the nearest pose, and whenever
+    // Sharpness: the canvas always draws at the photo's full 960x1200, and whenever
     // he faces you again the original photo itself comes back.
     // Loaded after the hero is up so first paint is untouched; skipped on Save-Data.
     const face = $('.hx-subject img', op);
     const touch = matchMedia('(pointer: coarse), (max-width: 760px)').matches;
-    if (face && !reduce && !(navigator.connection && navigator.connection.saveData)) {
-      const ROWS = 5, COLS = 7, MAXC = 5, FX = 0.41, FY = 0.21; // face centre inside the image (fractions); col 6 smears the glasses
-      const frames = [], cv = document.createElement('canvas'), g = cv.getContext('2d');
+    if (face && !reduce && !(navigator.connection && navigator.connection.saveData) && !(navigator.deviceMemory < 3)) {
+      const ROWS = 5, COLS = 7, MAXC = 6, FX = 0.5, FY = 0.315; // face centre inside the image (fractions)
+      const frames = [], cv = document.createElement('canvas');
       cv.className = 'hx-look'; cv.setAttribute('aria-hidden', 'true');
       let on = false, live = false, seen = true, raf = 0, last = 0, lastMove = 0, mx = 0, my = 0, have = false;
       let pc = 3, pr = 2, vc = 0, vr = 0, drawn = '', tickRef, resting = false;                     // pose (continuous col,row) and its velocity
-      new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) kick(); }).observe(op);
-      const url = (r, c) => `assets/hero/look/r${r}c${c}.webp`;
-      const size = () => { cv.width = 960; cv.height = 1200; drawn = ''; }; // native size: no resampling on the canvas, the browser scales it once like the <img>
-      const load = () => {
-        const jobs = [];
-        for (let r = 0; r < ROWS; r++) { frames[r] = []; for (let c = 0; c <= MAXC; c++) { const i = new Image(); i.src = url(r, c); frames[r][c] = i; jobs.push(i.decode ? i.decode().catch(() => {}) : Promise.resolve()); } }
-        Promise.all(jobs).then(() => { size(); face.parentNode.appendChild(cv); on = true; addEventListener('resize', size, { passive: true }); kick(); });
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wakeFace(); }).observe(op);
+      const url = (r, c) => `assets/hero/look2/r${r}c${c}.webp`;
+      const BX = 52, BY = 0, BW = 848, BH = 758, GX = 36, GY = 32, WS = 0.78862; // the poses hold only the head's box; warp.bin says where each point of the face goes in every pose
+      let gl = null, prog, warp, uW, vb, tb, nIdx = 0; const pos = new Float32Array(GX * GY * 2), uv = new Float32Array(GX * GY * 2);
+      // Blending two photos of a turned head shows double glasses. Here every pose is bent to the same in-between
+      // shape first, on a small mesh, and only then mixed, so the face stays sharp all the way through a turn.
+      const setup = () => {
+        cv.width = 960; cv.height = 1200;
+        gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, depth: true }); if (!gl) return false;
+        const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+        prog = gl.createProgram();
+        gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 a,b;varying vec2 v;void main(){v=b;gl_Position=vec4(a.x*2.-1.,1.-a.y*2.,0.,1.);}'));
+        gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform sampler2D t;uniform float w;void main(){gl_FragColor=texture2D(t,v)*w;}'));
+        gl.bindAttribLocation(prog, 0, 'a'); gl.bindAttribLocation(prog, 1, 'b'); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+        gl.useProgram(prog); uW = gl.getUniformLocation(prog, 'w'); vb = gl.createBuffer(); tb = gl.createBuffer(); gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1);
+        const idx = []; for (let y = 0; y < GY - 1; y++) for (let x = 0; x < GX - 1; x++) { const i = y * GX + x; idx.push(i, i + 1, i + GX, i + 1, i + GX + 1, i + GX); }
+        nIdx = idx.length; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+        gl.viewport(0, 0, 960, 1200); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        cv.addEventListener('webglcontextlost', () => { on = false; cv.classList.remove('on'); face.classList.remove('hx-hide'); });
+        return true;
+      };
+      const tex = img => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); return t; };
+      const put = (buf, loc, data) => { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0); };
+      const load = async () => {
+        const get = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(() => ok(i), no); i.onerror = no; i.src = u; });
+        try {
+          await calmHero();
+          const jobs = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c <= MAXC; c++) jobs.push(get(url(r, c)));
+          const [w, body, ...imgs] = await Promise.all([fetch('assets/hero/look2/warp.bin').then(r => r.ok ? r.arrayBuffer() : Promise.reject()), get('assets/hero/rubel2.webp'), ...jobs]);
+          warp = new Int8Array(w); if (warp.length !== ROWS * COLS * GX * GY * 2 || (await calmHero(), !setup())) return;
+          frames.body = tex(body);
+          for (let k = 0; k < imgs.length; k++) { await calmHero(); frames[k] = tex(imgs[k]); await new Promise(requestAnimationFrame); } // one upload per frame: no stall
+        } catch (_) { return; } // anything missing: the still photo stays
+        face.parentNode.appendChild(cv); on = true; wakeFace();
       };
       Promise.all(layers.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(() => setTimeout(load, 900));
       const draw = () => {
         const key = pc.toFixed(3) + ',' + pr.toFixed(3); if (key === drawn) return; drawn = key;
         const c0 = Math.min(MAXC - 1, Math.floor(pc)), r0 = Math.min(ROWS - 2, Math.floor(pr));
-        const lean = f => { const k = Math.min(1, Math.max(0, (f - 0.2) / 0.6)); return k * k * (3 - 2 * k); }; // mostly one pose, short blends between: less ghosting
-        const fx = lean(pc - c0), fy = lean(pr - r0);
-        const W = cv.width, H = cv.height;
-        g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H);
-        g.globalCompositeOperation = 'lighter';                           // additive in premultiplied space = an exact blend, edges included
-        [[r0, c0, (1 - fx) * (1 - fy)], [r0, c0 + 1, fx * (1 - fy)], [r0 + 1, c0, (1 - fx) * fy], [r0 + 1, c0 + 1, fx * fy]]
-          .forEach(([r, c, w]) => { if (w > 0.004) { g.globalAlpha = w; g.drawImage(frames[r][c], 0, 0, W, H); } });
+        const smoothMix = f => f * f * (3 - 2 * f), fx = pc - c0, fy = pr - r0, wx = smoothMix(fx), wy = smoothMix(fy);
+        const P = [[r0 * COLS + c0, (1 - fx) * (1 - fy), (1 - wx) * (1 - wy)], [r0 * COLS + c0 + 1, fx * (1 - fy), wx * (1 - wy)], [(r0 + 1) * COLS + c0, (1 - fx) * fy, (1 - wx) * wy], [(r0 + 1) * COLS + c0 + 1, fx * fy, wx * wy]], N = GX * GY * 2;
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        // body: the photo itself, with the head's box left open
+        const quad = new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]); put(vb, 0, quad); put(tb, 1, quad);
+        gl.bindTexture(gl.TEXTURE_2D, frames.body); gl.uniform1f(uW, 1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        gl.enable(gl.SCISSOR_TEST); gl.scissor(BX, 1200 - BY - BH, BW, BH); gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.SCISSOR_TEST);
+        // the in-between shape
+        for (let y = 0, i = 0; y < GY; y++) for (let x = 0; x < GX; x++, i += 2) { let dx = 0, dy = 0;
+          for (const [k, m] of P) { dx += warp[k * N + i] * m; dy += warp[k * N + i + 1] * m; }
+          pos[i] = (BX + x / (GX - 1) * BW + dx * WS) / 960; pos[i + 1] = (BY + y / (GY - 1) * BH + dy * WS) / 1200; }
+        put(vb, 0, pos);
+        gl.enable(gl.DEPTH_TEST); // each pose covers a pixel once, even where the mesh folds over itself
+        for (const [k, , m] of P) { if (m < 0.004) continue; gl.clear(gl.DEPTH_BUFFER_BIT);
+          for (let y = 0, i = 0; y < GY; y++) for (let x = 0; x < GX; x++, i += 2) { uv[i] = x / (GX - 1) + warp[k * N + i] * WS / BW; uv[i + 1] = y / (GY - 1) + warp[k * N + i + 1] * WS / BH; }
+          put(tb, 1, uv); gl.bindTexture(gl.TEXTURE_2D, frames[k]); gl.uniform1f(uW, m); gl.drawElements(gl.TRIANGLES, nIdx, gl.UNSIGNED_SHORT, 0); }
+        gl.disable(gl.DEPTH_TEST);
       };
       const centre = () => { const r = face.getBoundingClientRect(); return [r.left + r.width * FX, r.top + r.height * FY]; };
       const target = now => {
@@ -111,28 +152,29 @@
       };
       tickRef = tick; let skip = false; const tick0 = tick;
       if (touch) { const t2 = now => { skip = !skip; if (skip) { raf = requestAnimationFrame(t2); return; } tick0(now); if (raf) { cancelAnimationFrame(raf); raf = requestAnimationFrame(t2); } }; tickRef = t2; } // phones: 30fps is plenty, saves battery
-      function kick() { if (!raf) { last = 0; raf = requestAnimationFrame(tickRef); } }
-      const finger = e => { const t = e.touches[0]; if (!t) return; mx = t.clientX; my = t.clientY; have = true; lastMove = performance.now(); kick(); };
+      // own name on purpose: a nested "function kick" would overwrite the page loop's kick() (sloppy-mode hoisting) and stop the logo
+      function wakeFace() { if (!raf) { last = 0; raf = requestAnimationFrame(tickRef); } }
+      const finger = e => { const t = e.touches[0]; if (!t) return; mx = t.clientX; my = t.clientY; have = true; lastMove = performance.now(); wakeFace(); };
       if (touch) { op.addEventListener('touchstart', finger, { passive: true }); op.addEventListener('touchmove', finger, { passive: true }); }
-      addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; have = true; lastMove = performance.now(); kick(); }, { passive: true });
-      addEventListener('scroll', kick, { passive: true });
-      op.addEventListener('pointerdown', () => { vr += 0.18; kick(); });   // click: a small nod
-      document.documentElement.addEventListener('pointerleave', () => { lastMove = performance.now() - 2600; kick(); });
+      addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; have = true; lastMove = performance.now(); wakeFace(); }, { passive: true });
+      addEventListener('scroll', wakeFace, { passive: true });
+      op.addEventListener('pointerdown', () => { vr += 0.18; wakeFace(); });   // click: a small nod
+      document.documentElement.addEventListener('pointerleave', () => { lastMove = performance.now() - 2600; wakeFace(); });
     }
   }
 
   // ---------- 2. travelling logo: a journey down the page ----------
   // The header badge undocks, lands in a spot in each section (Brands → Manifesto → Services → Approach → Paloan),
   // travels between them with a different move each time (3D flip, wheel roll, swing), then flies home to the header.
-  const home = $('.hud .home'), fly = $('.rr-fly'), ghosts = $$('.rr-ghost');
-  const stops = $$('.rr-stop');
+  const home = $('.hud .home'), fly = $('.rr-fly');
+  const stops = $$('.rr-stop'), venom = $('#venom');
   const flyOn = !!(home && fly && stops.length) && !reduce;
-  const lite = matchMedia('(pointer: coarse), (max-width: 760px)').matches; // phones/tablets: fewer layers, no ghost trail
-    let big = 300, g = [{ x: 0, y: 0, s: 0 }, { x: 0, y: 0, s: 0 }], wasUndocked = false, hr = { left: 0, top: 0, width: 34, height: 34 }, range = [0, 0];
+  const lite = matchMedia('(pointer: coarse), (max-width: 760px)').matches; // phones/tablets: smaller stops
+    let big = 300, wasUndocked = false, hr = { left: 0, top: 0, width: 34, height: 34 }, range = [0, 0];
   const S = { on: false, t: 0, off: 0, parked: false, parkRz: 0, idleRz: null }; // eased logo state: the badge chases its scroll target
   let lastScrollT = 0, idleT = 0; const IDLE = 1100; // scroll stops -> the badge rolls home to the header; scroll again -> it rolls back out
   addEventListener('scroll', () => { lastScrollT = performance.now(); clearTimeout(idleT); idleT = setTimeout(() => kick(), IDLE + 40); }, { passive: true });
-  function dock() { S.on = false; S.parked = false; if (!wasUndocked) return; wasUndocked = false; fly.style.opacity = 0; ghosts.forEach(x => x.style.opacity = 0); home.style.opacity = ''; }
+  function dock() { S.on = false; S.parked = false; if (!wasUndocked) return; wasUndocked = false; fly.style.opacity = 0; home.style.opacity = ''; }
   const stopSize = el => el.dataset.stop === 'brands' ? (lite ? Math.round(clamp(W * 0.36, 120, 170)) : Math.round(clamp(W * 0.15, 170, 240))) : lite ? 64 : Math.round(clamp(W * 0.1, 110, 160));
   function measureJourney() {
     if (!flyOn) return;
@@ -172,7 +214,7 @@
     const rz = rolled / R * 57.2958, rx = 0, ry = Math.sin(e * Math.PI) * 10 * (dx >= 0 ? 1 : -1); // slight lean into the roll
     // ease toward the target (frame-rate independent); the first frame after undocking snaps
     const dt = Math.min(64, now - (S.t || now)); S.t = now;
-    let T = { x, y, size, rz, rx, ry }, tau = 55;
+    let T = { x, y, size, rz, rx, ry }, tau = 30;
     if (!S.on) {
       if (S.parked) { // leaving the header again: start at the badge and roll out to where the reader is
         const d = Math.hypot(T.x - head.x, T.y - head.y);
@@ -184,23 +226,24 @@
     }
     if (idle) { // scrolling stopped: roll back home and land upright
       if (S.idleRz == null) { const d = Math.hypot(head.x - S.x, head.y - S.y); S.idleRz = Math.round((S.rz + d / R * 57.2958 * (head.x >= S.x ? 1 : -1)) / 360) * 360; }
-      T = { x: head.x, y: head.y, size: head.s, rz: S.idleRz, rx: 0, ry: 0 }; tau = 130;
-    } else { S.idleRz = null; T.rz += S.off; if (now < (S.outUntil || 0)) tau = 110; }
+      T = { x: head.x, y: head.y, size: head.s, rz: S.idleRz, rx: 0, ry: 0 }; tau = 95;
+    } else { S.idleRz = null; T.rz += S.off; if (now < (S.outUntil || 0)) tau = 75; }
     { const a = 1 - Math.exp(-dt / tau); for (const key in T) S[key] += (T[key] - S[key]) * a; }
     if (idle && Math.abs(S.x - head.x) + Math.abs(S.y - head.y) < 1.5 && Math.abs(S.rz - S.idleRz) < 2) { // home: hand back to the real header badge
       const prz = S.idleRz; dock(); S.parked = true; S.parkRz = prz; return false; }
     const settling = Math.abs(T.x - S.x) + Math.abs(T.y - S.y) + Math.abs(T.size - S.size) + (Math.abs(T.rz - S.rz) + Math.abs(T.ry - S.ry)) * 0.2 > 0.4;
     const k = S.size / big;
     fly.style.transform = `translate3d(${(S.x - big / 2).toFixed(1)}px,${(S.y - big / 2).toFixed(1)}px,0) scale(${k.toFixed(4)}) rotateZ(${S.rz.toFixed(1)}deg) rotateX(${S.rx.toFixed(1)}deg) rotateY(${S.ry.toFixed(1)}deg)`;
-    if (lite) return settling;
-    // ghost trail: lags behind and only shows while the badge is moving fast
-    let px = S.x, py = S.y, ps = k; const rzS = S.rz, ryS = S.ry;
-    g.forEach((q, j) => { q.x += (px - q.x) * 0.32; q.y += (py - q.y) * 0.32; q.s += (ps - q.s) * 0.32;
-      const sp = Math.hypot(px - q.x, py - q.y) + Math.abs(ps - q.s) * 300;
-      ghosts[j].style.opacity = (clamp(sp / 140) * (j ? 0.12 : 0.22)).toFixed(3);
-      ghosts[j].style.transform = `translate3d(${(q.x - big / 2).toFixed(1)}px,${(q.y - big / 2).toFixed(1)}px,0) scale(${q.s.toFixed(4)}) rotateZ(${rzS.toFixed(1)}deg) rotateY(${(ryS + (j + 1) * 18).toFixed(1)}deg)`;
-      px = q.x; py = q.y; ps = q.s; });
-    return settling || Math.abs(g[1].x - S.x) + Math.abs(g[1].y - S.y) > 0.5; // badge or trail still settling
+    return settling;
+  }
+
+  // ---------- 2b. Venom Button: loaded once the hero is up ----------
+  if (venom) {
+    // building its shader stalls the GPU for a moment, so it waits for the hero to settle and the page to be still
+    addEventListener('load', () => setTimeout(async () => { await calmHero(); const s = document.createElement('script'); s.src = 'assets/venom.js?v=1';
+      s.onload = async () => { await calmHero(); window.mountVenom(venom); }; document.head.appendChild(s); }, 700));
+    // the real action: go to the brief form and start typing
+    $('.vn-btn', venom).addEventListener('click', () => { const f = $('#f-name'); if (f && matchMedia('(pointer: fine)').matches) setTimeout(() => f.focus({ preventScroll: true }), 60); });
   }
 
   // ---------- 3. shipped showcase ----------
@@ -296,7 +339,7 @@
     const ownScroll = (el, dy) => { for (; el && el !== document.body && el !== root; el = el.parentElement) {
       if (el.scrollHeight > el.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowY) && (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0)) return true; } return false; };
     const step = now => { const dt = Math.min(48, now - (last || now)); last = now;
-      cur += (target - cur) * (1 - Math.exp(-dt / 150));
+      cur += (target - cur) * (1 - Math.exp(-dt / 100));
       if (Math.abs(target - cur) < 0.6) { cur = target; run = false; last = 0; }
       scrollTo({ top: cur, behavior: 'instant' });
       if (run) requestAnimationFrame(step); };
@@ -305,8 +348,8 @@
       e.preventDefault();
       if (!run) target = cur = scrollY;
       const d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
-      // 0.62x speed, and never more than ~0.9 screen ahead: a hard flick can't skip the animation
-      target = clamp(target + d * 0.62, Math.max(0, cur - innerHeight * 0.9), Math.min(maxY(), cur + innerHeight * 0.9));
+      // 0.85x speed, and never more than ~0.9 screen ahead: a hard flick can't skip the animation
+      target = clamp(target + d * 0.85, Math.max(0, cur - innerHeight * 0.9), Math.min(maxY(), cur + innerHeight * 0.9));
       if (!run) { run = true; requestAnimationFrame(step); }
     }, { passive: false });
     addEventListener('scroll', () => { if (!run) target = cur = scrollY; }, { passive: true });
@@ -319,7 +362,7 @@
   addEventListener('scroll', kick, { passive: true });
   function measure() { W = innerWidth; H = innerHeight; big = Math.round(Math.min(H * 0.46, W * 0.5));
     if (home) { const r = home.getBoundingClientRect(); hr = { left: r.left, top: r.top, width: r.width, height: r.height }; }
-    if (fly) { fly.style.width = fly.style.height = big + 'px'; fly.style.setProperty('--d', (big * 0.011).toFixed(2) + 'px'); ghosts.forEach(x => { x.style.width = x.style.height = big + 'px'; }); }
+    if (fly) { fly.style.width = fly.style.height = big + 'px'; fly.style.setProperty('--d', (big * 0.011).toFixed(2) + 'px'); }
     measureJourney(); measureShipped(); kick(); }
   setInterval(() => { if (!document.hidden) { measureJourney(); if (shPin) measureShipped(); } }, 3000); // layout above can change (lazy content)
   let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(measure, 150); });
