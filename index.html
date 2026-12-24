@@ -670,7 +670,7 @@
 .brands:hover .marq-t{animation-play-state:paused}
 .rr-fly{position:fixed;left:0;top:0;z-index:45;pointer-events:none;opacity:0;will-change:transform,opacity;color:var(--paper);perspective:1200px}
 /* Venom Button: only the button is visible; its transparent stage gives the goo room to stretch */
-.venom{position:absolute;left:50%;top:67%;z-index:8;width:min(720px,100%);height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;transform:translate(-50%,-50%);opacity:calc(1 - var(--p,0) * 2.2)}
+.venom{position:absolute;left:50%;top:77%;z-index:8;width:min(720px,100%);height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;transform:translate(-50%,-50%);opacity:calc(1 - var(--p,0) * 2.2)}
 .venom canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .vn-goo{z-index:1}.vn-fx{z-index:3}.vn-glove{z-index:4}
 .vn-btn{position:relative;z-index:2;pointer-events:auto;display:inline-flex;align-items:center;height:64px;padding:0 36px;border-radius:999px;font:700 20px/1 var(--body);letter-spacing:-.02em;color:#fff;text-decoration:none;white-space:nowrap;text-shadow:0 1px 2px rgba(70,0,0,.65);background:linear-gradient(180deg,#d8321a 0%,#b3170f 46%,#7c0c0a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 28px -14px rgba(0,0,0,.6);transition:transform .22s cubic-bezier(.2,1.6,.4,1)}
@@ -679,7 +679,8 @@
 .vn-live .vn-btn{background:none;box-shadow:none}
 .vn-hand,.vn-hand *{cursor:none!important}
 body:has(.vn-hand) .cursor{opacity:0!important}
-@media (max-width:760px),(orientation:portrait) and (max-width:1180px){.venom{top:54.5%;height:300px;opacity:calc(1 - var(--p,0) * 1.4)}.vn-btn{height:50px;padding:0 24px;font-size:16.5px}}
+@media (max-width:760px),(orientation:portrait) and (max-width:1180px){.venom{top:57.5%;height:300px;opacity:calc(1 - var(--p,0) * 1.4)}.vn-btn{height:50px;padding:0 24px;font-size:16.5px}}
+@media (max-width:760px) and (max-height:700px){.venom{top:53%}}
 @media (prefers-reduced-motion:reduce){.vn-btn{transition:none}}
 /* layers cost frames: off-screen sections keep no GPU layers, and decoration there is not painted */
 .anim-off,.anim-off *{will-change:auto!important}
