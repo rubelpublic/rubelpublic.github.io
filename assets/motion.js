@@ -242,6 +242,14 @@
     // building its shader stalls the GPU for a moment, so it waits for the hero to settle and the page to be still
     addEventListener('load', () => setTimeout(async () => { await calmHero(); const s = document.createElement('script'); s.src = 'assets/venom.js?v=1';
       s.onload = async () => { await calmHero(); window.mountVenom(venom); }; document.head.appendChild(s); }, 700));
+    // see-through until someone comes close or grabs it
+    { let hot = false, box = null, coolT = 0; const btn = $('.vn-btn', venom), setHot = v => { if (v !== hot) { hot = v; venom.classList.toggle('vn-hot', v); } };
+      const clear = () => { box = null; }; addEventListener('scroll', clear, { passive: true }); addEventListener('resize', clear);
+      addEventListener('pointermove', e => { if (e.pointerType === 'touch' || scrollY > H) return; box = box || btn.getBoundingClientRect();
+        const dx = Math.max(box.left - e.clientX, 0, e.clientX - box.right), dy = Math.max(box.top - e.clientY, 0, e.clientY - box.bottom), d = Math.hypot(dx, dy);
+        setHot(d < (hot ? 200 : 90) || e.buttons > 0 && hot); }, { passive: true }); // once held it stays solid while it stretches
+      document.documentElement.addEventListener('pointerleave', () => setHot(false));
+      btn.addEventListener('touchstart', () => { setHot(true); clearTimeout(coolT); coolT = setTimeout(() => setHot(false), 2600); }, { passive: true }); }
     // the real action: go to the brief form and start typing
     $('.vn-btn', venom).addEventListener('click', () => { const f = $('#f-name'); if (f && matchMedia('(pointer: fine)').matches) setTimeout(() => f.focus({ preventScroll: true }), 60); });
   }
