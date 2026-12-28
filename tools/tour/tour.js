@@ -1,9 +1,11 @@
 // Project tour: a small 3D studio you walk through by scrolling. Every room holds real shipped products (read from the
 // "Shipped" cards in index.html), the last room holds the services. Built with three.js, no pictures except the screenshots.
 // Build: npx esbuild tools/tour/tour.js --bundle --minify --format=esm --outfile=assets/tour.js   (needs three@0.170)
+// Floors and film look: film.js
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { erosionMap, floors, film } from './film.js';
 
 const { PI, sin, cos, tan, atan, atan2, min, max, abs, hypot, exp, sqrt } = Math;
 const clamp = (v, a = 0, b = 1) => min(b, max(a, v)), mix = (a, b, k) => a + (b - a) * k, smooth = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
@@ -44,7 +46,7 @@ export async function start(section, stage) {
   const gl = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   gl.toneMapping = T.ACESFilmicToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap; gl.shadowMap.autoUpdate = false;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 0.1, 120); cam.rotation.order = 'YXZ';
-  gl.debug.checkShaderErrors = false; // asking for the log would block the page while shaders compile
+  gl.debug.checkShaderErrors = /[?&]shaders/.test(location.search); // asking for the log would block the page while shaders compile
 
   await breathe();
   // ---------- building: everything still is merged into a few meshes with painted corners (soft shade where walls meet) ----------
@@ -70,7 +72,7 @@ export async function start(section, stage) {
   }
   const S = 0.25; // painted grids: 25 cm squares, skipped where a door or window is
   const grid = (cells, color, shade, bucket, n) => { const pos = [], nor = []; for (const q of cells) { const [A, B, D, F] = q; for (const p of [A, B, D, A, D, F]) { pos.push(...p); nor.push(...n); } } if (!pos.length) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); push(g, color, bucket, shade); };
-  for (const [ri, R] of ROOMS.entries()) { if (!R.r) continue; await breathe(); const [x0, x1, z0, z1] = R.r, o = TH / 2 + 0.006;
+  for (const R of ROOMS) { if (!R.r) continue; await breathe(); const [x0, x1, z0, z1] = R.r, o = TH / 2 + 0.006;
     for (const [ax, at, dir, a, b] of [['x', z0, 1, x0, x1], ['x', z1, -1, x0, x1], ['z', x0, 1, z0, z1], ['z', x1, -1, z0, z1]]) {
       const w = WALLS.find(w => w[0] === ax && w[1] === at), cells = { base: [], lid: [] };
       for (let u = a; u < b - 0.01; u += S) for (let y = 0; y < HT - 0.01; y += S) { const cu = u + S / 2, cy = y + S / 2; if (w[4].some(([p, q, m, n]) => cu > p && cu < q && cy > m && cy < n)) continue;
@@ -78,10 +80,6 @@ export async function start(section, stage) {
       const sh = (x, y, z) => { const uu = ax === 'x' ? x : z; return corner(uu - a - 0.1) * corner(b - 0.1 - uu) * (1 - 0.35 * exp(-y / 0.3)) * (1 - 0.18 * exp(-(HT - y) / 0.4)); };
       for (const k in cells) grid(cells[k], R.wall, sh, k, ax === 'x' ? [0, 0, dir] : [dir, 0, 0]);
     }
-    // floor boards, each with its own tint; the lab and services get large tiles
-    const tile = ri === 4, wood = ['#a9794e', '#b5855a', '#9d6f47', '#ad8056'], stone = ['#51666a', '#4b6064', '#566c70'], step = tile ? 1 : 0.25; let k = ri * 7;
-    for (let z = z0; z < z1 - 0.01; z += step) for (let x = x0; x < x1 - 0.01; x += tile ? 1 : 1.5) { k++; const cells = [], X = min(x1, x + (tile ? 1 : 1.5)), Z = min(z1, z + step); for (let i = x; i < X - 0.01; i += S) for (let j = z; j < Z - 0.01; j += S) cells.push([[i, 0.01, j], [i, 0.01, j + S], [i + S, 0.01, j + S], [i + S, 0.01, j]]);
-      grid(cells, tile ? stone[k * 7 % 3] : wood[(k * 13 + (k >> 2)) % 4], (px, py, pz) => corner(px - x0) * corner(x1 - px) * corner(pz - z0) * corner(z1 - pz) * ((pz - z) < 0.02 || (px - x) < 0.02 ? 0.86 : 1), 'base', [0, 1, 0]); }
     const roof = []; for (let i = x0; i < x1 - 0.01; i += S) for (let j = z0; j < z1 - 0.01; j += S) roof.push([[i, HT - 0.01, j], [i + S, HT - 0.01, j], [i + S, HT - 0.01, j + S], [i, HT - 0.01, j + S]]);
     grid(roof, '#e6ddcc', (px, py, pz) => corner(px - x0) * corner(x1 - px) * corner(pz - z0) * corner(z1 - pz), 'lid', [0, -1, 0]);
   }
@@ -163,6 +161,8 @@ export async function start(section, stage) {
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex, roughness: 0.9, side: T.DoubleSide })); m.castShadow = m.receiveShadow = true; m.position.set(x, 1.94, -5.76); scene.add(m); items.push({ p: s, room: 5, dot: V(x, 1.22, -5.7), at: V(x, 1.94, -5.76), w, h, ry: 0 }); });
 
   await breathe();
+  const ground = floors(ROOMS.slice(1), erosionMap(gl, innerWidth > 820 ? 1024 : 512)), lens = film(gl); scene.add(ground.mesh);
+  await breathe();
   // ---------- lights ----------
   const sun = new T.DirectionalLight('#fff1dc', 1), hemi = new T.HemisphereLight('#dfeaf0', '#6b5a48', 1); sun.position.set(-11, 19, 13); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 15, bottom: -15, near: 1, far: 50 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; scene.add(sun, hemi);
   const lamps = ROOMS.slice(1).map(R => { const l = new T.PointLight('#ffd9a0', 0, 9, 1.6); l.position.set(R.c[0], 2.55, R.c[1] + 0.3); scene.add(l); return l; });
@@ -176,8 +176,7 @@ export async function start(section, stage) {
 
   // ---------- the walk: one number, 0 (model) to 5 (services) ----------
   const LAST = ROOMS.length - 1, W0 = PI / 2, KEYS = [ // t, x, y, z, yaw, pitch
-    [0, 0, 0, 0, 0, 0], [0.42, -8.2, 5.4, 16, -0.33, -0.33], [0.7, -4.7, 1.9, 10.2, -0.02, -0.05], [0.86, -4.5, 1.6, 7, 0, 0], [1, -4.5, 1.6, 4.95, 0, 0], [1.35, -3.6, 1.6, 3.7, -0.9, 0], [1.62, -0.6, 1.6, 3.25, -W0, 0], [2, 4, 1.6, 3, -W0, 0],
-    [2.35, 4.6, 1.6, 2.2, -0.6, 0], [2.65, 5.1, 1.6, 0.3, -0.05, 0], [3, 6, 1.6, -0.75, 0, 0], [3.35, 5.2, 1.6, -1.7, 1.2, 0], [3.62, 2.9, 1.6, -1.88, W0, 0], [3.85, 0.8, 1.6, -1.2, 0.75, 0], [4, -0.25, 1.6, -0.72, 0, 0], [4.35, -1.6, 1.6, -1.6, 1.3, 0], [4.6, -3.5, 1.6, -1.88, W0, 0], [4.83, -5.5, 1.6, -1.2, 0.7, 0], [5, -6.25, 1.6, -0.72, 0, 0] ];
+    [0, 0, 0, 0, 0, 0], [0.42, -8.2, 5.4, 16, -0.33, -0.33], [0.7, -4.7, 1.9, 10.2, -0.02, -0.05], [0.86, -4.5, 1.6, 7, 0, 0], [1, -4.5, 1.6, 4.95, 0, -0.06], [1.35, -3.6, 1.6, 3.7, -0.9, -0.17], [1.62, -0.6, 1.6, 3.25, -W0, -0.17], [2, 4, 1.6, 3, -W0, -0.06], [2.35, 4.6, 1.6, 2.2, -0.6, -0.17], [2.65, 5.1, 1.6, 0.3, -0.05, -0.17], [3, 6, 1.6, -0.75, 0, -0.06], [3.35, 5.2, 1.6, -1.7, 1.2, -0.17], [3.62, 2.9, 1.6, -1.88, W0, -0.17], [3.85, 0.8, 1.6, -1.2, 0.75, -0.17], [4, -0.25, 1.6, -0.72, 0, -0.06], [4.35, -1.6, 1.6, -1.6, 1.3, -0.17], [4.6, -3.5, 1.6, -1.88, W0, -0.17], [4.83, -5.5, 1.6, -1.2, 0.7, -0.17], [5, -6.25, 1.6, -0.72, 0, -0.06] ];
   const tang = KEYS.map((k, i) => k.map((v, c) => !c || Number.isInteger(k[0]) ? 0 : (KEYS[i + 1][c] - KEYS[i - 1][c]) / (KEYS[i + 1][0] - KEYS[i - 1][0]))), pose = [0, 0, 0, 0, 0, 0];
   const along = t => { let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1][0]) i++; const a = KEYS[i], b = KEYS[i + 1], d = b[0] - a[0], u = clamp((t - a[0]) / d), u2 = u * u, u3 = u2 * u; for (let c = 1; c < 6; c++) pose[c] = (2 * u3 - 3 * u2 + 1) * a[c] + (u3 - 2 * u2 + u) * d * tang[i][c] + (3 * u2 - 2 * u3) * b[c] + (u3 - u2) * d * tang[i + 1][c]; return pose; };
   let W = 1, H = 1, tall = false, dwell = 1, legs = [], total = 1, top = 0, planD = 40, full = min(max(devicePixelRatio || 1, 1.35), 2), ratio = min(devicePixelRatio || 1, 1.5), sharp = false, restT = 0, movedAt = 0;
@@ -196,7 +195,7 @@ export async function start(section, stage) {
   const tabs = el('div', 'tu-tabs'), tab = { model: button('', '3D view', () => { plan(false); go(0); }), walk: button('', 'Walk', () => { plan(false); go(lastRoom); }), plan: button('', 'Plan', () => plan(true)), list: button('', 'List', () => { section.classList.add('tu-list'); section.scrollIntoView({ block: 'start', behavior: 'instant' }); $('.sh-track', section).focus({ preventScroll: true }); }) }; tabs.append(...Object.values(tab));
   const bag = button('tu-bag', 'Your brief <b>0</b>', () => { panel.classList.contains('on') ? panel.classList.remove('on') : (closeCard(), drawPanel(), panel.classList.add('on')); }), panel = el('div', 'tu-panel'); panel.setAttribute('role', 'group'); panel.setAttribute('aria-label', 'Your brief');
   const chips = el('nav', 'tu-chips'); chips.setAttribute('aria-label', 'Rooms'); ROOMS.forEach((R, i) => { if (i) chips.append(button('', R.name, () => { plan(false); go(i); })); }); const skip = el('a', 'tu-skip', 'Skip tour ↓'); skip.href = '#projects'; chips.append(skip);
-  const SW = { lights: ['Lights', [0, 1, 2, 3, 4, 5]], screens: ['Screens', [0, 1, 2, 3, 4]], phone: ['Phone view', [1, 2, 3, 4], true], street: ['Street lamps', [0]], door: ['Front door', [0]] }, state = {}, sw = el('div', 'tu-sw'), ease = {};
+  const SW = { lights: ['Lights', [0, 1, 2, 3, 4, 5]], screens: ['Screens', [0, 1, 2, 3, 4]], phone: ['Phone view', [1, 2, 3, 4], true], street: ['Street lamps', [0]], film: ['Film look', [0, 1, 2, 3, 4, 5]], door: ['Front door', [0]] }, state = {}, sw = el('div', 'tu-sw'), ease = {};
   for (const k in SW) { state[k] = !SW[k][2]; ease[k] = state[k] ? 1 : 0; SW[k].b = button('', `<span>${SW[k][0]}</span><i></i>`, () => set(k, !state[k])); SW[k].b.setAttribute('role', 'switch'); SW[k].b.setAttribute('aria-checked', state[k]); sw.append(SW[k].b); }
   let phones = false; function set(k, v) { state[k] = v; SW[k].b.setAttribute('aria-checked', v); if (k === 'phone' && v && !phones) { phones = true; items.forEach(it => it.pho && load(it.p.hd ? it.p.phone.replace('.webp', '-hd.webp') : it.p.phone, it.p.hd ? 585 : 390, it.p.hd ? 1266 : 844).then(t => { it.pho.material.map = t; wake(); }).catch(() => {})); } wake(); }
   const map = button('tu-map', '', () => plan(true)); map.setAttribute('aria-label', 'Open the plan'); map.innerHTML = `<svg viewBox="-10 -7 20 14" aria-hidden="true">${ROOMS.slice(1).map(({ r }) => `<rect x="${r[0]}" y="${r[2]}" width="${r[1] - r[0]}" height="${r[3] - r[2]}"/>`).join('')}<path class="gap" d="M-5.2 6h1.4M0 2.4v1.7M4.4 0h1.5M3-2.6v1.5M-3.5-2.6v1.5"/><g class="me"><path d="M0 0L-2-3.2A3.8 3.8 0 0 1 2-3.2Z"/><circle r=".62"/></g></svg>`; const me = $('.me', map);
@@ -241,7 +240,8 @@ export async function start(section, stage) {
     tab.model.setAttribute('aria-pressed', !planOn && !i); tab.walk.setAttribute('aria-pressed', !planOn && !!i); tab.plan.setAttribute('aria-pressed', planOn); const n = ROOMS[i + 1]; nextTag.b.textContent = n && i ? 'Next: ' + n.name + ' →' : ''; }
 
   // slow computers walk at a lower resolution; the moment the picture stands still it is drawn once more in full
-  const settle = () => { if (raf || !inView || sharp || ratio >= full) return; sharp = true; gl.setPixelRatio(full); gl.setSize(W, H, false); gl.render(scene, cam); };
+  const settle = () => { if (raf || !inView || sharp || ratio >= full) return; sharp = true; gl.setPixelRatio(full); gl.setSize(W, H, false); shoot(0); };
+  let zoomE = 0, inn = 0; const shoot = shutter => lens.draw(scene, cam, { t, inside: inn, amt: ease.film * (1 - 0.8 * zoomE), shutter });
   function frame(now) { raf = 0; clearTimeout(restT); if (sharp) { sharp = false; gl.setPixelRatio(ratio); gl.setSize(W, H, false); } const raw = now - (last || now - 16), dt = min(0.05, raw / 1000); last = now; let busy = false;
     if (trip) { const k = clamp((now - trip.t0) / trip.ms), q = k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k); scrollTo({ top: mix(trip.from, trip.to, mix(q, k * k * (3 - 2 * k), 0.55)), behavior: 'instant' }); if (k >= 1) trip = null; busy = true; }
     if (held.w || held.s) { scrollBy({ top: (held.w ? 1 : -1) * dt * H * 0.55, behavior: 'instant' }); busy = true; } if (held.a || held.d) { look.goal = clamp(look.goal + (held.a ? 1 : -1) * dt * 0.8, -0.95, 0.95); busy = true; }
@@ -260,17 +260,17 @@ export async function start(section, stage) {
     if (zoomIt) { const it = zoomIt, f = it.g ? ease.phone * ease.phone * (3 - 2 * ease.phone) : 0, w1 = mix(it.w, it.pw || it.w, f) + 0.1, h1 = mix(it.h, it.ph || it.h, f) + 0.1, cw = W > 820 ? card.offsetWidth + 40 : 0, tf = tan(20 * PI / 180), R = ROOMS[it.room].r, far = (it.ry ? it.at.x - R[0] : R[3] - it.at.z) - 0.4, want = max(w1 / (2 * tf * (W / H) * (W > 820 ? (W - cw - 90) / W : 0.95)), h1 / (2 * tf * (W > 820 ? 0.8 : 0.43))), dist = min(want, far), fovZ = 2 * atan(tf * want / dist) * 180 / PI; // never back through the wall: a wider lens instead
       P.set(it.at.x + sin(it.ry) * dist, it.at.y, it.at.z + cos(it.ry) * dist); cam.position.lerp(P, z); cam.rotation.x = mix(cam.rotation.x, 0, z); cam.rotation.y = mix(cam.rotation.y, it.ry, z); cam.fov = mix(cam.fov, fovZ, z); zx = mix(sx, W > 820 ? cw / 2 / W : 0, z); zy = mix(sy, W > 820 ? -0.035 : 0.125, z); cam.setViewOffset(W, H, zx * W, zy * H, W, H); cam.updateMatrixWorld();
       if (zoomW === 0) { if (it.hd) { it.scr.material.map = it.base; it.hd.dispose(); it.hd = null; } if (!open) zoomIt = null; } else if (zoomIt !== open && open) zoomIt = open; }
-    if (props.userData.z !== z) { props.userData.z = z; props.position.y = -2.7 * z; props.visible = z < 0.99; shadow = true; }
+    if (props.userData.z !== z) { props.userData.z = z; props.position.y = -2.7 * z; props.visible = z < 0.99; dust.visible = z < 0.3; shadow = true; }
     // the roof comes down as you go in
     const k = smooth(0.12, 0.62, t) * (1 - smooth(0, 0.6, w)); lid.visible = k > 0.002; if (lid.userData.k !== k) { lid.userData.k = k; lid.position.y = pow4(1 - k) * 13; shadow = true; }
     const dy = mix(0, 1.72, ease.door); if (door.rotation.y !== dy) { door.rotation.y = dy; shadow = true; }
-    const day = root.dataset.theme === 'light' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: light)').matches) ? 1 : 0, L = ease.lights, inn = inside * (1 - w); sun.intensity = mix(1.5, 3, day) * mix(mix(0.22, 0.6, day), 1, L); sun.color.set(day ? '#fff1dc' : '#cfe0ff'); hemi.intensity = mix(mix(0.95, 2.1, day), mix(0.85, 1.15, day), inn) * mix(mix(0.3, 0.6, day), 1, L);
+    const day = root.dataset.theme === 'light' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: light)').matches) ? 1 : 0, L = ease.lights, in1 = inn = inside * (1 - w); zoomE = z; ground.u.uIn.value = in1; ground.u.uLight.value = L; sun.intensity = mix(1.5, 3, day) * mix(mix(0.22, 0.6, day), 1, L); sun.color.set(day ? '#fff1dc' : '#cfe0ff'); hemi.intensity = mix(mix(0.95, 2.1, day), mix(0.85, 1.15, day), inn) * mix(mix(0.3, 0.6, day), 1, L);
     lamps.forEach((l, j) => { l.intensity = L * 17 * (inn > 0.9 && abs(t - j - 1) > 1.4 ? 0 : 1); }); glow.color.set('#ffe2b0').multiplyScalar(mix(0.18, 1, L)); soft.color.set('#fff6e6').multiplyScalar(mix(0.25, 1, L)); street.color.set('#ffd08a').multiplyScalar(mix(0.2, 1, ease.street)); post.intensity = ease.street * mix(26, 8, day) * (1 - smooth(1.2, 1.5, t)); gl.toneMappingExposure = 1.12;
     for (const it of items) { if (!it.g) continue; const f = ease.phone, q = f * f * (3 - 2 * f); it.g.rotation.y = it.ry + q * PI; const off = sin(q * PI) * it.w * 0.52; it.g.position.x = it.x + sin(it.ry) * off; it.g.position.z = it.z + cos(it.ry) * off; it.dot.lerpVectors(it.dotA, it.dotB, q); it.front.visible = q < 0.5; it.back.visible = q >= 0.5; const b = mix(0.05, mix(1, 0.94, L), ease.screens) * (it === zoomIt ? 1 : 1 - 0.8 * zoomW); for (const m of [it.scr.material, it.pho.material]) m.map !== blank ? m.color.setScalar(b) : m.color.copy(black); } if (light) shadow = shadow || ease.phone % 1 !== 0;
-    if (busy) movedAt = now; if (abs(t - 4) < 0.7 && now - movedAt < 4000) { dust.rotation.y += dt * 0.35; dust.scale.setScalar(1 + 0.05 * sin(now / 900)); busy = true; } if (shadow) { gl.shadowMap.needsUpdate = true; shadow = false; }
-    gl.render(scene, cam); if (!ready && manager.n >= min(3, manager.of)) { ready = true; stage.classList.add('tu-ready'); }
+    if (busy) movedAt = now; if (abs(t - 4) < 0.7 && now - movedAt < 9000 && !open) { ground.u.uTime.value += dt; dust.rotation.y += dt * 0.35; dust.scale.setScalar(1 + 0.05 * sin(now / 900)); busy = true; } if (shadow) { gl.shadowMap.needsUpdate = true; shadow = false; }
+    if (raw > 200) lens.cut(); shoot(busy && state.film && !drag ? 0.42 : 0); if (!ready && manager.n >= min(3, manager.of)) { ready = true; stage.classList.add('tu-ready'); }
     pinsFrame(i, still * (1 - (planOn ? 0 : w)), w); stage.classList.toggle('tu-walk', t > 0.62 && !planOn); me.setAttribute('transform', `translate(${clamp(cam.position.x, -9.4, 9.4).toFixed(2)} ${clamp(cam.position.z, -6, 6.6).toFixed(2)}) rotate(${(-cam.rotation.y * 180 / PI).toFixed(1)})`);
-    if (busy && raw < 200) { frames++; slow += raw; if (frames >= 24) { const avg = slow / frames; if (avg > 24 && ratio > 0.86) { ratio = max(0.85, ratio * 0.9); gl.setPixelRatio(ratio); gl.setSize(W, H, false); busy = true; } frames = slow = 0; } } else frames = slow = 0;
+    if (busy && raw < 200) { frames++; slow += raw; if (frames >= 24) { const avg = slow / frames; if (avg > 24 && ratio > 0.8) { ratio = max(0.78, ratio * 0.9); gl.setPixelRatio(ratio); gl.setSize(W, H, false); busy = true; } frames = slow = 0; } } else frames = slow = 0;
     if (busy && inView && !document.hidden) wake(); else { last = 0; restT = setTimeout(settle, 160); } }
   const pow4 = v => v * v * v * v; let planAt = 0, planWas = false, ready = false;
   function pinsFrame(i, vis, w) { const show = (b, v, on) => { const s = on ? project(v) : null, ok = on && s.ok && s.x > -0.02 && s.x < 1.02 && s.y > 0.06 && s.y < 0.97; b.classList.toggle('show', !!ok); if (ok) b.style.transform = `translate3d(${(s.x * W).toFixed(1)}px,${(s.y * H).toFixed(1)}px,0)`; return ok ? s : null; };
@@ -282,6 +282,6 @@ export async function start(section, stage) {
   addEventListener('scroll', () => { if (inView) wake(); }, { passive: true }); document.addEventListener('visibilitychange', wake); new ResizeObserver(() => { measure(); }).observe(stage); new ResizeObserver(() => { top = section.getBoundingClientRect().top + scrollY; }).observe(document.body); new MutationObserver(wake).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); section.classList.add('tu-list', 'tu-off'); });
   const back = button('tu-back', '← Back to the 3D tour', () => { section.classList.remove('tu-list'); section.scrollIntoView({ block: 'start', behavior: 'instant' }); measure(); }); $('.sh-intro', section).append(back);
-  measure(); await breathe(); await gl.compileAsync(scene, cam).catch(() => {}); for (const it of items) if (it.scr) { gl.initTexture(it.scr.material.map); await breathe(); }
+  measure(); await breathe(); await gl.compileAsync(scene, cam).catch(() => {}); await gl.compileAsync(lens.scene, lens.cam).catch(() => {}); for (const it of items) if (it.scr) { gl.initTexture(it.scr.material.map); await breathe(); }
   compiled = true; t = goal = where(scrollY); planAt = goal; room(Math.round(t)); wake(); return { go, plan, set, state: () => ({ t, node, ratio, sharp, calls: gl.info.render.calls, tris: gl.info.render.triangles }) };
 }

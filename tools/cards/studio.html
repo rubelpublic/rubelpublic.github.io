@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%}
+body{font-family:"Inter Tight",sans-serif;overflow:hidden;background:var(--bg);color:var(--ink)}
+.w{--bg:#1a1013;--bg2:#3a1d26;--ink:#f6e9e4;--acc:#e8a3a8;--acc2:#f3d2b8;--cloth1:#c9707f;--cloth2:#8e3a4c;--set1:#f1d9cf;--set2:#d9a99c}
+.m{--bg:#0c141a;--bg2:#1b2c36;--ink:#ece6da;--acc:#d9b77a;--acc2:#9fc3d6;--cloth1:#3f5f7a;--cloth2:#1f3346;--set1:#e6dccb;--set2:#b8a68a}
+.stage{position:absolute;inset:0;background:radial-gradient(120% 90% at 78% 40%,var(--bg2),var(--bg) 62%)}
+.stage::after{content:"";position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.copy{position:absolute;z-index:2}
+.eyebrow{color:var(--acc)}
+h1{font-family:"Instrument Serif",serif;font-weight:400;line-height:.92;letter-spacing:-.01em}
+h1 em{color:var(--acc);font-style:italic}
+.sub{opacity:.72;line-height:1.45}
+.card{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06)}
+.raw{background:linear-gradient(#e9e6e2,#d7d3ce)}
+.raw .tag,.post .tag{position:absolute;left:14px;top:14px;padding:6px 10px;border-radius:999px;font-size:10.5px}
+.raw .tag{background:rgba(0,0,0,.72);color:#fff}
+.post{background:radial-gradient(90% 70% at 50% 35%,var(--set1),var(--set2))}
+.post::before{content:"";position:absolute;left:-20%;right:-20%;bottom:0;height:34%;background:linear-gradient(transparent,rgba(0,0,0,.18))}
+.post .tag{background:var(--acc);color:#1a1013}
+.post .light{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;left:46%;top:-18%;background:radial-gradient(circle,rgba(255,255,255,.75),transparent 62%)}
+.post .plinth{position:absolute;left:18%;right:18%;bottom:9%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent)}
+.post .cap{position:absolute;left:14px;right:14px;bottom:12px;display:flex;justify-content:space-between;align-items:center;color:#2a1a1a;font-size:11px}
+.post .cap b{font-weight:800;letter-spacing:.02em;font-size:13px}
+svg.g{position:absolute;left:50%;transform:translateX(-50%)}
+.arrow{position:absolute;z-index:3;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#140c0e;font-size:28px;font-weight:800;box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 18%,transparent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:999px;padding:7px 12px;font-size:11px}
+.spark{position:absolute;color:var(--acc2);font-size:22px}
+/* desktop 1200x750 */
+.d .copy{left:64px;top:70px;width:470px}
+.d .eyebrow{margin-bottom:22px}
+.d h1{font-size:76px}
+.d .sub{font-size:19px;margin:24px 0 30px;width:410px}
+.d .raw{width:250px;height:312px;left:560px;top:250px;transform:rotate(-6deg)}
+.d .post{width:330px;height:412px;left:808px;top:150px;transform:rotate(3deg)}
+.d .arrow{left:774px;top:396px}
+/* phone 390x844 */
+.p .copy{left:26px;right:26px;top:58px}
+.p .eyebrow{font-size:10.5px;margin-bottom:14px}
+.p h1{font-size:50px}
+.p .sub{font-size:14.5px;margin:14px 0 0}
+.p .chips{display:none}
+.p .raw{width:150px;height:188px;left:22px;top:470px;transform:rotate(-6deg)}
+.p .post{width:220px;height:275px;left:150px;top:400px;transform:rotate(3deg)}
+.p .arrow{width:46px;height:46px;font-size:20px;left:132px;top:560px}
+.p .post .cap{font-size:8.5px;left:10px;right:10px}.p .post .cap b{font-size:9.5px;letter-spacing:0}
+.p .foot{position:absolute;left:26px;right:26px;bottom:44px;z-index:2}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search), kind = q.get('k') || 'w', size = q.get('s') || 'd';
+document.body.className = kind + ' ' + size;
+const W = kind === 'w';
+// garments: a slip dress for her, an overshirt for him
+const dress = (w, h, id) => `<svg class="g" viewBox="0 0 200 260" width="${w}" height="${h}" style="top:${id==='raw'?'16%':'13%'}">
+  <defs><linearGradient id="c${id}" x1="0" x2="1"><stop offset="0" stop-color="var(--cloth2)"/><stop offset=".45" stop-color="var(--cloth1)"/><stop offset="1" stop-color="var(--cloth2)"/></linearGradient></defs>
+  <path d="M78 8 L84 8 L90 46 Q100 52 110 46 L116 8 L122 8 L128 58 Q132 84 124 104 Q150 170 176 248 Q100 262 24 248 Q50 170 76 104 Q68 84 72 58 Z" fill="url(#c${id})"/>
+  <path d="M76 104 Q100 116 124 104" stroke="rgba(0,0,0,.25)" stroke-width="3" fill="none"/>
+  <path d="M90 120 Q84 190 66 250 M110 120 Q118 190 136 250 M100 118 L100 256" stroke="rgba(0,0,0,.14)" stroke-width="2" fill="none"/>
+</svg>`;
+const shirt = (w, h, id) => `<svg class="g" viewBox="0 0 220 250" width="${w}" height="${h}" style="top:${id==='raw'?'18%':'15%'}">
+  <defs><linearGradient id="c${id}" x1="0" x2="1"><stop offset="0" stop-color="var(--cloth2)"/><stop offset=".5" stop-color="var(--cloth1)"/><stop offset="1" stop-color="var(--cloth2)"/></linearGradient></defs>
+  <path d="M80 12 L110 30 L140 12 L176 26 Q200 40 214 110 L188 120 L176 78 L176 236 Q110 248 44 236 L44 78 L32 120 L6 110 Q20 40 44 26 Z" fill="url(#c${id})"/>
+  <path d="M80 12 L110 52 L140 12 L128 8 L110 30 L92 8 Z" fill="rgba(255,255,255,.18)"/>
+  <path d="M110 52 L110 238" stroke="rgba(0,0,0,.28)" stroke-width="2.5"/>
+  ${[80,112,144,176,208].map(y=>`<circle cx="116" cy="${y}" r="3" fill="var(--acc)"/>`).join('')}
+  <rect x="58" y="92" width="34" height="30" rx="3" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
+</svg>`;
+const G = W ? dress : shirt;
+const big = size === 'd';
+const title = W ? `Virtual <em>Women’s</em><br>Clothing<br>Creative Studio` : `Virtual <em>Men’s</em><br>Clothing<br>Creative Studio`;
+const sub = W ? 'Drop in any plain product photo. Get an elegant, social-ready fashion shot in seconds.' : 'Drop in any plain product photo. Get a sharp, social-ready menswear shot in seconds.';
+document.getElementById('root').innerHTML = `
+<div class="stage"></div>
+<div class="copy"><p class="mono eyebrow">AI Creative Studio · Gemini</p><h1>${title}</h1><p class="sub">${sub}</p>
+${big ? `<div class="chips mono"><span>Product photo in</span><span>Studio set out</span><span>Post-ready 4:5</span></div>` : ''}</div>
+<div class="card raw"><span class="tag mono">Raw photo</span>${G(big?170:104, big?220:134,'raw')}</div>
+<div class="arrow">→</div>
+<div class="card post"><span class="light"></span><span class="plinth"></span><span class="tag mono">Ready to post</span>${G(big?230:152, big?296:196,'post')}<div class="cap mono"><b>${W ? 'NEW IN · ROSE SLIP' : 'NEW IN · NAVY OVERSHIRT'}</b><span>♥ 2.4k</span></div></div>
+<span class="spark" style="left:${big?1120:338}px;top:${big?120:380}px">✦</span>
+<span class="spark" style="left:${big?770:118}px;top:${big?200:430}px;font-size:14px">✦</span>
+${big ? '' : `<div class="foot mono" style="opacity:.6;font-size:10.5px">Rapar Rubel · AI workflow</div>`}`;
+</script>
+</body></html>

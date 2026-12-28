@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&family=Inter:wght@400;500&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%}
+body{background:radial-gradient(70% 90% at 72% 55%,#3a2410 0%,#1d130b 55%,#140d08 100%);color:#F6ECDD;font-family:Inter,sans-serif;overflow:hidden;position:relative}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+.eye{color:#F2B33D;font-size:14px}
+h1{font-family:'Instrument Serif',serif;font-weight:400;line-height:.95;letter-spacing:-.01em}
+h1 em{color:#F2B33D}
+.lede{color:#CDBFAE;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid rgba(246,236,221,.28);border-radius:99px;padding:9px 13px;font-size:12px}
+.card{position:absolute;border-radius:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.pantry{background:#EFE6D6;color:#2a1c10}
+.tag{display:inline-block;border-radius:99px;padding:7px 12px;font-size:12px}
+.pantry .tag{background:#2a1c10;color:#F6ECDD}
+.ing{display:flex;flex-wrap:wrap;gap:8px}
+.ing b{font-family:'Hind Siliguri',sans-serif;font-weight:600;background:#fff;border:1px solid #ddd0bb;border-radius:12px;padding:7px 11px;font-size:17px}
+.dish{background:linear-gradient(160deg,#F7D58A 0%,#E9A54A 55%,#C9722E 100%);color:#2a1407;overflow:hidden}
+.dish .tag{background:rgba(255,248,235,.75)}
+.steps{font-family:'Hind Siliguri',sans-serif;font-weight:500}
+.steps li{list-style:none;display:flex;gap:10px;align-items:baseline}
+.steps i{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:11px;background:#2a1407;color:#F7D58A;border-radius:99px;width:20px;height:20px;display:inline-grid;place-items:center;flex:none}
+.arrow{position:absolute;border-radius:50%;background:#F2B33D;color:#2a1407;display:grid;place-items:center;font-size:30px;box-shadow:0 0 0 10px rgba(242,179,61,.18)}
+.spark{position:absolute;color:#F2B33D}
+.arrow{z-index:3}
+.foot{position:absolute;color:#9c8c79;font-size:12px}
+/* desktop */
+.d .copy{position:absolute;left:64px;top:70px;width:470px}
+.d h1{font-size:96px;margin:18px 0 26px}
+.d .lede{font-size:20px;margin-bottom:28px}
+.d .pantry{left:560px;top:250px;width:270px;height:330px;padding:20px}
+.d .dish{left:810px;top:140px;width:340px;height:430px;padding:20px}
+.d .arrow{left:770px;top:300px;width:64px;height:64px}
+</style></head>
+<body class="__MODE__">
+<div class="copy">
+  <p class="mono eye">AI kitchen app · Gemini</p>
+  <h1>Deshi<em>Chef</em><br>AI</h1>
+  <p class="lede">Tell it what’s in your kitchen. Get a deshi recipe, step by step, in Bangla.</p>
+  <div class="chips mono"><span>Ingredients in</span><span>Recipe out</span><span>বাংলা + English</span></div>
+</div>
+<div class="card pantry">
+  <span class="tag mono">In my kitchen</span>
+  <div class="ing" style="margin-top:22px"><b>আলু</b><b>ডিম</b><b>পেঁয়াজ</b><b>কাঁচা মরিচ</b><b>হলুদ</b><b>সরিষার তেল</b></div>
+</div>
+<div class="arrow">→</div>
+<div class="card dish">
+  <span class="tag mono">Recipe ready</span>
+  <svg class="bowl" viewBox="0 0 200 120" aria-hidden="true">
+    <path d="M60 30c-6-10 6-14 0-24M100 26c-6-10 6-14 0-24M140 30c-6-10 6-14 0-24" stroke="#fff8eb" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>
+    <ellipse cx="100" cy="58" rx="86" ry="16" fill="#8a3d12"/>
+    <ellipse cx="100" cy="56" rx="78" ry="11" fill="#d9691e"/>
+    <circle cx="74" cy="55" r="9" fill="#f3d27a"/><circle cx="74" cy="55" r="4.5" fill="#e98c1b"/>
+    <circle cx="118" cy="54" r="9" fill="#f3d27a"/><circle cx="118" cy="54" r="4.5" fill="#e98c1b"/>
+    <path d="M92 52l8-5M136 57l9-3" stroke="#2f7a32" stroke-width="4" stroke-linecap="round"/>
+    <path d="M14 58c4 40 40 58 86 58s82-18 86-58z" fill="#2a1407"/>
+    <path d="M30 74c14 22 40 30 70 30" stroke="#F7D58A" stroke-width="3" fill="none" opacity=".5"/>
+  </svg>
+  <p class="dname">ডিম আলুর ঝোল</p>
+  <ol class="steps"><li><i>1</i>পেঁয়াজ সোনালি করে ভাজুন</li><li><i>2</i>মসলা কষিয়ে আলু দিন</li><li><i>3</i>সেদ্ধ ডিম দিয়ে ঝোল ফুটান</li></ol>
+</div>
+<span class="spark" style="__S1__">✦</span><span class="spark" style="__S2__">✦</span>
+<p class="foot mono" style="__FOOT__">Rapar Rubel · AI workflow</p>
+<style>
+.d .bowl{display:block;width:240px;margin:26px auto 10px}
+.d .dname{font-family:'Hind Siliguri',sans-serif;font-weight:600;font-size:26px;margin-bottom:12px}
+.d .steps{display:grid;gap:8px;font-size:16px;padding:0}
+/* mobile */
+.m .copy{position:absolute;left:26px;top:52px;width:338px}
+.m .eye{font-size:11px}
+.m h1{font-size:62px;margin:12px 0 16px}
+.m .lede{font-size:15px;margin-bottom:16px}
+.m .chips span{font-size:10px;padding:7px 10px}
+.m .pantry{left:14px;top:470px;width:150px;height:190px;padding:12px}
+.m .pantry .tag{font-size:10px;padding:6px 9px}
+.m .ing{gap:5px;width:118px}.m .ing b:nth-child(n+5){display:none}.m .ing b{font-size:13px;padding:4px 7px;border-radius:9px}
+.m .dish{left:150px;top:400px;width:226px;height:290px;padding:14px}
+.m .dish .tag{font-size:10px}
+.m .arrow{left:112px;top:668px;width:46px;height:46px;font-size:22px}
+.m .bowl{display:block;width:170px;margin:14px auto 6px}
+.m .dname{font-family:'Hind Siliguri',sans-serif;font-weight:600;font-size:19px;margin-bottom:8px}
+.m .steps{display:grid;gap:5px;font-size:12.5px;padding:0}
+.m .steps i{width:17px;height:17px;font-size:9px}
+.d .foot{display:none}
+</style>
+</body></html>
