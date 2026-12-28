@@ -1,6 +1,6 @@
 # Rapar Rubel — Portfolio
 
-Portfolio of **Rubel Miah** (online name **Rapar Rubel**, also **Rubel Public**): business builder and AI & product operator in Dhaka, Bangladesh.
+Portfolio of **Rubel Miah** (online name **Rapar Rubel**, also **Rubel AI** and **Rubel Public**): business builder and AI & product operator in Dhaka, Bangladesh.
 
 Live: https://rubelpublic.github.io/
 
@@ -16,8 +16,6 @@ Live: https://rubelpublic.github.io/
 - [BloodConnect: Find a Blood Donor Fast](https://rubelpublic.github.io/work/blood-connect/)
 - [Korkosh: Free Voice Cleaner & Song Mastering](https://rubelpublic.github.io/work/korkosh/)
 - [Rapar Rubel — এআই এক্সপার্ট ও ওয়ার্কফ্লো বিল্ডার, ঢাকা](https://rubelpublic.github.io/bn/)
-- [Proyojon Shop Case Study: Retail & E-commerce](https://rubelpublic.github.io/work/proyojon-shop/)
-- [CAP ON HEAD Case Study: Product Photography](https://rubelpublic.github.io/work/cap-on-head/)
 - [The World I Build: Everything Rapar Rubel Makes](https://rubelpublic.github.io/world/)
 
 ### Guides and writing
