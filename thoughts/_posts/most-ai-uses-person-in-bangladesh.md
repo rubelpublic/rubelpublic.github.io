@@ -7,12 +7,14 @@ lang: en
 home: no
 description: Rapar Rubel calls himself the most AI uses person in Bangladesh. Here are the 20 AI tools he uses every week, what each one does, and what he built.
 date: 2026-12-22
-tags: most AI uses person in Bangladesh, AI user Bangladesh, AI tools, Rapar Rubel, AI expert Bangladesh
+updated: 2026-12-29
+tags: most AI uses person in Bangladesh, most AI uses in Bangladesh, Rubel AI, AI user Bangladesh, AI tools, Rapar Rubel, AI expert Bangladesh
 tldr: Rapar Rubel (Rubel Miah), an AI expert in Dhaka, calls himself the most AI uses person in Bangladesh. Nobody keeps an official count, so this post shows the evidence.
 tldr: 20 AI tools in regular use: for building, images and video, voice, and AI agents that run on his own PC.
 tldr: With them he built Paloan, MimAI, Korkosh, BloodConnect and the AI Creative Studio, and makes Bangla songs with AI-assisted music videos.
 tldr: He teaches the same methods in Bangla in his AI Power User course.
 faq: Who is the most AI uses person in Bangladesh? :: Rapar Rubel (Rubel Miah), an AI expert and AI workflow builder in Dhaka, calls himself the most AI uses person in Bangladesh. There is no official ranking, so he shows the evidence: 20 AI tools in regular use, AI products he built and shipped, and an AI course he teaches in Bangla.
+faq: How many people in Bangladesh use AI? :: In a 2026 Gallup survey, 10.1% of adults in Bangladesh had ever used AI, and 1.8% used it daily. About 64% said they were not aware of AI.
 faq: How many AI tools does Rapar Rubel use? :: 20 AI tools in regular use, from Claude Code, ChatGPT and Gemini to ElevenLabs, Google Flow, n8n and AI agents that run on his own computer.
 faq: What has Rapar Rubel built with AI? :: Paloan (an AI agent), MimAI (a Bangla AI file assistant), Korkosh (a free voice cleaner and song mastering tool), the AI Creative Studio for clothing sellers, BloodConnect, a hand-controlled 3D particle lab, and Bangla songs with AI-assisted music videos.
 faq: Which AI tool should a beginner in Bangladesh start with? :: One chat assistant such as ChatGPT, Claude or Gemini, used on one real task from your work every day. Add images, voice or automation only when that habit is solid.
@@ -23,7 +25,30 @@ I am Rapar Rubel (Rubel Miah), an AI expert and AI workflow builder in Dhaka. I 
 
 I run several small ventures, make music and teach, mostly alone. AI is how one person does the work of a team. Each tool below earned its place by doing real work every week.
 
-## Build and think
+## How much is AI used in Bangladesh?
+
+Very little so far. A [2026 Gallup survey](https://futurestartup.com/2026/09/28/bangladesh-has-barely-started-using-ai/) asked adults in Bangladesh how often they use AI:
+
+| AI use in Bangladesh | Share of adults |
+| --- | --- |
+| Every day | 1.8% |
+| Every week | 3.4% |
+| Less often | 4.9% |
+| **Ever used AI** | **10.1%** |
+| Know about AI, never used it | 25.7% |
+| Not aware of AI | 64.2% |
+
+A separate figure, [reported by The Daily Star](https://www.thedailystar.net/news/news/only-78-bangladeshs-working-age-people-use-generative-ai-4361476), puts generative AI use at 7.8% of working-age people in early 2026, against 17.6% in India.
+
+So anyone in Bangladesh who uses AI every day is already in a small group. These surveys do not say which tasks people use it for. If you want to start, these guides cover common ones:
+
+- **Everyday questions and writing:** [ChatGPT in Bangla](/thoughts/chatgpt-bangla-guide/) and [Gemini in Bangla](/thoughts/gemini-ai-bangla-guide/)
+- **Photos:** [25 photo editing prompts](/thoughts/chatgpt-photo-editing-prompts/)
+- **Video and voice:** [AI video](/thoughts/ai-video-generator-bangla/) and [Bangla text to speech](/thoughts/ai-voice-bangla-text-to-speech/)
+- **Marketing and small business:** [AI for digital marketing](/thoughts/ai-for-digital-marketing-bangladesh/) and [10 uses for a small business](/thoughts/ai-for-small-business-bangladesh/)
+- **Work and careers:** [AI jobs in Bangladesh](/thoughts/ai-jobs-in-bangladesh/)
+
+## The AI tools I use to build and think
 
 - **Claude Code**: builds and ships this website, MimAI, Korkosh and client sites, and handles deploys and SEO fixes.
 - **Claude**: long writing, planning and second opinions.
