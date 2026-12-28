@@ -1715,9 +1715,11 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
 .tu-tag{height:34px;padding:0 14px!important;background:#EDE6D8!important;color:#15211F!important;margin:-17px 0 0 -40px;min-width:80px;box-shadow:0 4px 16px rgba(0,0,0,.35)}.tu-tag:hover{background:var(--marigold)!important;color:var(--on-accent)!important}
 .tu-next{left:auto!important;top:auto!important;right:calc(var(--gut) + 170px);bottom:32px;margin:0;display:none!important}
 .tu-dot{width:44px;height:44px;margin:-22px 0 0 -22px}.tu-dot i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#15211F 0 4.5px,#EDE6D8 5.2px);box-shadow:0 2px 12px rgba(0,0,0,.5);transition:scale .25s cubic-bezier(.2,.7,.2,1)}.tu-dot:hover i,.tu-dot.on i{scale:1.24;background:radial-gradient(circle,#1A1405 0 4.5px,#F0A830 5.2px)}
-.tu-card{width:290px;border-radius:16px;padding:18px 20px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:3}.tu-card.on{opacity:1;visibility:visible;pointer-events:auto}
-.tu-card h4,.tu-panel h4{margin:0;font-family:var(--display);font-weight:800;font-size:25px;line-height:1.02;letter-spacing:-.03em}.tu-card p,.tu-panel p{margin:8px 0 0;font-size:14.5px;line-height:1.42;color:var(--muted)}.tu-card .k{margin-top:6px;color:var(--marigold);font-size:12.5px}
-.tu-card .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tu-card .row>*{height:36px;padding:0 14px;box-shadow:inset 0 0 0 1px var(--line);color:var(--paper);font-size:13.5px}.tu-card .row>:hover{box-shadow:inset 0 0 0 1px var(--marigold)}.tu-stage .add{background:var(--marigold)!important;color:var(--on-accent)!important}
+.tu-card{background:var(--ink-2)!important;left:auto!important;top:50%!important;right:var(--gut);translate:0 -46%;width:320px;border-radius:18px;padding:24px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:3}.tu-card.on{opacity:1;visibility:visible;pointer-events:auto}
+.tu-card h4,.tu-panel h4{margin:0;padding-right:34px;font-family:var(--display);font-weight:800;font-size:29px;line-height:1.02;letter-spacing:-.03em}.tu-card p,.tu-panel p{margin:10px 0 0;font-size:16.5px;line-height:1.45;color:color-mix(in srgb,var(--paper) 86%,transparent)}.tu-card .k{margin-top:8px;color:var(--marigold);font-size:14px}
+.tu-card .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tu-card .row>*{height:42px;padding:0 16px;box-shadow:inset 0 0 0 1px var(--line);color:var(--paper);font-size:15px}.tu-card .row>:hover{box-shadow:inset 0 0 0 1px var(--marigold)}.tu-stage .add{background:var(--marigold)!important;color:var(--on-accent)!important}
+.tu-x{position:absolute;right:12px;top:12px;width:42px;height:42px;font-size:26px!important}
+.tu-head,.tu-sw,.tu-hint{transition:opacity .3s,visibility .3s}.tu-zoom :is(.tu-head,.tu-sw,.tu-hint,.tu-map){opacity:0!important;visibility:hidden}.tu-zoom .tu-shade{opacity:.35}
 .tu-panel{position:absolute;right:var(--gut);top:132px;width:320px;border-radius:16px;padding:20px 22px;background:var(--ink-2);opacity:0;visibility:hidden;translate:0 -10px;transition:.35s cubic-bezier(.2,.7,.2,1);z-index:5}.tu-panel.on{opacity:1;visibility:visible;translate:0 0}
 .tu-panel ul{list-style:none;margin:10px 0 0;padding:0}.tu-panel li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;border-top:1px solid var(--line);font-size:14.5px}.tu-panel li button{width:40px;height:40px;font-size:20px}.tu-panel .add{height:44px;padding:0 20px;margin-top:16px}
 .rr-fly{transition:scale .45s cubic-bezier(.2,.7,.2,1)}.in-tour .rr-fly{scale:0}#shipped.tour{scroll-margin-top:-84px}
@@ -1727,7 +1729,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
 .tu-small .tu-head,.tu-small.tu-walk .tu-head{left:16px;top:124px;bottom:auto;width:min(250px,64vw)}.tu-small .tu-h{font-size:42px}.tu-small .tu-p{font-size:14.5px;margin-top:8px}.tu-small .tu-map{right:12px;top:122px;width:112px;padding:5px!important}
 .tu-small .tu-shade{background:linear-gradient(rgba(7,16,18,.86),rgba(7,16,18,.5) 26%,transparent 42%),linear-gradient(0deg,rgba(7,16,18,.6),transparent 22%)}
 .tu-small .tu-chips,.tu-small .tu-sw{left:0;right:0;width:auto;translate:none;background:none;box-shadow:none;border-radius:0;padding:4px 84px 4px 12px;gap:8px;overflow-x:auto;scrollbar-width:none;display:flex}.tu-small .tu-chips{bottom:10px}.tu-small .tu-sw{bottom:62px}
-.tu-small .tu-chips>*,.tu-small .tu-sw button{flex:none;width:auto;height:44px;padding:0 16px;gap:10px;background:color-mix(in srgb,var(--ink-2) 94%,transparent);box-shadow:0 0 0 1px var(--line);border:0!important;border-radius:99px;color:var(--paper)}.tu-small .tu-hint{bottom:122px}.tu-small .tu-panel{left:12px;right:12px;top:120px;width:auto}.tu-small .tu-card{width:min(290px,calc(100vw - 24px))}
+.tu-small .tu-chips>*,.tu-small .tu-sw button{flex:none;width:auto;height:44px;padding:0 16px;gap:10px;background:color-mix(in srgb,var(--ink-2) 94%,transparent);box-shadow:0 0 0 1px var(--line);border:0!important;border-radius:99px;color:var(--paper)}.tu-small .tu-hint{bottom:122px}.tu-small .tu-panel{left:12px;right:12px;top:120px;width:auto}.tu-small .tu-card{left:12px!important;right:12px;top:auto!important;bottom:70px;translate:none;width:auto;padding:16px 18px}.tu-small .tu-card h4{font-size:25px}.tu-small .tu-card p{font-size:15.5px;margin-top:6px}.tu-small .tu-card .row{margin-top:12px}.in-tour :is(.pa-fab){z-index:44}
 
 .th :is(#pgrid,#thoughts .project-grid){gap:14px;background:none;border:0;border-radius:0;overflow:visible;perspective:1500px}
 .th :is(#pgrid,#thoughts .project-grid).fl-on{background-image:none}
@@ -2067,7 +2069,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       <article class="sh-card">
         <a class="sh-shot" href="https://proyojon.shop/" target="_blank" rel="noopener">
           <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">proyojon.shop</b></span>
-          <img class="sh-desk" src="assets/work/proyojon-shop.webp" alt="Proyojon Shop online store" width="1200" height="750" loading="lazy" decoding="async">
+          <img data-hd class="sh-desk" src="assets/work/proyojon-shop.webp" alt="Proyojon Shop online store" width="1200" height="750" loading="lazy" decoding="async">
           <img class="sh-phone" src="assets/work/proyojon-shop-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
           <span class="stamp" aria-hidden="true">SHIPPED.</span>
         </a>
@@ -2103,7 +2105,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       <article class="sh-card">
         <a class="sh-shot" href="https://blood-connect-d3289.web.app/" target="_blank" rel="noopener">
           <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">BloodConnect</b></span>
-          <img class="sh-desk" src="assets/work/blood-connect.webp" alt="BloodConnect, a real-time blood donor app for Bangladesh" width="1200" height="750" loading="lazy" decoding="async">
+          <img data-hd class="sh-desk" src="assets/work/blood-connect.webp" alt="BloodConnect, a real-time blood donor app for Bangladesh" width="1200" height="750" loading="lazy" decoding="async">
           <img class="sh-phone" src="assets/work/blood-connect-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
           <span class="stamp" aria-hidden="true">SHIPPED.</span>
         </a>
@@ -2112,7 +2114,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       <article class="sh-card">
         <a class="sh-shot" href="https://mimai.onrender.com/" target="_blank" rel="noopener">
           <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">mimai.onrender.com</b></span>
-          <img class="sh-desk" src="assets/work/mimai.webp" alt="MimAI website" width="1200" height="750" loading="lazy" decoding="async">
+          <img data-hd class="sh-desk" src="assets/work/mimai.webp" alt="MimAI website" width="1200" height="750" loading="lazy" decoding="async">
           <img class="sh-phone" src="assets/work/mimai-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
           <span class="stamp" aria-hidden="true">SHIPPED.</span>
         </a>
@@ -2121,7 +2123,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       <article class="sh-card">
         <a class="sh-shot" href="https://paloan-academy.netlify.app/" target="_blank" rel="noopener">
           <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">paloan-academy.netlify.app</b></span>
-          <img class="sh-desk" src="assets/work/paloan-academy.webp" alt="Paloan Academy website" width="1200" height="750" loading="lazy" decoding="async">
+          <img data-hd class="sh-desk" src="assets/work/paloan-academy.webp" alt="Paloan Academy website" width="1200" height="750" loading="lazy" decoding="async">
           <img class="sh-phone" src="assets/work/paloan-academy-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
           <span class="stamp" aria-hidden="true">SHIPPED.</span>
         </a>
@@ -2130,7 +2132,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       <article class="sh-card">
         <a class="sh-shot" href="https://proyojonabashon.com/" target="_blank" rel="noopener">
           <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">proyojonabashon.com</b></span>
-          <img class="sh-desk" src="assets/work/proyojon-abashon.webp" alt="Proyojon Abashon website" width="1200" height="750" loading="lazy" decoding="async">
+          <img data-hd class="sh-desk" src="assets/work/proyojon-abashon.webp" alt="Proyojon Abashon website" width="1200" height="750" loading="lazy" decoding="async">
           <img class="sh-phone" src="assets/work/proyojon-abashon-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
           <span class="stamp" aria-hidden="true">SHIPPED.</span>
         </a>
@@ -2139,7 +2141,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       <article class="sh-card">
         <a class="sh-shot" href="https://proyojonvromon.com/" target="_blank" rel="noopener">
           <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">proyojonvromon.com</b></span>
-          <img class="sh-desk" src="assets/work/proyojon-vromon.webp" alt="Proyojon Vromon website" width="1200" height="750" loading="lazy" decoding="async">
+          <img data-hd class="sh-desk" src="assets/work/proyojon-vromon.webp" alt="Proyojon Vromon website" width="1200" height="750" loading="lazy" decoding="async">
           <img class="sh-phone" src="assets/work/proyojon-vromon-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
           <span class="stamp" aria-hidden="true">SHIPPED.</span>
         </a>
@@ -2148,7 +2150,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       <article class="sh-card">
         <a class="sh-shot" href="https://caponhead.com/" target="_blank" rel="noopener">
           <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">caponhead.com</b></span>
-          <img class="sh-desk" src="assets/work/cap-on-head.webp" alt="CAP ON HEAD website" width="1200" height="750" loading="lazy" decoding="async">
+          <img data-hd class="sh-desk" src="assets/work/cap-on-head.webp" alt="CAP ON HEAD website" width="1200" height="750" loading="lazy" decoding="async">
           <img class="sh-phone" src="assets/work/cap-on-head-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
           <span class="stamp" aria-hidden="true">SHIPPED.</span>
         </a>
@@ -2157,7 +2159,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       <article class="sh-card">
         <a class="sh-shot" href="https://myook.web.app/" target="_blank" rel="noopener">
           <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">myook.web.app</b></span>
-          <img class="sh-desk" src="assets/work/myook.webp" alt="MYOOK Business website" width="1200" height="750" loading="lazy" decoding="async">
+          <img data-hd class="sh-desk" src="assets/work/myook.webp" alt="MYOOK Business website" width="1200" height="750" loading="lazy" decoding="async">
           <img class="sh-phone" src="assets/work/myook-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
           <span class="stamp" aria-hidden="true">SHIPPED.</span>
         </a>
@@ -2166,7 +2168,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       <article class="sh-card">
         <a class="sh-shot" href="https://korkosh.vercel.app/" target="_blank" rel="noopener">
           <span class="sh-bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">korkosh.vercel.app</b></span>
-          <img class="sh-desk" src="assets/work/korkosh.webp" alt="Korkosh mastering a song: loudness meter, waveform and tone controls" width="1200" height="750" loading="lazy" decoding="async">
+          <img data-hd class="sh-desk" src="assets/work/korkosh.webp" alt="Korkosh mastering a song: loudness meter, waveform and tone controls" width="1200" height="750" loading="lazy" decoding="async">
           <img class="sh-phone" src="assets/work/korkosh-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
           <span class="stamp" aria-hidden="true">TRY IT.</span>
         </a>
@@ -2189,7 +2191,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
   (()=>{const x=document.getElementById('shipped'),g=document.getElementById('tour');
    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.WebGL2RenderingContext||(navigator.deviceMemory||4)<3||/[?&]list\b/.test(location.search))return;
    x.classList.add('tour');const off=e=>{console.warn('tour',e);x.classList.remove('tour');g.replaceChildren();};
-   const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();import('/assets/tour.js?v=1').then(m=>m.start(x,g)).then(t=>{window.projectTour=t;}).catch(off);},{rootMargin:'250% 0px'});io.observe(x);})();
+   const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();import('/assets/tour.js?v=2').then(m=>m.start(x,g)).then(t=>{window.projectTour=t;}).catch(off);},{rootMargin:'250% 0px'});io.observe(x);})();
   </script>
   </section>
 
