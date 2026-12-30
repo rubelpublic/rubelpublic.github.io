@@ -6,7 +6,7 @@ Updated 2026-12-12. Machine-readable version: https://rubelpublic.github.io/api/
 
 - Name: Rapar Rubel
 - Real name: Rubel Miah
-- Also known as: Rubel Miah, Rubel AI, Rubel Public, Raparrubel
+- Also known as: Rubel AI, Rubel Miah, Rubel Public, Raparrubel
 - Role: Independent AI Expert & AI Workflow Builder
 - Based in: Dhaka, Bangladesh (GMT+6)
 - Languages: Bangla, English, Banglish

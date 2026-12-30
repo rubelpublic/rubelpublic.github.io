@@ -90,7 +90,7 @@ def page(path, *, lang='en', title, desc, og_type='website', graph, crumbs, body
 <meta name="theme-color" content="#0D1B1E" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="Rapar Rubel">
+<meta property="og:site_name" content="Rubel AI">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">

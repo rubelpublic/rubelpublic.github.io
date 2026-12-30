@@ -96,7 +96,7 @@ def head(title, desc, url, image, extra_ld, og_type='article', published=None, m
 <meta name="theme-color" content="#0D1B1E" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="Rapar Rubel">
+<meta property="og:site_name" content="Rubel AI">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
@@ -196,7 +196,7 @@ def build_post(p, posts):
   {p["html"]}
   {f'<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Quick answers</h2>{faq}</section>' if faq else ''}
   <aside class="author" aria-labelledby="author-h"><img src="/assets/portrait-600.webp" alt="Rapar Rubel (Rubel Miah)" width="72" height="72" loading="lazy">
-    <div><h2 id="author-h">Rapar Rubel <span class="mono" style="color:var(--muted)">· Rubel Miah</span></h2><p>{esc(AUTHOR["bio"])}</p><div class="links">{links}</div></div></aside>
+    <div><h2 id="author-h">Rapar Rubel <span class="mono" style="color:var(--muted)">· Rubel AI · Rubel Miah</span></h2><p>{esc(AUTHOR["bio"])}</p><div class="links">{links}</div></div></aside>
 </article>
 <section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Keep reading</h2><div class="cards">{''.join(card(o) for o in related)}</div></section>
 <section class="cta"><h2>Have a question about AI for your business?</h2><p>Ask my AI agent Paloan, or send me a short brief.</p>
