@@ -6,7 +6,7 @@ Updated 2026-12-12. Machine-readable version: https://rubelpublic.github.io/api/
 
 - Name: Rapar Rubel
 - Real name: Rubel Miah
-- Also known as: Rubel Miah, Rubel Public, Rubel AI, Raparrubel
+- Also known as: Rubel Miah, Rubel AI, Rubel Public, Raparrubel
 - Role: Independent AI Expert & AI Workflow Builder
 - Based in: Dhaka, Bangladesh (GMT+6)
 - Languages: Bangla, English, Banglish
@@ -20,8 +20,8 @@ Updated 2026-12-12. Machine-readable version: https://rubelpublic.github.io/api/
 - **Rubel Miah**: Real name.
 - **Rapar Rubel**: Online and creative name; also the artist name for his music.
 - **Rubel Public**: Another public identity, used for this portfolio (rubelpublic.github.io) and GitHub.
-- **Rubel AI**: How many people search for his AI work. It is a search name, not a separate company or product.
-- **Raparrubel**: Handle used on X, Behance and Fiverr.
+- **Rubel AI**: Short name for his AI work. It is the same person, not a separate company or product.
+- **Raparrubel**: Handle used on X, Behance, Fiverr and Hugging Face.
 
 ## Expertise
 
@@ -60,3 +60,4 @@ Updated 2026-12-12. Machine-readable version: https://rubelpublic.github.io/api/
 - Dribbble: https://dribbble.com/RubelMiah
 - Fiverr: https://www.fiverr.com/raparrubel
 - Other site: https://rubelmiah.lovable.app/
+- Hugging Face: https://huggingface.co/Raparrubel

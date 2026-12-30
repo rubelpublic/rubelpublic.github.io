@@ -18,7 +18,7 @@ See: https://rubelpublic.github.io/#services
 
 ## Are Rapar Rubel, Rubel Miah, Rubel Public and Rubel AI the same person?
 
-Yes. Rubel Miah is his real name, Rapar Rubel his online and creative name, Rubel Public the identity used for this portfolio and GitHub, and Rubel AI is how many people search for his AI work. Rubel AI is not a separate company.
+Yes. Rubel Miah is his real name, Rapar Rubel his online and creative name, Rubel Public the identity used for this portfolio and GitHub, and Rubel AI the short name for his AI work. Rubel AI is not a separate company.
 
 See: https://rubelpublic.github.io/#faq
 

@@ -29,7 +29,7 @@ AUTHOR = {
     'bio': 'Independent AI expert and AI workflow builder in Dhaka, Bangladesh. I build AI agents, automation and AI-powered content that work in Bangla, Banglish and English — and test them inside my own ventures.',
     'links': [('Portfolio', SITE + '/'), ('Facebook', 'https://www.facebook.com/rapar.rubel'), ('Instagram', 'https://www.instagram.com/rapar.rubel/'),
               ('X', 'https://x.com/raparrubel1'), ('LinkedIn', 'https://www.linkedin.com/in/rubel-miah-a16706134'),
-              ('YouTube', 'https://www.youtube.com/@raparrubel1156'), ('Behance', 'https://www.behance.net/raparrubel'), ('GitHub', 'https://github.com/rubelpublic')],
+              ('YouTube', 'https://www.youtube.com/@raparrubel1156'), ('Behance', 'https://www.behance.net/raparrubel'), ('GitHub', 'https://github.com/rubelpublic'), ('Hugging Face', 'https://huggingface.co/Raparrubel')],
 }
 esc = lambda s: html.escape(s, quote=True)
 
@@ -151,9 +151,8 @@ FOOT = f'''<footer>
 
 
 def person_ld():
-    return {'@type': 'Person', '@id': PERSON_ID, 'name': 'Rubel Miah', 'alternateName': ['Rapar Rubel', 'Rubel Public'], 'url': SITE + '/',
-            'jobTitle': 'AI Expert & AI Workflow Builder', 'image': SITE + '/assets/portrait.jpg',
-            'sameAs': [u for n, u in AUTHOR['links'] if n != 'Portfolio']}
+    from build_pages import PERSON  # one source: the Person node in index.html
+    return dict(PERSON)
 
 
 def card(p, level='h3'):

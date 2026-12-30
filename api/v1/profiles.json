@@ -71,6 +71,12 @@
       "url": "https://rubelmiah.lovable.app/",
       "check": "200",
       "sameAs": true
+    },
+    {
+      "platform": "Hugging Face",
+      "url": "https://huggingface.co/Raparrubel",
+      "check": "200",
+      "sameAs": true
     }
   ]
 }

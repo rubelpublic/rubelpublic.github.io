@@ -9,5 +9,6 @@
   {"platform": "Behance", "url": "https://www.behance.net/raparrubel", "check": "403 (Behance blocks automated checks; listed by the owner on the portfolio)", "sameAs": true},
   {"platform": "Dribbble", "url": "https://dribbble.com/RubelMiah", "check": "200", "sameAs": true},
   {"platform": "Fiverr", "url": "https://www.fiverr.com/raparrubel", "check": "200", "sameAs": true},
-  {"platform": "Other site", "url": "https://rubelmiah.lovable.app/", "check": "200", "sameAs": true}
+  {"platform": "Other site", "url": "https://rubelmiah.lovable.app/", "check": "200", "sameAs": true},
+  {"platform": "Hugging Face", "url": "https://huggingface.co/Raparrubel", "check": "200", "sameAs": true}
 ]

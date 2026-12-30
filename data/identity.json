@@ -4,13 +4,13 @@
   "name": "Rapar Rubel",
   "legalName": "Rubel Miah",
   "displayName": "Rapar Rubel (Rubel Miah)",
-  "alternateNames": ["Rubel Miah", "Rubel Public", "Rubel AI", "Raparrubel"],
+  "alternateNames": ["Rubel Miah", "Rubel AI", "Rubel Public", "Raparrubel"],
   "nameNotes": {
     "Rubel Miah": "Real name.",
     "Rapar Rubel": "Online and creative name; also the artist name for his music.",
     "Rubel Public": "Another public identity, used for this portfolio (rubelpublic.github.io) and GitHub.",
-    "Rubel AI": "How many people search for his AI work. It is a search name, not a separate company or product.",
-    "Raparrubel": "Handle used on X, Behance and Fiverr."
+    "Rubel AI": "Short name for his AI work. It is the same person, not a separate company or product.",
+    "Raparrubel": "Handle used on X, Behance, Fiverr and Hugging Face."
   },
   "jobTitle": "Independent AI Expert & AI Workflow Builder",
   "roles": ["AI workflow builder", "AI automation specialist", "Business strategist", "Content strategist", "Brand builder", "Creative technologist", "Songwriter"],
