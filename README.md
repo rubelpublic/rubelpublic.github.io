@@ -6,7 +6,7 @@ Live: https://rubelpublic.github.io/
 
 ## Key pages
 
-- [Rapar Rubel: AI Workflow Builder in Dhaka, Bangladesh](https://rubelpublic.github.io/)
+- [Rubel AI — Rapar Rubel, AI Workflow Builder in Bangladesh](https://rubelpublic.github.io/)
 - [Thoughts — Rapar Rubel on AI agents, Banglish AI & content](https://rubelpublic.github.io/thoughts/)
 - [Rapar Rubel (Rubel Miah) — CV · AI Workflow Builder](https://rubelpublic.github.io/cv/)
 - [AI Automation & AI Chatbots in Bangladesh](https://rubelpublic.github.io/services/ai-workflow-automation-bangladesh/)

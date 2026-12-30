@@ -1,8 +1,16 @@
 # Writing (Thoughts)
 
-> 29 articles by Rapar Rubel on AI for Bangladeshi businesses, content and his own products.
+> 30 articles by Rapar Rubel on AI for Bangladeshi businesses, content and his own products.
 
 Updated 2026-12-12. Machine-readable version: https://rubelpublic.github.io/api/v1/index.json
+
+## Claude in Bangla: How to Use Claude and Claude Code in Bangladesh (2026)
+
+How to use Claude AI in Bangla and Banglish, what the free and paid plans cost in Bangladesh, and how to install Claude Code to build your own apps.
+
+- URL: https://rubelpublic.github.io/thoughts/claude-bangla-guide/
+- Published: 2026-12-31
+- Short answer: Claude works in Bangladesh: it is on Anthropic's supported-countries list, and you can start free with an email or Google account. It reads and writes Bangla and understands Banglish. Ask for Bangla script when you want it, and proofread long formal text. The free plan is for chat. Claude Code, the tool that writes and runs code on your own computer, needs a paid plan: Pro costs $20 a month. I built MimAI, my Bangla AI file assistant, with Claude Code. The install takes one command, shown below.
 
 ## Professional Voice-Over at Home, Free: Remove Noise, Hum and Harshness in Your Browser
 

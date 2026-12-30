@@ -77,6 +77,7 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 
 <!-- THOUGHTS -->
 ## Thoughts (blog)
+- [Claude in Bangla: How to Use Claude and Claude Code in Bangladesh (2026)](https://rubelpublic.github.io/thoughts/claude-bangla-guide/): How to use Claude AI in Bangla and Banglish, what the free and paid plans cost in Bangladesh, and how to install Claude Code to build your own apps.
 - [কর্কশ গলা ঠিক করার উপায়: ভয়েস থেকে নয়েজ, হাম আর তীক্ষ্ণ “স” সরান ফ্রি-তে](https://rubelpublic.github.io/thoughts/korkosh-harsh-voice-noise-remove-bangla/): কর্কশ বা খরখরে গলা নরম করা, ফ্যান-এসির নয়েজ ও বিদ্যুতের হাম সরানো, তীক্ষ্ণ “স” কমানো — ফ্রি অনলাইন টুল কর্কশ দিয়ে ধাপে ধাপে বাংলা গাইড।
 - [Professional Voice-Over at Home, Free: Remove Noise, Hum and Harshness in Your Browser](https://rubelpublic.github.io/thoughts/professional-voice-over-at-home-free/): Make a home voice-over sound professional for free: remove background noise and hum, soften a harsh voice, de-ess and set YouTube loudness with Korkosh.
 - [Most AI Uses Person in Bangladesh: The 20 AI Tools I Use Every Week](https://rubelpublic.github.io/thoughts/most-ai-uses-person-in-bangladesh/): Rapar Rubel calls himself the most AI uses person in Bangladesh. Here are the 20 AI tools he uses every week, what each one does, and what he built.
