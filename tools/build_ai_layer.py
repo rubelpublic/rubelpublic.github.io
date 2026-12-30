@@ -275,8 +275,14 @@ footer{margin-top:4em;color:var(--muted);font-size:14px}
 """
 
 
-def page(path, title, desc, body, graph, crumbs):
+# Projects with a fuller hand-written case study under /work/: their /ai/projects/ page
+# points its canonical there and stays out of sitemap-ai.xml, so the two don't compete.
+CASE_STUDY = {'korkosh': '/work/korkosh/', 'blood-connect': '/work/blood-connect/', 'cap-on-head': '/work/cap-on-head/', 'proyojon-shop': '/work/proyojon-shop/'}
+
+
+def page(path, title, desc, body, graph, crumbs, canonical=None):
     url = SITE + path
+    canon = SITE + canonical if canonical else url
     depth = path.strip('/').count('/') + 1
     up = '../' * depth
     ld = {'@context': 'https://schema.org', '@graph': graph + [{
@@ -289,7 +295,7 @@ def page(path, title, desc, body, graph, crumbs):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{SITE}/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -345,7 +351,7 @@ for p in projects:
     body += f'<p class="muted mono">Data: <a href="../../../api/v1/projects/{p["id"]}.json">/api/v1/projects/{p["id"]}.json</a></p>'
     put(f'ai/projects/{p["id"]}/index.html', page(f'/ai/projects/{p["id"]}/', f'{p["name"]} — by Rapar Rubel', p['short'][:158], body,
                                               [ld_project(p), {'@type': 'Person', '@id': PERSON_ID, 'name': identity['legalName'], 'alternateName': ALT_NAMES}],
-                                              [('Rapar Rubel', '/'), ('AI profile', '/ai/'), (p['name'], f'/ai/projects/{p["id"]}/')]))
+                                              [('Rapar Rubel', '/'), ('AI profile', '/ai/'), (p['name'], f'/ai/projects/{p["id"]}/')], canonical=CASE_STUDY.get(p['id'])))
 
 # hub
 hub = f"""<h1>Rapar Rubel: facts for people and AI assistants</h1>
@@ -397,7 +403,7 @@ put('api/index.html', page('/api/', 'Portfolio data API — Rapar Rubel', 'Read-
                            [('Rapar Rubel', '/'), ('API', '/api/')]))
 
 # separate sitemap for the new pages (sitemap.xml is left untouched)
-urls = ['/ai/', '/api/'] + [f'/ai/projects/{p["id"]}/' for p in projects]
+urls = ['/ai/', '/api/'] + [f'/ai/projects/{p["id"]}/' for p in projects if p['id'] not in CASE_STUDY]
 put('sitemap-ai.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n' for u in urls) + '</urlset>')
 

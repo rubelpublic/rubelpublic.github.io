@@ -1,6 +1,6 @@
 ---
 title: Most AI Uses Person in Bangladesh: The 20 AI Tools I Use Every Week
-seo_title: Most AI Uses Person in Bangladesh: Rapar Rubel
+seo_title: Most AI Uses Person in Bangladesh? Rapar Rubel's 20 AI Tools
 og_title: Most AI Uses Person in Bangladesh: Rapar Rubel's 20 AI Tools
 slug: most-ai-uses-person-in-bangladesh
 lang: en
