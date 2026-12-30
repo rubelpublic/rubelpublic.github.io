@@ -488,15 +488,16 @@ def course():
     ]
     faqs = [
         ('What is the best way to start learning AI?', 'Start with practical AI rather than theory: pick one real task from your work, learn to prompt for it in your own language, check the output, and then automate it. AI Power User follows exactly this path in Bangla, with every module ending in something built, tested or automated.'),
-        ('Is there an AI automation course in Bangladesh in Bangla?', 'Yes. AI Power User is taught in Bangla by Rapar Rubel (Rubel Miah) in Dhaka. Automation is class 8 of its ten-class roadmap, AI Agents & Automation, after the classes on prompting, research and content. Videos are added as they are ready, so check which classes are out before you pay.'),
+        ('Is there an AI automation course in Bangladesh in Bangla?', 'Yes. AI Power User is taught in Bangla by Rapar Rubel (Rubel Miah) in Dhaka. Automation is class 8 of its ten-class roadmap, AI Agents & Automation, after the classes on prompting, research and content. It is a live online class where you build an AI-powered workflow, and it is included in the ৳499 price.'),
         ('Do I need to know n8n or coding before I start?', 'No. The course starts from the basics and explains the five parts of any automation: trigger, understand, decide, act and check. The same pattern works in n8n, Make and Zapier.'),
         ('Is there an AI course in Bangla for beginners?', 'Yes. AI Power User is a practical AI course taught in Bangla by Rapar Rubel (Rubel Miah) in Dhaka. It runs for 10 classes and 18–20 hours, takes learners from beginner to intermediate, and is about 70% hands-on practice.'),
         ('What will I be able to do after the course?', 'Choose the right AI model or tool for a task, write prompts that give useful results in Bangla, Banglish and English, create content with AI, automate a repeatable task as a workflow, and run your own Personal AI Operating System built in the capstone.'),
         ('Do I need coding or technical knowledge?', 'No. The course starts from the basics. Every module ends with something built, tested or automated, so you learn by doing rather than by memorizing interfaces.'),
         ('Is the course available for company teams?', 'Yes. AI Power User is designed for individual learners and for teams in Bangladesh. For a team batch or training at your office, contact Rapar Rubel to plan the schedule and focus areas.'),
         ('How much does the AI Power User course cost?', 'The course costs ৳499, paid once. You pay through Bangla QR on Paloan Academy and the payment is confirmed by an admin. Scholarships are available for learners who need access.'),
+        ('Are the classes live or recorded?', 'Both. Six video lessons are recorded on Paloan Academy, and the remaining classes, including AI Agents & Automation, are taught live online by Rapar Rubel. One payment of ৳499 covers both.'),
         ('Can I try the course for free?', 'Yes. The first three video lessons are free for everyone on Paloan Academy (paloan-academy.netlify.app), so you can see the teaching style before you pay.'),
-        ('Where do I join the course?', 'Join on Paloan Academy, Rapar Rubel\'s Bangla learning platform: paloan-academy.netlify.app. Videos are added as they become ready, following the ten-class roadmap. For a team batch, message him on WhatsApp at +880 1676-464807.'),
+        ('Where do I join the course?', 'Join on Paloan Academy, Rapar Rubel\'s Bangla learning platform: paloan-academy.netlify.app. You get six recorded videos, and the remaining classes are live online. For a team batch, message him on WhatsApp at +880 1676-464807.'),
     ]
     trail = [('Rapar Rubel', SITE + '/'), ('Courses', url), ('AI Power User', url)]
     graph = [PERSON,
@@ -520,8 +521,8 @@ def course():
     <li><strong>10 classes, 18–20 hours</strong>, taught in Bangla by Rapar Rubel (Rubel Miah) in Dhaka.</li>
     <li><strong>About 70% hands-on</strong> practice, from beginner to intermediate.</li>
     <li>Six modules: Understand, Use, Create, Automate and Think with AI, plus a capstone.</li>
-    <li><strong>Automation is class 8</strong> of the roadmap, “AI Agents &amp; Automation”, and you apply it in class 10. <a href="#automation">See what it covers</a>.</li>
-    <li><strong>৳499 once</strong> on Paloan Academy; the <strong>first three lessons are free</strong>, and scholarships are available.</li>
+    <li><strong>Automation is class 8</strong>, “AI Agents &amp; Automation”, taught <strong>live online</strong>. You apply it again in class 10. <a href="#automation">See what it covers</a>.</li>
+    <li><strong>৳499 once</strong> on Paloan Academy for the recorded videos and the live classes; the <strong>first three lessons are free</strong>, and scholarships are available.</li>
     <li>For individual learners and for company teams.</li></ul></section>
   <p><a class="btn btn-primary" href="https://paloan-academy.netlify.app/courses/ai-fundamentals/learn/pillar01-lesson01" target="_blank" rel="noopener">Watch a free lesson ↗</a> <a class="btn btn-ghost" href="https://paloan-academy.netlify.app/courses/ai-fundamentals" target="_blank" rel="noopener">See the 10-class roadmap ↗</a></p>
   <h2 id="learning-ai">Learning AI the practical way</h2>
@@ -531,7 +532,7 @@ def course():
   <h2 id="syllabus">What you will learn</h2>
   <ol>{mods}</ol>
   <h2 id="automation">What the AI automation part covers</h2>
-  <p>Class 8, <strong>AI Agents &amp; Automation</strong>, builds the foundation for making workflows and agents for repeated work. The tools change, so the course teaches the five parts every automation has:</p>
+  <p>Class 8, <strong>AI Agents &amp; Automation</strong>, is a live online class. You learn the difference between a workflow and an agent, how AI uses tools, and when a person must stay in control. <strong>You build one AI-powered workflow.</strong> The tools change, so the course teaches the five parts every automation has:</p>
   <ol>
     <li><strong>Trigger.</strong> What starts the work: a new message, a form, an order or a time of day.</li>
     <li><strong>Understand.</strong> What the AI has to read, such as a Banglish message asking for a price.</li>
@@ -540,8 +541,8 @@ def course():
     <li><strong>Check.</strong> How you find out when it goes wrong.</li>
   </ol>
   <p>Tools such as n8n, Make and Zapier all follow this pattern. You can start practising today with my free guides: the <a href="/thoughts/n8n-automation-guide-bangla/">n8n automation guide</a>, <a href="/thoughts/n8n-vs-make-vs-zapier-bangladesh/">n8n vs Make vs Zapier</a> and <a href="/thoughts/facebook-page-chatbot-bangla/">how a Facebook Page chatbot works</a>.</p>
-  <h3 id="available-now">What is available now</h3>
-  <p>As of 30 December 2026, Paloan Academy lists six video lessons, and the first three are free. The ten-class roadmap is the course plan, and videos are added as they are ready. If you are joining mainly for automation, <a href="https://wa.me/8801676464807">ask me on WhatsApp</a> whether class 8 is out before you pay.</p>
+  <h3 id="available-now">Live classes and recorded videos</h3>
+  <p>The course has <strong>six recorded videos</strong> on Paloan Academy, and the first three are free. The remaining classes, including class 8 on automation, are <strong>live online classes</strong> with me. One payment of ৳499 covers both. For the next live class time, <a href="https://wa.me/8801676464807">message me on WhatsApp</a>.</p>
   <h3 id="right-course">Is this the right AI automation course for you?</h3>
   <ul>
     <li><strong>Choose it</strong> if you want to use AI well first and then automate your own work, in Bangla, for ৳499.</li>
@@ -554,7 +555,7 @@ def course():
   <p>For a company batch, I adapt the modules to your team's real tasks — customer messages, content, reporting — so people leave with workflows they use the next day.</p>
   <h2 id="enrol">Price and how to join</h2>
   <p>The course lives on <a href="https://paloan-academy.netlify.app/" target="_blank" rel="noopener">Paloan Academy</a>, my learning platform in Bangla. It costs <strong>৳499, paid once</strong> through Bangla QR (an admin confirms the payment). The <strong>first three video lessons are free</strong> for everyone, and <a href="https://paloan-academy.netlify.app/dashboard/scholarships/apply" target="_blank" rel="noopener">scholarships</a> are available for learners who need access.</p>
-  <p>The roadmap has five pillars and ten classes. The first three are <strong>AI Fundamentals</strong> (a clear mental model of what AI is), <strong>AI Power User</strong> (from asking a chatbot to getting AI to do your work, with your own AI assistant) and <strong>Research &amp; Knowledge Work</strong> (turning documents and PDFs into decisions, with your own research assistant). New videos are added as they are ready.</p>
+  <p>The roadmap has five pillars and ten classes. The first three are <strong>AI Fundamentals</strong> (a clear mental model of what AI is), <strong>AI Power User</strong> (from asking a chatbot to getting AI to do your work, with your own AI assistant) and <strong>Research &amp; Knowledge Work</strong> (turning documents and PDFs into decisions, with your own research assistant). Six videos are recorded, and the remaining classes are live online.</p>
   <p>For a team batch at your company, <a href="https://wa.me/8801676464807">message me on WhatsApp</a> or email <a href="mailto:rubel.public@gmail.com">rubel.public@gmail.com</a>.</p>
   {faq_html(faqs)}
   {AUTHOR}
@@ -562,7 +563,7 @@ def course():
 <section class="cta"><h2>Start with a free lesson</h2><p>Three lessons are free on Paloan Academy. The full course is ৳499.</p>
   <a class="btn btn-primary" href="https://paloan-academy.netlify.app/courses/ai-fundamentals/learn/pillar01-lesson01" target="_blank" rel="noopener">Watch free lesson ↗</a><a class="btn btn-ghost" href="https://wa.me/8801676464807">Team batch? WhatsApp</a></section>'''
     page(p, title='AI Automation Course in Bangladesh, in Bangla | Rapar Rubel',
-         desc='AI automation course in Bangladesh, taught in Bangla: from prompting to AI agents and n8n-style workflows. No coding, ৳499 once, first 3 lessons free.',
+         desc='AI automation course in Bangladesh, taught in Bangla: live online classes plus videos, from prompting to AI agents. No coding, ৳499 once, first 3 lessons free.',
          graph=graph, crumbs=trail, body=body, nav=EN_NAV, footer=EN_FOOT)
 
 STUDIO_KEYS = {'women': 'VlFpSnpkNFpiWFBnL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA==', 'men': 'TGFIOEZwM3JkdWNhL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA=='}
