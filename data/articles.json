@@ -1,5 +1,52 @@
 [
   {
+    "id": "notebooklm-gemini-notebook-bangla",
+    "title": "NotebookLM (Now Gemini Notebook) in Bangla: A Study and Research Guide",
+    "url": "https://rubelpublic.github.io/thoughts/notebooklm-gemini-notebook-bangla/",
+    "description": "NotebookLM is now Gemini Notebook. How to use it in Bangla to study from your own PDFs and notes, and make audio overviews in Bengali, step by step.",
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "tags": [
+      "NotebookLM Bangla",
+      "Gemini Notebook",
+      "NotebookLM Bangladesh",
+      "NotebookLM audio overview Bengali",
+      "AI for students Bangladesh",
+      "Rapar Rubel"
+    ],
+    "summary": [
+      "Google renamed NotebookLM to Gemini Notebook in July 2026. It is the same research tool, and you can now also open your notebooks inside the Gemini app.",
+      "You add your own sources (PDFs, notes, links) and it answers only from them, with citations, which makes it far safer for study than a general chatbot.",
+      "Audio Overviews, the podcast-style summaries, can be made in 80+ languages, including Bengali.",
+      "Best uses for students and teams in Bangladesh: exam notes, long reports, meeting notes and training material."
+    ],
+    "language": "en"
+  },
+  {
+    "id": "google-ai-mode-bangla-guide",
+    "title": "Google AI Mode in Bangla: How to Use AI Mode in Bangladesh (2026)",
+    "url": "https://rubelpublic.github.io/thoughts/google-ai-mode-bangla-guide/",
+    "description": "What Google AI Mode is, how to open it in Bangladesh, how to ask in Bangla or Banglish, and what it means for businesses that want to be found.",
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "tags": [
+      "Google AI Mode Bangla",
+      "AI Mode Bangladesh",
+      "Google AI search Bangla",
+      "google.com/ai",
+      "AI Overviews",
+      "AEO Bangladesh",
+      "Rapar Rubel"
+    ],
+    "summary": [
+      "AI Mode is Google Search that answers like a chat: you ask a full question, get one written answer with sources, and ask follow-ups.",
+      "It works in Bangladesh and supports Bengali. Open google.com/ai, or tap AI Mode under the search bar or in the Google app.",
+      "You can type, speak, or upload a photo and ask about it, in Bangla, Banglish or English.",
+      "For businesses, AI Mode changes how you get found: clear answers, named facts and mentions on other sites matter more than ever."
+    ],
+    "language": "en"
+  },
+  {
     "id": "claude-bangla-guide",
     "title": "Claude in Bangla: How to Use Claude and Claude Code in Bangladesh (2026)",
     "url": "https://rubelpublic.github.io/thoughts/claude-bangla-guide/",

@@ -1,8 +1,24 @@
 # Writing (Thoughts)
 
-> 30 articles by Rapar Rubel on AI for Bangladeshi businesses, content and his own products.
+> 32 articles by Rapar Rubel on AI for Bangladeshi businesses, content and his own products.
 
 Updated 2026-12-12. Machine-readable version: https://rubelpublic.github.io/api/v1/index.json
+
+## NotebookLM (Now Gemini Notebook) in Bangla: A Study and Research Guide
+
+NotebookLM is now Gemini Notebook. How to use it in Bangla to study from your own PDFs and notes, and make audio overviews in Bengali, step by step.
+
+- URL: https://rubelpublic.github.io/thoughts/notebooklm-gemini-notebook-bangla/
+- Published: 2026-12-31
+- Short answer: Google renamed NotebookLM to Gemini Notebook in July 2026. It is the same research tool, and you can now also open your notebooks inside the Gemini app. You add your own sources (PDFs, notes, links) and it answers only from them, with citations, which makes it far safer for study than a general chatbot. Audio Overviews, the podcast-style summaries, can be made in 80+ languages, including Bengali. Best uses for students and teams in Bangladesh: exam notes, long reports, meeting notes and training material.
+
+## Google AI Mode in Bangla: How to Use AI Mode in Bangladesh (2026)
+
+What Google AI Mode is, how to open it in Bangladesh, how to ask in Bangla or Banglish, and what it means for businesses that want to be found.
+
+- URL: https://rubelpublic.github.io/thoughts/google-ai-mode-bangla-guide/
+- Published: 2026-12-31
+- Short answer: AI Mode is Google Search that answers like a chat: you ask a full question, get one written answer with sources, and ask follow-ups. It works in Bangladesh and supports Bengali. Open google.com/ai, or tap AI Mode under the search bar or in the Google app. You can type, speak, or upload a photo and ask about it, in Bangla, Banglish or English. For businesses, AI Mode changes how you get found: clear answers, named facts and mentions on other sites matter more than ever.
 
 ## Claude in Bangla: How to Use Claude and Claude Code in Bangladesh (2026)
 

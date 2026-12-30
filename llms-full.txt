@@ -77,6 +77,8 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 
 
 ## Thoughts (blog)
+- [NotebookLM (Now Gemini Notebook) in Bangla: A Study and Research Guide](https://rubelpublic.github.io/thoughts/notebooklm-gemini-notebook-bangla/): NotebookLM is now Gemini Notebook. How to use it in Bangla to study from your own PDFs and notes, and make audio overviews in Bengali, step by step.
+- [Google AI Mode in Bangla: How to Use AI Mode in Bangladesh (2026)](https://rubelpublic.github.io/thoughts/google-ai-mode-bangla-guide/): What Google AI Mode is, how to open it in Bangladesh, how to ask in Bangla or Banglish, and what it means for businesses that want to be found.
 - [Claude in Bangla: How to Use Claude and Claude Code in Bangladesh (2026)](https://rubelpublic.github.io/thoughts/claude-bangla-guide/): How to use Claude AI in Bangla and Banglish, what the free and paid plans cost in Bangladesh, and how to install Claude Code to build your own apps.
 - [কর্কশ গলা ঠিক করার উপায়: ভয়েস থেকে নয়েজ, হাম আর তীক্ষ্ণ “স” সরান ফ্রি-তে](https://rubelpublic.github.io/thoughts/korkosh-harsh-voice-noise-remove-bangla/): কর্কশ বা খরখরে গলা নরম করা, ফ্যান-এসির নয়েজ ও বিদ্যুতের হাম সরানো, তীক্ষ্ণ “স” কমানো — ফ্রি অনলাইন টুল কর্কশ দিয়ে ধাপে ধাপে বাংলা গাইড।
 - [Professional Voice-Over at Home, Free: Remove Noise, Hum and Harshness in Your Browser](https://rubelpublic.github.io/thoughts/professional-voice-over-at-home-free/): Make a home voice-over sound professional for free: remove background noise and hum, soften a harsh voice, de-ess and set YouTube loudness with Korkosh.
@@ -109,6 +111,165 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 - [Banglish AI: Why I Build AI That Speaks Bangla and Banglish](https://rubelpublic.github.io/thoughts/ai-that-speaks-banglish/): Most AI tools fail Bangladeshi customers because they expect perfect English. Rapar Rubel explains why he builds AI that understands Banglish, and how.
 
 # Thoughts — full text
+
+## NotebookLM (Now Gemini Notebook) in Bangla: A Study and Research Guide
+URL: https://rubelpublic.github.io/thoughts/notebooklm-gemini-notebook-bangla/
+Published: 2026-12-31 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- Google renamed NotebookLM to Gemini Notebook in July 2026. It is the same research tool, and you can now also open your notebooks inside the Gemini app.
+- You add your own sources (PDFs, notes, links) and it answers only from them, with citations, which makes it far safer for study than a general chatbot.
+- Audio Overviews, the podcast-style summaries, can be made in 80+ languages, including Bengali.
+- Best uses for students and teams in Bangladesh: exam notes, long reports, meeting notes and training material.
+
+If you study from long PDFs, sit through long meetings or train new staff, this is the Google AI tool to learn. Google renamed NotebookLM to **Gemini Notebook** on July 16, 2026 ([Google blog](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/)), but many people still search for it as NotebookLM, so this guide uses both names.
+
+## What it does differently
+
+A normal chatbot answers from everything it has learned. Gemini Notebook answers **from the sources you give it**: your PDFs, notes, Google Docs, slides, website links or YouTube videos. Every answer shows which source and which part it came from. That makes it much safer for exams and work, because you can check each claim in seconds.
+
+## How to start
+
+1. Open **notebooklm.google** and sign in with your Google account, or open the notebooks section in the Gemini app. Your notebooks sync between the two.
+2. Create a notebook and add sources: upload your class PDFs, paste your notes, or add links.
+3. Ask questions in the chat, in Bangla or English: *"অধ্যায় ৩ এর মূল ৫টি পয়েন্ট বাংলায় বলো, সাথে কোন পাতায় আছে সেটাও।"*
+
+## Make a Bangla audio overview
+
+Audio Overviews turn your sources into a podcast-style conversation you can listen to on the bus. Google's [help page](https://support.google.com/notebooklm/answer/16212820?hl=en) says they can be made in 80+ languages, and Bengali is on the list.
+
+1. Open a notebook that has sources.
+2. In the **Studio** panel, select **Audio Overview**.
+3. Customise it: set the language to **Bengali** and say what to focus on, for example *"পরীক্ষার জন্য গুরুত্বপূর্ণ সংজ্ঞা আর উদাহরণগুলোর ওপর জোর দাও"*.
+4. Select **Generate now**.
+
+If you skip the language choice, it uses your Google Account's preferred language.
+
+## Six ways students and teams in Bangladesh can use it
+
+| Who | Sources to add | What to ask |
+| --- | --- | --- |
+| HSC or university student | Textbook chapters, class notes | A Bangla summary, 10 practice questions, an audio overview for revision |
+| Job seeker | Job circulars, company website, your CV | Likely interview questions and how your CV matches each one |
+| Small business owner | Supplier price lists, past orders | Which products sell most, what to reorder |
+| Team lead | Meeting notes, policy documents | A one-page brief for new staff |
+| Researcher | Papers and reports | Where the papers agree and disagree, with citations |
+| Teacher or trainer | Your course material | Quizzes and a study guide for your class |
+
+## Prompts that work well
+
+- *"শুধু আমার দেওয়া সোর্স থেকে উত্তর দাও। না থাকলে বলো 'সোর্সে নেই'।"*
+- *"এই তিনটা PDF এর তুলনা টেবিল বানাও: বিষয়, মূল তথ্য, পার্থক্য।"*
+- *"পরীক্ষার আগের রাতে পড়ার জন্য ১ পাতার নোট দাও।"*
+
+## Limits to know
+
+- It knows only what you add. If a topic is missing from your sources, it should say so, and you should add a source.
+- Check names, numbers and Bangla spelling in anything you will submit or print.
+- Some newer features, such as running code on your data, are for paid Google AI plans first.
+- Don't upload documents with passwords, NID numbers or private customer data.
+
+## Learn more in Bangla
+
+Gemini Notebook pairs well with the [Gemini app](/thoughts/gemini-ai-bangla-guide/), [Google AI Mode](/thoughts/google-ai-mode-bangla-guide/) and [Claude](/thoughts/claude-bangla-guide/). I teach these hands-on in Bangla in the [AI Power User course](/courses/ai-power-user/). For a related look at careers, see [AI jobs in Bangladesh](/thoughts/ai-jobs-in-bangladesh/).
+
+Quick answers:
+- Q: What happened to NotebookLM?
+  A: Google renamed NotebookLM to Gemini Notebook on July 16, 2026. It remains a standalone research tool, and notebooks can now also be created and opened inside the Gemini app.
+- Q: Does NotebookLM or Gemini Notebook work in Bangla?
+  A: You can ask questions in Bangla, and Audio Overviews can be generated in Bengali, which is on Google's list of 80+ supported languages.
+- Q: How do I make a Bangla audio overview?
+  A: Open a notebook with sources, choose Audio Overview in the Studio panel, set the output language to Bengali, and select Generate. The default language follows your Google Account's preferred language.
+- Q: Is Gemini Notebook better than ChatGPT for studying?
+  A: For studying from your own material, often yes: it answers from the sources you add and shows where each answer came from. For open-ended writing or ideas, a general chatbot is more flexible.
+- Q: Where can I learn AI tools like this in Bangla?
+  A: Rapar Rubel (Rubel Miah), an AI workflow builder in Dhaka, teaches Gemini, ChatGPT, Claude and research tools in Bangla in the AI Power User course.
+
+---
+
+## Google AI Mode in Bangla: How to Use AI Mode in Bangladesh (2026)
+URL: https://rubelpublic.github.io/thoughts/google-ai-mode-bangla-guide/
+Published: 2026-12-31 · Author: Rapar Rubel (Rubel Miah)
+
+Short answer:
+- AI Mode is Google Search that answers like a chat: you ask a full question, get one written answer with sources, and ask follow-ups.
+- It works in Bangladesh and supports Bengali. Open google.com/ai, or tap AI Mode under the search bar or in the Google app.
+- You can type, speak, or upload a photo and ask about it, in Bangla, Banglish or English.
+- For businesses, AI Mode changes how you get found: clear answers, named facts and mentions on other sites matter more than ever.
+
+Google AI Mode turns Google Search into a conversation. Instead of ten blue links, you ask a full question, get one written answer with links to its sources, and keep asking. Searches for "AI Mode" in the US went from almost nothing to about 7.5 million a month between late 2024 and October 2026 ([HackerNoon, Nov 25, 2026](https://hackernoon.com/people-now-google-their-ai-tools-what-24-months-of-us-search-data-shows)). Here is how to use it from Bangladesh, in Bangla.
+
+## Does AI Mode work in Bangladesh?
+
+Yes. Google's [AI Mode help page](https://support.google.com/websearch/answer/16011537?hl=en) lists Bangladesh among the supported countries and Bengali among the supported languages. It is part of normal Google Search, so there is nothing to install.
+
+## How to open AI Mode
+
+- **On a computer:** go to **google.com/ai**.
+- **From a normal search:** type your question on google.com, then tap **AI Mode**.
+- **On your phone:** open the Google app and tap **AI Mode** on its home screen.
+
+Signing in is not required, but signing in with search history on lets AI Mode remember context between searches.
+
+## Three ways to ask
+
+1. **Type** a full question, the way you would ask a friend: *"ঢাকায় ছোট অনলাইন কাপড়ের দোকানের জন্য ফেসবুক না ওয়েবসাইট, কোনটা আগে করা ভালো?"*
+2. **Speak:** tap the microphone and ask in Bangla.
+3. **Show a photo:** upload a picture of a product, a notice or a broken part and ask about it.
+
+Then keep going with follow-ups in the **Ask anything** bar: *"এর খরচ কত হতে পারে?"*, *"টাকায় একটা টেবিল দাও"*.
+
+## AI Mode vs a normal search vs ChatGPT
+
+| | Normal Google search | AI Mode | ChatGPT, Claude, Gemini app |
+| --- | --- | --- | --- |
+| What you get | A list of links | One written answer with source links | A conversation, mostly from the model |
+| Follow-up questions | Search again | Yes, in the same thread | Yes |
+| Live web results | Yes | Yes | Depends on the tool and the setting |
+| Best for | Finding a specific site | Research questions with several parts | Writing, planning, creating |
+
+Use AI Mode when you want an answer you can check: it shows where each part came from.
+
+## Five useful jobs for AI Mode
+
+1. **Comparing before you buy:** *"১৫ হাজার টাকার মধ্যে ছাত্রদের জন্য কোন ল্যাপটপ ভালো? তুলনা টেবিল দাও।"*
+2. **Understanding a notice or a rule:** upload the photo and ask what it means for you.
+3. **Planning a trip:** ask for a 3-day plan with costs, then refine it.
+4. **Learning a topic fast:** ask for a simple explanation, then *"আরও সহজ করে বলো"*.
+5. **Checking a claim:** ask whether something you saw on Facebook is true, then open the sources it shows.
+
+## What AI Mode means for your business
+
+When people ask AI Mode *"best AI chatbot service in Dhaka"* or *"ঢাকায় ভালো কেক শপ কোনটা"*, it writes one answer and names a few businesses. Being one of those names depends on:
+
+- **Clear answers on your own site:** a page that answers the exact questions customers ask, in the first two sentences.
+- **The same facts everywhere:** your name, phone, address and services identical on your website, Google Business Profile and Facebook page.
+- **Structured data:** schema markup that tells Google what your business is and what you offer.
+- **Mentions on other sites:** reviews, news, directories and articles that name you.
+
+This is the work I do as an [AI workflow builder in Bangladesh](/services/ai-workflow-automation-bangladesh/). If you want to learn the tools yourself, I teach them in Bangla in the [AI Power User course](/courses/ai-power-user/).
+
+## Limits to know
+
+- AI answers can still be wrong or out of date. For money, health or legal matters, open the sources and check.
+- Answers about Bangladesh are only as good as what Bangladeshi websites publish, which is another reason for businesses to write clear pages.
+- Some newer models inside AI Mode are only for paid Google AI plans.
+
+For more on Google's AI, see my [Gemini guide in Bangla](/thoughts/gemini-ai-bangla-guide/) and the [Claude guide in Bangla](/thoughts/claude-bangla-guide/).
+
+Quick answers:
+- Q: Is Google AI Mode available in Bangladesh?
+  A: Yes. Google's AI Mode help page lists Bangladesh among the supported countries and Bengali among the supported languages.
+- Q: How do I open AI Mode?
+  A: Go to google.com/ai, or type a question in Google Search and tap AI Mode, or tap AI Mode on the home screen of the Google app.
+- Q: Can I ask AI Mode in Bangla?
+  A: Yes. Bengali is a supported language. You can type in Bangla script or Banglish, or tap the microphone and speak.
+- Q: Is AI Mode free?
+  A: Yes, AI Mode is part of Google Search. Some newer models inside it are limited to paid Google AI Pro and Ultra subscribers aged 18 and over.
+- Q: How can my business show up in AI Mode answers?
+  A: Answer real customer questions clearly on your website, keep your name, address and services the same everywhere online, use structured data, and get mentioned on other trusted sites. Rapar Rubel (Rubel Miah) helps Bangladeshi businesses with this as an AI workflow builder in Dhaka.
+
+---
 
 ## Claude in Bangla: How to Use Claude and Claude Code in Bangladesh (2026)
 URL: https://rubelpublic.github.io/thoughts/claude-bangla-guide/

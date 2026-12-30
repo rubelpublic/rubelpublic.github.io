@@ -77,6 +77,8 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 
 <!-- THOUGHTS -->
 ## Thoughts (blog)
+- [NotebookLM (Now Gemini Notebook) in Bangla: A Study and Research Guide](https://rubelpublic.github.io/thoughts/notebooklm-gemini-notebook-bangla/): NotebookLM is now Gemini Notebook. How to use it in Bangla to study from your own PDFs and notes, and make audio overviews in Bengali, step by step.
+- [Google AI Mode in Bangla: How to Use AI Mode in Bangladesh (2026)](https://rubelpublic.github.io/thoughts/google-ai-mode-bangla-guide/): What Google AI Mode is, how to open it in Bangladesh, how to ask in Bangla or Banglish, and what it means for businesses that want to be found.
 - [Claude in Bangla: How to Use Claude and Claude Code in Bangladesh (2026)](https://rubelpublic.github.io/thoughts/claude-bangla-guide/): How to use Claude AI in Bangla and Banglish, what the free and paid plans cost in Bangladesh, and how to install Claude Code to build your own apps.
 - [কর্কশ গলা ঠিক করার উপায়: ভয়েস থেকে নয়েজ, হাম আর তীক্ষ্ণ “স” সরান ফ্রি-তে](https://rubelpublic.github.io/thoughts/korkosh-harsh-voice-noise-remove-bangla/): কর্কশ বা খরখরে গলা নরম করা, ফ্যান-এসির নয়েজ ও বিদ্যুতের হাম সরানো, তীক্ষ্ণ “স” কমানো — ফ্রি অনলাইন টুল কর্কশ দিয়ে ধাপে ধাপে বাংলা গাইড।
 - [Professional Voice-Over at Home, Free: Remove Noise, Hum and Harshness in Your Browser](https://rubelpublic.github.io/thoughts/professional-voice-over-at-home-free/): Make a home voice-over sound professional for free: remove background noise and hum, soften a harsh voice, de-ess and set YouTube loudness with Korkosh.
