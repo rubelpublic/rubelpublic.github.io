@@ -18,7 +18,7 @@ PERSON_ID = SITE + '/#person'
 # (path, last modified, sitemap priority). build_thoughts.py reads this list for the sitemap.
 STATIC_PAGES = [
     ('/services/ai-workflow-automation-bangladesh/', '2026-11-29', '0.9'),
-    ('/courses/ai-power-user/', '2026-12-21', '0.8'),
+    ('/courses/ai-power-user/', '2026-12-30', '0.8'),
     ('/lab/hand-particles/', '2026-11-28', '0.6'),
     ('/studio/', '2026-11-30', '0.7'),
     ('/work/blood-connect/', '2026-11-30', '0.8'),
@@ -465,7 +465,7 @@ def bangla_home():
 LLMS_BLOCK = '''
 ## Key pages
 - [AI automation and AI chatbots in Bangladesh](https://rubelpublic.github.io/services/ai-workflow-automation-bangladesh/): what Rapar Rubel automates (including Facebook Page, WhatsApp and website chatbots in Bangla, Banglish and English), real examples, how projects run, what he will not automate
-- [AI Power User — AI course in Bangla](https://rubelpublic.github.io/courses/ai-power-user/): Rapar Rubel's practical AI course taught in Bangla, 10 classes, 18–20 hours, about 70% hands-on, beginner to intermediate; ৳499 on Paloan Academy (paloan-academy.netlify.app), first three lessons free, scholarships available; also for company teams
+- [AI Power User — AI course in Bangla](https://rubelpublic.github.io/courses/ai-power-user/): Rapar Rubel's practical AI and automation course in Bangladesh, taught in Bangla, 10 classes, 18–20 hours, about 70% hands-on, beginner to intermediate; ৳499 on Paloan Academy (paloan-academy.netlify.app), first three lessons free, scholarships available; also for company teams
 - [Proyojon Shop case study](https://rubelpublic.github.io/work/proyojon-shop/): China-to-Bangladesh retail and import business and its online store
 - [CAP ON HEAD case study](https://rubelpublic.github.io/work/cap-on-head/): content, product photography and product presentation for a Bangladesh cap brand
 - [AI Creative Studio](https://rubelpublic.github.io/studio/): Rapar Rubel's free virtual clothing studios for women's and men's fashion; turn a plain product photo into a social-ready fashion shot
@@ -488,6 +488,8 @@ def course():
     ]
     faqs = [
         ('What is the best way to start learning AI?', 'Start with practical AI rather than theory: pick one real task from your work, learn to prompt for it in your own language, check the output, and then automate it. AI Power User follows exactly this path in Bangla, with every module ending in something built, tested or automated.'),
+        ('Is there an AI automation course in Bangladesh in Bangla?', 'Yes. AI Power User is taught in Bangla by Rapar Rubel (Rubel Miah) in Dhaka. Automation is class 8 of its ten-class roadmap, AI Agents & Automation, after the classes on prompting, research and content. Videos are added as they are ready, so check which classes are out before you pay.'),
+        ('Do I need to know n8n or coding before I start?', 'No. The course starts from the basics and explains the five parts of any automation: trigger, understand, decide, act and check. The same pattern works in n8n, Make and Zapier.'),
         ('Is there an AI course in Bangla for beginners?', 'Yes. AI Power User is a practical AI course taught in Bangla by Rapar Rubel (Rubel Miah) in Dhaka. It runs for 10 classes and 18–20 hours, takes learners from beginner to intermediate, and is about 70% hands-on practice.'),
         ('What will I be able to do after the course?', 'Choose the right AI model or tool for a task, write prompts that give useful results in Bangla, Banglish and English, create content with AI, automate a repeatable task as a workflow, and run your own Personal AI Operating System built in the capstone.'),
         ('Do I need coding or technical knowledge?', 'No. The course starts from the basics. Every module ends with something built, tested or automated, so you learn by doing rather than by memorizing interfaces.'),
@@ -498,7 +500,7 @@ def course():
     ]
     trail = [('Rapar Rubel', SITE + '/'), ('Courses', url), ('AI Power User', url)]
     graph = [PERSON,
-             {'@type': 'Course', '@id': url + '#course', 'name': 'AI Power User — practical AI course in Bangla', 'url': url,
+             {'@type': 'Course', '@id': url + '#course', 'name': 'AI Power User — practical AI course in Bangla', 'alternateName': 'AI Automation Course in Bangladesh (Bangla)', 'url': url,
               'description': 'A practical AI course taught in Bangla: choosing the right AI model or tool, prompting in Bangla, Banglish and English, creating content, automating workflows and building a Personal AI Operating System. 10 classes, 18–20 hours, about 70% hands-on.',
               'provider': {'@id': PERSON_ID}, 'creator': {'@id': PERSON_ID}, 'inLanguage': 'bn', 'educationalLevel': 'Beginner to intermediate',
               'timeRequired': 'PT20H', 'teaches': [m for m, _ in modules],
@@ -507,17 +509,18 @@ def course():
               'sameAs': 'https://paloan-academy.netlify.app/', 'isAccessibleForFree': False,
               'offers': {'@type': 'Offer', 'price': '499', 'priceCurrency': 'BDT', 'category': 'Paid', 'availability': 'https://schema.org/InStock', 'url': 'https://paloan-academy.netlify.app/courses/ai-fundamentals'},
               'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'Online', 'url': 'https://paloan-academy.netlify.app/courses/ai-fundamentals', 'inLanguage': 'bn', 'courseWorkload': 'PT20H'}},
-             {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': 'AI Automation Course in Bangla: AI Power User | Rapar Rubel',
+             {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': 'AI Automation Course in Bangladesh, in Bangla | Rapar Rubel',
               'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': url + '#course'}, 'dateModified': DATES[p]},
              crumbs_ld(trail), faq_ld(url, faqs)]
     mods = ''.join(f'<li><strong>{E(m)}.</strong> {E(d)}</li>' for m, d in modules)
     body = f'''<article class="post">
-  <h1>AI Power User: a Practical AI Course in Bangla</h1>
-  <p class="lede">Learn to use AI for real work — choosing the right tool, prompting in Bangla, Banglish and English, creating content and automating the tasks you repeat every week. Every module ends with something built, tested or automated.</p>
+  <h1>AI Automation Course in Bangladesh, Taught in Bangla: AI Power User</h1>
+  <p class="lede">AI Power User is a practical AI and automation course in Bangla for people in Bangladesh who do not code. You start with choosing tools and prompting in Bangla, Banglish and English, then create content, then automate the tasks you repeat every week. Every module ends with something built, tested or automated.</p>
   <section class="tldr" aria-labelledby="tldr-h"><h2 id="tldr-h">Short answer</h2><ul>
     <li><strong>10 classes, 18–20 hours</strong>, taught in Bangla by Rapar Rubel (Rubel Miah) in Dhaka.</li>
     <li><strong>About 70% hands-on</strong> practice, from beginner to intermediate.</li>
     <li>Six modules: Understand, Use, Create, Automate and Think with AI, plus a capstone.</li>
+    <li><strong>Automation is class 8</strong> of the roadmap, “AI Agents &amp; Automation”, and you apply it in class 10. <a href="#automation">See what it covers</a>.</li>
     <li><strong>৳499 once</strong> on Paloan Academy; the <strong>first three lessons are free</strong>, and scholarships are available.</li>
     <li>For individual learners and for company teams.</li></ul></section>
   <p><a class="btn btn-primary" href="https://paloan-academy.netlify.app/courses/ai-fundamentals/learn/pillar01-lesson01" target="_blank" rel="noopener">Watch a free lesson ↗</a> <a class="btn btn-ghost" href="https://paloan-academy.netlify.app/courses/ai-fundamentals" target="_blank" rel="noopener">See the 10-class roadmap ↗</a></p>
@@ -527,6 +530,24 @@ def course():
   <p>Business owners, marketers, freelancers, students and teams in Bangladesh who already use ChatGPT a little and want to use AI properly in their daily work. No coding needed.</p>
   <h2 id="syllabus">What you will learn</h2>
   <ol>{mods}</ol>
+  <h2 id="automation">What the AI automation part covers</h2>
+  <p>Class 8, <strong>AI Agents &amp; Automation</strong>, builds the foundation for making workflows and agents for repeated work. The tools change, so the course teaches the five parts every automation has:</p>
+  <ol>
+    <li><strong>Trigger.</strong> What starts the work: a new message, a form, an order or a time of day.</li>
+    <li><strong>Understand.</strong> What the AI has to read, such as a Banglish message asking for a price.</li>
+    <li><strong>Decide.</strong> What the AI may choose alone, and what a person must approve.</li>
+    <li><strong>Act.</strong> The result: a reply, a new row in a sheet, a task or an alert.</li>
+    <li><strong>Check.</strong> How you find out when it goes wrong.</li>
+  </ol>
+  <p>Tools such as n8n, Make and Zapier all follow this pattern. You can start practising today with my free guides: the <a href="/thoughts/n8n-automation-guide-bangla/">n8n automation guide</a>, <a href="/thoughts/n8n-vs-make-vs-zapier-bangladesh/">n8n vs Make vs Zapier</a> and <a href="/thoughts/facebook-page-chatbot-bangla/">how a Facebook Page chatbot works</a>.</p>
+  <h3 id="available-now">What is available now</h3>
+  <p>As of 30 December 2026, Paloan Academy lists six video lessons, and the first three are free. The ten-class roadmap is the course plan, and videos are added as they are ready. If you are joining mainly for automation, <a href="https://wa.me/8801676464807">ask me on WhatsApp</a> whether class 8 is out before you pay.</p>
+  <h3 id="right-course">Is this the right AI automation course for you?</h3>
+  <ul>
+    <li><strong>Choose it</strong> if you want to use AI well first and then automate your own work, in Bangla, for ৳499.</li>
+    <li><strong>Choose a longer n8n course</strong> if you only want n8n, or want to become a full-time automation developer with APIs, servers and many client projects.</li>
+    <li><strong>Not sure?</strong> Compare the options in <a href="/thoughts/ai-course-in-bangladesh/">AI Course in Bangladesh: how to choose</a>.</li>
+  </ul>
   <h2 id="how-its-taught">How it is taught</h2>
   <p>The focus is on choosing the right model or tool, designing repeatable workflows and producing useful work — not memorizing buttons that change every month. Examples come from real Bangladeshi businesses: Facebook Page inboxes full of Banglish, product content, property enquiries and online shops. I use the same methods in my own ventures and client work; see <a href="/services/ai-workflow-automation-bangladesh/">AI automation</a> and <a href="/thoughts/n8n-vs-make-vs-zapier-bangladesh/">n8n vs Make vs Zapier</a>.</p>
   <h2 id="teams">Training for teams</h2>
@@ -540,8 +561,8 @@ def course():
 </article>
 <section class="cta"><h2>Start with a free lesson</h2><p>Three lessons are free on Paloan Academy. The full course is ৳499.</p>
   <a class="btn btn-primary" href="https://paloan-academy.netlify.app/courses/ai-fundamentals/learn/pillar01-lesson01" target="_blank" rel="noopener">Watch free lesson ↗</a><a class="btn btn-ghost" href="https://wa.me/8801676464807">Team batch? WhatsApp</a></section>'''
-    page(p, title='AI Automation Course in Bangla: AI Power User | Rapar Rubel',
-         desc='Practical AI course in Bangla by Rapar Rubel: 10 classes, 70% hands-on, ৳499 on Paloan Academy, first 3 lessons free. Prompting to automation.',
+    page(p, title='AI Automation Course in Bangladesh, in Bangla | Rapar Rubel',
+         desc='AI automation course in Bangladesh, taught in Bangla: from prompting to AI agents and n8n-style workflows. No coding, ৳499 once, first 3 lessons free.',
          graph=graph, crumbs=trail, body=body, nav=EN_NAV, footer=EN_FOOT)
 
 STUDIO_KEYS = {'women': 'VlFpSnpkNFpiWFBnL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA==', 'men': 'TGFIOEZwM3JkdWNhL2VsZ29vZy5pbmltZWcuZXJhaHMvLzpzcHR0aA=='}

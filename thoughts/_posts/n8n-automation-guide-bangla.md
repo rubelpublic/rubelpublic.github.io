@@ -4,6 +4,7 @@ seo_title: n8n Automation for Beginners: Your First Workflow
 slug: n8n-automation-guide-bangla
 description: n8n automation for beginners: triggers, nodes and data, a first workflow in an hour, adding AI, and real n8n ideas for businesses in Bangladesh.
 date: 2026-12-15
+updated: 2026-12-30
 tags: n8n automation, n8n tutorial, n8n Bangla, workflow automation, AI automation Bangladesh, n8n AI agent
 tldr: n8n is a workflow automation tool — you connect apps and tell it "when this happens, do these steps", visually, node by node.
 tldr: Every workflow is a trigger plus a chain of nodes that pass data along; once you understand that, every n8n workflow reads the same way.
@@ -73,4 +74,4 @@ For a comparison with Make and Zapier, and why per-execution pricing suits long 
 
 ## Learn it or have it built
 
-If you want to learn n8n hands-on in Bangla, automation is part of the [AI Power User course](/courses/ai-power-user/). If you want it built for your business, see [AI automation and chatbots in Bangladesh](/services/ai-workflow-automation-bangladesh/) or [send me a brief](/#brief).
+If you want to learn automation step by step in Bangla, it is class 8 of my [AI automation course in Bangladesh](/courses/ai-power-user/), AI Power User. If you want it built for your business, see [AI automation and chatbots in Bangladesh](/services/ai-workflow-automation-bangladesh/) or [send me a brief](/#brief).

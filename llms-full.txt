@@ -66,7 +66,7 @@ Full text of the profile and every blog post: https://rubelpublic.github.io/llms
 <!-- PAGES -->
 ## Key pages
 - [AI automation and AI chatbots in Bangladesh](https://rubelpublic.github.io/services/ai-workflow-automation-bangladesh/): what Rapar Rubel automates (including Facebook Page, WhatsApp and website chatbots in Bangla, Banglish and English), real examples, how projects run, what he will not automate
-- [AI Power User — AI course in Bangla](https://rubelpublic.github.io/courses/ai-power-user/): Rapar Rubel's practical AI course taught in Bangla, 10 classes, 18–20 hours, about 70% hands-on, beginner to intermediate; ৳499 on Paloan Academy (paloan-academy.netlify.app), first three lessons free, scholarships available; also for company teams
+- [AI Power User — AI course in Bangla](https://rubelpublic.github.io/courses/ai-power-user/): Rapar Rubel's practical AI and automation course in Bangladesh, taught in Bangla, 10 classes, 18–20 hours, about 70% hands-on, beginner to intermediate; ৳499 on Paloan Academy (paloan-academy.netlify.app), first three lessons free, scholarships available; also for company teams
 - [Proyojon Shop case study](https://rubelpublic.github.io/work/proyojon-shop/): China-to-Bangladesh retail and import business and its online store
 - [CAP ON HEAD case study](https://rubelpublic.github.io/work/cap-on-head/): content, product photography and product presentation for a Bangladesh cap brand
 - [AI Creative Studio](https://rubelpublic.github.io/studio/): Rapar Rubel's free virtual clothing studios for women's and men's fashion; turn a plain product photo into a social-ready fashion shot
@@ -740,7 +740,7 @@ For a comparison with Make and Zapier, and why per-execution pricing suits long 
 
 ## Learn it or have it built
 
-If you want to learn n8n hands-on in Bangla, automation is part of the [AI Power User course](/courses/ai-power-user/). If you want it built for your business, see [AI automation and chatbots in Bangladesh](/services/ai-workflow-automation-bangladesh/) or [send me a brief](/#brief).
+If you want to learn automation step by step in Bangla, it is class 8 of my [AI automation course in Bangladesh](/courses/ai-power-user/), AI Power User. If you want it built for your business, see [AI automation and chatbots in Bangladesh](/services/ai-workflow-automation-bangladesh/) or [send me a brief](/#brief).
 
 Quick answers:
 - Q: What is n8n automation?
@@ -1178,7 +1178,7 @@ Whichever course you choose, use the checklist above — and choose the one that
 
 ## Free AI tools to practise with
 
-Whichever course you choose, practise on free tools between classes: [Best Free AI Tools in 2026](../best-free-ai-tools-bangla/). For an AI automation course in Bangla with hands-on workflow building, see [AI Power User](/courses/ai-power-user/).
+Whichever course you choose, practise on free tools between classes: [Best Free AI Tools in 2026](../best-free-ai-tools-bangla/). If automation is your goal, see what my [AI automation course in Bangladesh](/courses/ai-power-user/#automation) covers and which lessons are out.
 
 Quick answers:
 - Q: Which AI course is best in Bangladesh for beginners?
@@ -1514,7 +1514,7 @@ Many businesses end up with **Make or Zapier for small office tasks and n8n for 
 
 The hard part is not choosing the tool; it is designing the workflow — what triggers it, what the AI should understand, what it may decide alone and when a person takes over. I explain those five parts in [What Does an AI Workflow Builder Actually Do?](../what-an-ai-workflow-builder-does/), and what a full chatbot costs in [AI Chatbot Cost in Bangladesh](../ai-chatbot-cost-in-bangladesh/).
 
-If you want your team to learn this hands-on, the [AI Power User course](/courses/ai-power-user/) covers automation in Bangla. If you want it built, [send me a brief](/#brief).
+If you want your team to learn this, my [AI automation course in Bangla](/courses/ai-power-user/), AI Power User, includes a class on AI agents and automation. If you want it built, [send me a brief](/#brief).
 
 Quick answers:
 - Q: Which is cheapest for a Bangladeshi small business, n8n, Make or Zapier?

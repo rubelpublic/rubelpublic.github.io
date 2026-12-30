@@ -2,7 +2,7 @@
 title: AI Course in Bangladesh: How to Choose One That Actually Teaches You to Use AI
 seo_title: AI Course in Bangladesh: Free and Paid Options (2026)
 slug: ai-course-in-bangladesh
-updated: 2026-12-21
+updated: 2026-12-30
 description: How to choose an AI course in Bangladesh in 2026: the three kinds of AI course, what a practical course should cover, red flags and prices.
 date: 2026-12-15
 tags: AI course in Bangladesh, AI course Bangla, learn AI in Bangla, ChatGPT course Bangla, AI automation course Bangla, prompt engineering course Bangla, free AI course in Bangladesh, AI automation course in Bangladesh, best AI course in Bangladesh
@@ -59,4 +59,4 @@ Whichever course you choose, use the checklist above — and choose the one that
 
 ## Free AI tools to practise with
 
-Whichever course you choose, practise on free tools between classes: [Best Free AI Tools in 2026](../best-free-ai-tools-bangla/). For an AI automation course in Bangla with hands-on workflow building, see [AI Power User](/courses/ai-power-user/).
+Whichever course you choose, practise on free tools between classes: [Best Free AI Tools in 2026](../best-free-ai-tools-bangla/). If automation is your goal, see what my [AI automation course in Bangladesh](/courses/ai-power-user/#automation) covers and which lessons are out.
