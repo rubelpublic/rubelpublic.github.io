@@ -495,7 +495,7 @@ def course():
         ('Do I need coding or technical knowledge?', 'No. The course starts from the basics. Every module ends with something built, tested or automated, so you learn by doing rather than by memorizing interfaces.'),
         ('Is the course available for company teams?', 'Yes. AI Power User is designed for individual learners and for teams in Bangladesh. For a team batch or training at your office, contact Rapar Rubel to plan the schedule and focus areas.'),
         ('How much does the AI Power User course cost?', 'The course costs ৳499, paid once. You pay through Bangla QR on Paloan Academy and the payment is confirmed by an admin. Scholarships are available for learners who need access.'),
-        ('Are the classes live or recorded?', 'Both. Six video lessons are recorded on Paloan Academy, and the remaining classes, including AI Agents & Automation, are taught live online by Rapar Rubel. One payment of ৳499 covers both.'),
+        ('Are the classes live or recorded?', 'Both. Six video lessons are recorded on Paloan Academy, and the remaining classes, including AI Agents & Automation, are taught live online by Rapar Rubel. One payment of ৳499 covers both. Ask on WhatsApp for the live class dates.'),
         ('Can I try the course for free?', 'Yes. The first three video lessons are free for everyone on Paloan Academy (paloan-academy.netlify.app), so you can see the teaching style before you pay.'),
         ('Where do I join the course?', 'Join on Paloan Academy, Rapar Rubel\'s Bangla learning platform: paloan-academy.netlify.app. You get six recorded videos, and the remaining classes are live online. For a team batch, message him on WhatsApp at +880 1676-464807.'),
     ]
@@ -542,7 +542,7 @@ def course():
   </ol>
   <p>Tools such as n8n, Make and Zapier all follow this pattern. You can start practising today with my free guides: the <a href="/thoughts/n8n-automation-guide-bangla/">n8n automation guide</a>, <a href="/thoughts/n8n-vs-make-vs-zapier-bangladesh/">n8n vs Make vs Zapier</a> and <a href="/thoughts/facebook-page-chatbot-bangla/">how a Facebook Page chatbot works</a>.</p>
   <h3 id="available-now">Live classes and recorded videos</h3>
-  <p>The course has <strong>six recorded videos</strong> on Paloan Academy, and the first three are free. The remaining classes, including class 8 on automation, are <strong>live online classes</strong> with me. One payment of ৳499 covers both. For the next live class time, <a href="https://wa.me/8801676464807">message me on WhatsApp</a>.</p>
+  <p>The course has <strong>six recorded videos</strong> on Paloan Academy, and the first three are free. The remaining classes, including class 8 on automation, are <strong>live online classes</strong> with me. One payment of ৳499 covers both. The next live class date is not fixed yet. <a href="https://wa.me/8801676464807">Message me on WhatsApp</a> and I will tell you when it is set. You can start with the recorded videos now.</p>
   <h3 id="right-course">Is this the right AI automation course for you?</h3>
   <ul>
     <li><strong>Choose it</strong> if you want to use AI well first and then automate your own work, in Bangla, for ৳499.</li>
