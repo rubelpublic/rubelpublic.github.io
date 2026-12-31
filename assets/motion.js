@@ -185,6 +185,22 @@
     const f = sec(stops[0]).getBoundingClientRect(), l = sec(stops[stops.length - 1]).getBoundingClientRect();
     range = [f.top + scrollY - H * 1.3, l.top + scrollY + l.height + H * 0.8];
   }
+  // the badge never sits on words: it looks at its own spot (and a little ahead, the way the page is moving); if something readable is there it shrinks away on the spot, the header badge takes over, and it grows back once the spot is clear
+  // only what is on screen is looked at (an observer keeps that list), so the check costs next to nothing while scrolling
+  let duck = false, lookT = 0, clearT = 0, lookY = 0; const words = new Set(), SOLID = '.rc,img,video,button,a,input,select,textarea';
+  if (flyOn) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? words.add(e.target) : words.delete(e.target)), { rootMargin: '90px 0px' }), all = new Set(), tw = document.createTreeWalker($('main'), 4);
+    for (let n; (n = tw.nextNode());) { const el = n.parentElement; if (n.data.trim() && !el.closest('.brands,.vo-stage,[aria-hidden="true"],script,style,#shipped,#opening')) all.add(el.closest(SOLID) || el.closest('h1,h2,h3,h4,p,li,summary,label') || el); }
+    $$('.rc,main img,main video').forEach(el => { if (!el.closest('.brands,.vo-stage,[aria-hidden="true"],#shipped,#opening,.tk-cloud')) all.add(el.closest('.rc') || el); });
+    all.forEach(el => io.observe(el));
+  }
+  function busy(x, y, r) {
+    const dir = Math.sign(scrollY - lookY) || 1; lookY = scrollY; const L = x - r - 6, Rr = x + r + 6, top = y - r - (dir < 0 ? 80 : 6), bot = y + r + (dir > 0 ? 80 : 6), hit = b => b.width > 0 && b.right > L && b.left < Rr && b.bottom > top && b.top < bot;
+    for (const el of words) { if (el.style.visibility === 'hidden') continue; const b = el.getBoundingClientRect(); if (!hit(b)) continue;
+      if (el.matches(SOLID)) { if (b.width < W * 0.7) return true; continue; }
+      const g = document.createRange(); g.selectNodeContents(el); for (const q of g.getClientRects()) if (hit(q)) return true; }
+    return false;
+  }
   function journey() {
     if (calm || scrollY < range[0] || scrollY > range[1]) { dock(); return false; }
     // layout reads first (a handful of 1px markers), then only transform writes
@@ -199,9 +215,7 @@
     const ease = x => 0.5 - 0.5 * Math.cos(Math.PI * x); // sine in-out: no snap at either end
     const e = (seg === 0 || seg === n) ? ease(t) : ease(clamp((t - 0.2) / 0.6));
     if (e < 0.004 && seg === 0) { dock(); return false; }
-    const now = performance.now(), idle = lastScrollT > 0 && now - lastScrollT > IDLE;
-    if (S.parked && idle) return false;
-    if (!wasUndocked) { wasUndocked = true; home.style.opacity = 0; fly.style.opacity = 1; }
+    const now = performance.now(), still = lastScrollT > 0 && now - lastScrollT > IDLE;
     const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1;
     // one gentle arc (no zig-zag), bending toward the middle of the screen; keep the badge on screen
     let nx = -dy / len, ny = dx / len; const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
@@ -210,6 +224,10 @@
     let size = lerp(A.s, B.s, e) * (1 + 0.05 * Math.sin(e * Math.PI));
     const half = size * 0.62 + 8;
     const x = clamp(lerp(A.x, B.x, e) + nx * arc, half, W - half), y = clamp(lerp(A.y, B.y, e) + ny * arc, half + (lite ? 44 : 56), H - half - (W > 760 ? 200 : 170)); // rides along on screen, above the Paloan button
+    if (!still && now - lookT > 90) { lookT = now; if (busy(x, y, size * 0.5)) { duck = true; clearT = now; } else if (duck && now - clearT > (lite ? 600 : 380)) duck = false; }
+    const idle = still || duck;
+    if (idle && (S.parked || !S.on)) { if (!S.on && !S.parked) { S.parked = true; S.parkRz = 0; } return false; }
+    if (!wasUndocked) { wasUndocked = true; home.style.opacity = 0; fly.style.opacity = 1; }
     // a real wheel: rotation = distance rolled / radius, carried over from stop to stop (it never unwinds)
     const R = 58, legs = [head, ...pts, head];
     let rolled = 0; for (let i = 0; i < seg; i++) { const p0 = legs[i], p1 = legs[i + 1]; rolled += Math.hypot(p1.x - p0.x, p1.y - p0.y) * (p1.x >= p0.x ? 1 : -1); }
@@ -217,22 +235,24 @@
     const rz = rolled / R * 57.2958, rx = 0, ry = Math.sin(e * Math.PI) * 10 * (dx >= 0 ? 1 : -1); // slight lean into the roll
     // ease toward the target (frame-rate independent); the first frame after undocking snaps
     const dt = Math.min(64, now - (S.t || now)); S.t = now;
-    let T = { x, y, size, rz, rx, ry }, tau = 30;
+    let T = { x, y, size, rz, rx, ry }, tau = lite ? 45 : 60;
     if (!S.on) {
-      if (S.parked) { // leaving the header again: start at the badge and roll out to where the reader is
+      if (S.parked && !S.ducked && !lite) { // leaving the header again: start at the badge and roll out to where the reader is
         const d = Math.hypot(T.x - head.x, T.y - head.y);
         S.off = S.parkRz - T.rz + d / R * 57.2958 * (T.x >= head.x ? 1 : -1);
         Object.assign(S, { x: head.x, y: head.y, size: head.s, rz: S.parkRz, rx: 0, ry: 0 });
         S.outUntil = now + 900; // roll out a little slower than it rides
-      } else { Object.assign(S, T); S.off = 0; S.rz = T.rz; }
-      S.on = true; S.parked = false; S.idleRz = null;
+      } else { const grow = S.parked; Object.assign(S, T); S.off = 0; S.rz = T.rz; if (grow) S.size = 0; }
+      S.on = true; S.parked = false; S.ducked = false; S.idleRz = null;
     }
-    if (idle) { // scrolling stopped: roll back home and land upright
+    if (duck) { T.rz += S.off; T.size = 0; tau = 55; }
+    else if (idle) { // scrolling stopped: roll back home and land upright
       if (S.idleRz == null) { const d = Math.hypot(head.x - S.x, head.y - S.y); S.idleRz = Math.round((S.rz + d / R * 57.2958 * (head.x >= S.x ? 1 : -1)) / 360) * 360; }
       T = { x: head.x, y: head.y, size: head.s, rz: S.idleRz, rx: 0, ry: 0 }; tau = 95;
-    } else { S.idleRz = null; T.rz += S.off; if (now < (S.outUntil || 0)) tau = 75; }
+    } else { S.idleRz = null; T.rz += S.off; if (now < (S.outUntil || 0)) tau = 95; }
     { const a = 1 - Math.exp(-dt / tau); for (const key in T) S[key] += (T[key] - S[key]) * a; }
-    if (idle && Math.abs(S.x - head.x) + Math.abs(S.y - head.y) < 1.5 && Math.abs(S.rz - S.idleRz) < 2) { // home: hand back to the real header badge
+    if (duck && S.size < 6) { dock(); S.parked = true; S.ducked = true; S.parkRz = 0; return false; }
+    if (idle && !duck && Math.abs(S.x - head.x) + Math.abs(S.y - head.y) < 1.5 && Math.abs(S.rz - S.idleRz) < 2) { // home: hand back to the real header badge
       const prz = S.idleRz; dock(); S.parked = true; S.parkRz = prz; return false; }
     const settling = Math.abs(T.x - S.x) + Math.abs(T.y - S.y) + Math.abs(T.size - S.size) + (Math.abs(T.rz - S.rz) + Math.abs(T.ry - S.ry)) * 0.2 > 0.4;
     const k = S.size / big;
