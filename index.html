@@ -337,7 +337,7 @@
      "name": "Where can I download Rapar Rubel's CV?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Use the Download CV button on this page to get a one-page PDF resume of Rubel Miah (Rapar Rubel), or open the online version at rubelpublic.github.io/cv/."
+      "text": "Use the Download CV button on this page to get the PDF resume of Rubel Miah (Rapar Rubel), or open the online version at rubelpublic.github.io/cv/."
      }
     },
     {
@@ -758,7 +758,7 @@ html{scroll-padding-top:84px}
 .sh-btn:hover{border-color:var(--marigold);color:var(--marigold)}
 .sh-btn:focus-visible{outline:2px solid var(--marigold);outline-offset:3px}
 /* selected work */
-.selected-work{padding:clamp(64px,9vh,110px) var(--gut);max-width:1320px;margin-inline:auto;display:grid;gap:28px}
+.pj-head{padding-bottom:clamp(24px,4vh,48px)}.selected-work{padding:clamp(64px,9vh,110px) var(--gut);max-width:1320px;margin-inline:auto;display:grid;gap:28px}
 .sw-head{display:grid;gap:10px;max-width:760px}
 .sw-head .mono{margin:0;color:var(--marigold)}
 .sw-head h2{margin:0;font-family:var(--display);font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.035em}
@@ -785,13 +785,12 @@ html{scroll-padding-top:84px}
 
 /* logo journey: invisible 1px markers where the travelling badge rests */
 .rr-stop{position:absolute;width:1px;height:1px;pointer-events:none}
-#services,#approach,#paloan{position:relative}
+#services,#approach{position:relative}
 .brands .rr-stop{left:50%;top:50%}
 #portrait .rr-stop{left:9%;top:20%;z-index:5}
 #manifesto .rr-stop{right:9%;top:52%}
 #services .rr-stop{right:11%;top:clamp(150px,22vh,230px)}
 #approach .rr-stop{right:11%;top:clamp(150px,20vh,220px)}
-#paloan .rr-stop{right:9%;top:clamp(40px,8vh,80px)}
 #projects,#music,#thoughts,#faq,#contact{position:relative}
 #projects .rr-stop,#thoughts .rr-stop{right:9%;top:clamp(70px,10vh,120px)}
 #course .rr-stop{right:8%;top:16%;z-index:5}
@@ -915,6 +914,8 @@ html{scroll-padding-top:84px}
 .vo.live .vo-dot{background:#E5484D;animation:vo-ping 1.4s ease-out infinite}
 @keyframes vo-ping{0%{box-shadow:0 0 0 0 rgba(229,72,77,.6)}100%{box-shadow:0 0 0 10px rgba(229,72,77,0)}}
 .vo h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.2vw,72px);line-height:.98;letter-spacing:-.02em;margin:0 0 18px}
+.vo h2{background:linear-gradient(100deg,var(--paper) 30%,#9C8CFF 60%,var(--marigold));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(48px,7vw,104px)}
+.vo h2.mw-ready{background:none}.vo h2 .mw-i{background:linear-gradient(100deg,var(--paper) 30%,#9C8CFF 60%,var(--marigold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .vo h2 em{font-style:normal;color:var(--marigold);display:inline-block}
 .vo-copy>p{max-width:56ch;color:color-mix(in srgb,var(--paper) 82%,transparent)}
 .vo-ctl{display:flex;align-items:center;gap:16px;margin-top:22px}
@@ -927,15 +928,16 @@ html{scroll-padding-top:84px}
 .vo-stage{position:relative;margin:0;aspect-ratio:1;width:min(100%,520px);justify-self:center;display:grid;place-items:center}
 .vo-cv{position:absolute;inset:0;width:100%;height:100%}
 .vo-stage .rr-stop{left:50%;top:50%}
-.vo-badge{position:relative;width:clamp(110px,10vw,160px);height:auto;aspect-ratio:1;transform:scale(var(--vs,1));transition:transform .08s linear;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
-.vo-state{position:absolute;left:0;right:0;top:calc(50% + clamp(110px,10vw,160px)/2 + 18%);text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0}
+.vo{--chip:color-mix(in srgb,#9C8CFF 45%,transparent)}
+.vo .pa-orb{width:44%;transform:scale(var(--vs,1));cursor:pointer}.vo.live .pa-orb i{animation-duration:2.2s}.vo.live .pa-orb i:nth-child(2){animation-duration:1.6s}
+.vo-state{position:absolute;left:0;right:0;top:3%;text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0}
 .vo-sub{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:min(118%,560px);text-align:center;pointer-events:none}
 .vo-line{display:inline;padding:.18em .5em;line-height:1.75;font:500 clamp(14px,1.25vw,17px)/1.75 var(--body);color:#F4EBDC;background:rgba(0,0,0,.72);-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px;transition:opacity .25s}
 .vo-line.you{color:#BFD3D0;font-style:italic}
 .vo-line:empty{display:none}
 @media (max-width:900px){.vo{grid-template-columns:1fr}.vo-stage{width:min(100%,400px);order:-1}}
-@media (max-width:760px){.vo-badge{width:64px}.vo-state{top:calc(50% + 32px + 16%)}.vo-sub{width:100%;bottom:-8px}.vo-ctl{flex-wrap:wrap}}
-@media (prefers-reduced-motion:reduce){.vo.live .vo-dot{animation:none}.vo-badge{transition:none}}
+@media (max-width:760px){.vo-sub{width:100%;bottom:-8px}.vo-ctl{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.vo.live .vo-dot{animation:none}}
 /* ---------- Lab: hand-controlled particles ---------- */
 .hand-lab .hl-lede{margin:0;color:var(--muted);max-width:64ch;font-size:clamp(16px,1.3vw,19px)}
 .hl-stage{position:relative;height:min(68vh,600px);min-height:360px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#05080a;isolation:isolate}
@@ -1209,7 +1211,7 @@ html{scroll-behavior:smooth}
 .art{position:relative;min-width:0;height:min(62vh,520px);display:grid;place-items:center}
 
 /* Panel: Shop */
-.p-shop{--bg:#1B2A6B;--fg:#F4F1FF;--ac:#FFD23F;--ghost:rgba(255,210,63,.18);--chip:rgba(255,210,63,.45)}
+.p-myook{--bg:#1B2A6B;--fg:#F4F1FF;--ac:#FFD23F;--ghost:rgba(255,210,63,.18);--chip:rgba(255,210,63,.45)}
 .ptag{position:absolute;left:var(--x);top:var(--y);padding:12px 18px 12px 30px;background:#FFD23F;color:#1B2A6B;font-family:var(--display);font-weight:800;font-size:clamp(18px,2vw,28px);
   clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);transform:translateY(calc(var(--lp) * var(--d) * 1px)) rotate(var(--r));box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .ptag::before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#1B2A6B}
@@ -1225,16 +1227,17 @@ html{scroll-behavior:smooth}
 .swatches{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;gap:10px}
 .swatches i{width:44px;height:64px;border-radius:22px 22px 4px 4px;background:var(--c);transform:translateY(calc((1 - var(--vis)) * var(--k) * 1px))}
 
-/* Panel: Vromon */
-.p-vromon{--bg:#0F3B2C;--fg:#E8F0E4;--ac:#A6D98A;--ghost:rgba(166,217,138,.16);--chip:rgba(166,217,138,.4)}
-.route{width:100%;height:100%;overflow:visible}
-.route .trail{fill:none;stroke:#A6D98A;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--vis));stroke-linecap:round}
-.route .ghosttrail{fill:none;stroke:rgba(166,217,138,.18);stroke-width:1.5;stroke-dasharray:.01 .012}
-.route .contour{fill:none;stroke:rgba(232,240,228,.08);stroke-width:1}
-.route circle{fill:#0F3B2C;stroke:#A6D98A;stroke-width:2}
+/* Panel: 3D City */
+.p-city{--bg:#0E2238;--fg:#EAF4FB;--ac:#7FD3F7;--ghost:rgba(127,211,247,.14);--chip:rgba(127,211,247,.42)}
+.city{width:min(62%,250px);aspect-ratio:1;display:grid;grid-template-columns:repeat(4,1fr);gap:9%;transform-style:preserve-3d;transform:translateY(16%) rotateX(56deg) rotateZ(calc(45deg + var(--lp) * 40deg));padding:6%;background:linear-gradient(rgba(127,211,247,.12),rgba(127,211,247,.12));box-shadow:0 0 0 1px rgba(127,211,247,.35)}
+.city i{--z:calc(var(--h) * var(--vis) * 1px);position:relative;transform-style:preserve-3d;transform:translateZ(var(--z));background:#BFE9FB}
+.city i:nth-child(3n){background:#FFD23F}.city i:nth-child(3n)::before{background:#C99A17}.city i:nth-child(3n)::after{background:#8F6C0C}
+.city i::before,.city i::after{content:"";position:absolute;backface-visibility:hidden}
+.city i::before{left:0;top:100%;width:100%;height:var(--z);transform-origin:50% 0;transform:rotateX(-90deg);background:#5FA9CC}
+.city i::after{left:100%;top:0;height:100%;width:var(--z);transform-origin:0 50%;transform:rotateY(90deg);background:#2F6E90}
 
-/* Panel: Abashon */
-.p-abashon{--bg:#1F2B36;--fg:#EEF1F4;--ac:#D9B26F;--ghost:rgba(217,178,111,.15);--chip:rgba(217,178,111,.45)}
+/* Panel: Green Vista */
+.p-vista{--bg:#1F2B36;--fg:#EEF1F4;--ac:#D9B26F;--ghost:rgba(217,178,111,.15);--chip:rgba(217,178,111,.45)}
 .plots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:min(100%,440px);aspect-ratio:6/4.4}
 .plots i{border:1px solid rgba(217,178,111,.35);border-radius:3px;transition:background .5s ease, transform .5s ease}
 .plots i.on{background:rgba(217,178,111,.85);transform:scale(.94)}
@@ -1242,7 +1245,7 @@ html{scroll-behavior:smooth}
 .compass{position:absolute;right:4%;top:4%;color:#D9B26F;text-align:center;line-height:1.2}
 
 /* Panel: Mimai */
-.p-mimai{--bg:#17122B;--fg:#EEEAFB;--ac:#B9A6FF;--ghost:rgba(185,166,255,.15);--chip:rgba(185,166,255,.45)}
+.p-story{--bg:#17122B;--fg:#EEEAFB;--ac:#B9A6FF;--ghost:rgba(185,166,255,.15);--chip:rgba(185,166,255,.45)}
 .win{width:min(100%,460px);border:1px solid rgba(185,166,255,.35);border-radius:12px;background:rgba(255,255,255,.03);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)}
 .win .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid rgba(185,166,255,.2);color:#B9A6FF;font-family:var(--mono);font-size:12px}
 .win .bar b{width:9px;height:9px;border-radius:50%;background:rgba(185,166,255,.35)}
@@ -1368,11 +1371,6 @@ html{scroll-behavior:smooth}
 .project-card h3{margin:0;font-family:var(--display);font-size:clamp(22px,2.2vw,30px);line-height:1.1}
 .project-card p{margin:0;color:var(--muted)}
 
-.pfilter{display:flex;flex-wrap:wrap;gap:8px}
-.pfilter button{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--body);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--paper);cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
-.pfilter button:hover{border-color:var(--marigold);transform:translateY(-1px)}
-.pfilter button[aria-pressed="true"]{background:var(--marigold);border-color:var(--marigold);color:var(--on-accent)}
-.pfilter .ct{font-family:var(--mono);font-size:11px;opacity:.7}
 .project-card{transition:opacity .35s,transform .35s,filter .35s}
 .project-card.dim{opacity:.18;filter:grayscale(1);transform:scale(.98)}
 .project-card.dim:hover{opacity:.5}
@@ -1519,14 +1517,6 @@ img,svg,video{max-width:100%}
 @media (max-width:520px){.mind-grid{grid-template-columns:1fr}.cell{min-height:0}.tabs{width:100%}.tabs button{flex:1;padding:8px 6px;font-size:12px}}
 
 /* ---------- Paloan ---------- */
-.paloan-sec{padding:clamp(60px,10vh,120px) var(--gut);max-width:1320px;margin-inline:auto}
-.paloan{display:grid;grid-template-columns:minmax(180px,.7fr) 1.3fr;gap:clamp(24px,5vw,72px);align-items:center;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,56px);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,#7C6CF0 16%,transparent),transparent 55%),var(--ink-2);overflow:hidden}
-.pa-copy{display:grid;gap:14px;justify-items:start}
-.pa-copy>.mono{margin:0;color:var(--marigold)}
-.pa-copy h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(48px,7vw,104px);line-height:.9;letter-spacing:-.045em;background:linear-gradient(100deg,var(--paper) 30%,#9C8CFF 60%,var(--marigold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.pa-copy p{margin:0;max-width:56ch}
-.pa-copy .chips li{border:1px solid color-mix(in srgb,#9C8CFF 40%,transparent)}
-.pa-note{color:var(--muted);font-size:14px}
 .pa-orb{position:relative;width:min(100%,260px);aspect-ratio:1;justify-self:center;display:grid;place-items:center}
 .pa-orb i{position:absolute;inset:0;border-radius:50%;border:1.5px solid transparent;border-top-color:var(--marigold);border-right-color:#9C8CFF;animation:spin 6s linear infinite}
 .pa-orb i:nth-child(2){inset:14%;animation-duration:4.2s;animation-direction:reverse;border-top-color:#9C8CFF;border-right-color:var(--marigold)}
@@ -1535,7 +1525,6 @@ img,svg,video{max-width:100%}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes breathe{50%{transform:scale(1.06)}}
 .still .pa-orb i,.still .pa-orb b,.still .pa-mini{animation:none}
-@media (max-width:760px){.paloan{grid-template-columns:1fr}.pa-orb{width:160px}}
 
 /* chat */
 .pa-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;border:1px solid color-mix(in srgb,#9C8CFF 45%,transparent);background:color-mix(in srgb,var(--ink-2) 88%,transparent);backdrop-filter:blur(10px);color:var(--paper);font:600 14px var(--body);cursor:pointer;box-shadow:0 12px 40px -12px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
@@ -1668,10 +1657,11 @@ img,svg,video{max-width:100%}
 .th-beam{position:fixed;left:50%;top:-16vh;width:min(94vw,1300px);height:150vh;margin-left:max(-47vw,-650px);z-index:-1;pointer-events:none;visibility:hidden;transform-origin:50% 0;will-change:transform,opacity}
 .th-beam.b1{margin-left:max(-27vw,-420px)}.th-beam.b0{margin-left:max(-67vw,-880px)}
 .th .svc-grid{perspective:1300px;overflow:visible;gap:14px;background:none;border:0}.th .svc{border-radius:14px;box-shadow:0 0 0 1px var(--line);transform-origin:50% 0;backface-visibility:hidden}
-.th #approach,.th #voice,.th #paloan{overflow-x:clip}.th .steps li{transform-origin:0 100%}
+.th #approach,.th #paloan{overflow-x:clip}.th .steps li{transform-origin:0 100%}
+.th .sw-card{perspective:1100px}.th .sw-shot{transform-origin:50% 100%;backface-visibility:hidden}
 /* case studies keep their sideways scroll; inside, every one brings its words in its own direction */
 html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(var(--lp) * var(--my,0px));rotate:calc(var(--lp) * var(--mr,0deg));scale:calc(1 - (1 - var(--vis)) * var(--ms,0));will-change:translate}
-.p-shop{--my:-260px}.p-ab{--mr:-16deg}.p-vromon{--mx:520px;--my:-120px}.p-abashon{--my:320px}.p-mimai{--ms:.6}.p-prozukti{--mr:12deg;--my:160px}.p-solutions{--mx:-420px}.p-gaan{--mr:-8deg;--ms:.35}
+.p-myook{--my:-260px}.p-ab{--mr:-16deg}.p-city{--mx:420px;--my:-90px}.p-vista{--my:320px}.p-story{--ms:.6}.p-prozukti{--mr:12deg;--my:160px}.p-solutions{--mx:-420px}.p-gaan{--mr:-8deg;--ms:.35}
 .th main>section:nth-child(n){overflow-anchor:none}
 .th :is(#projects,#hand-lab,#korkosh,#music,#thoughts,#faq,#contact){overflow-x:clip}
 /* ---- "Shipped" as a walk through a 3D studio (assets/tour.js); the card row stays as the List view and the fallback ---- */
@@ -1782,275 +1772,15 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
   <section class="selected-work" id="selected-work" data-scene="Selected work" aria-labelledby="sw-h">
     <div class="sw-head"><p class="mono">Selected work</p><h2 id="sw-h">Three projects, from problem to result.</h2><p>What was wrong, what I did, what I built, and where you can see it for yourself.</p></div>
     <div class="sw-grid"><article class="sw-card"><a class="sw-shot" href="https://mimai.onrender.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/work/mimai.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></a><div class="sw-body"><p class="mono sw-k">01 · AI product · Built with Claude Code</p><h3>MimAI</h3><dl class="sw-facts"><div><dt>Problem</dt><dd>Finding a file in a large Google Drive is slow, and most search tools expect exact English keywords.</dd></div><div><dt>My role</dt><dd>Creator: product idea, design and build, with Claude Code as my engineering partner.</dd></div><div><dt>What I built</dt><dd>A file hub with a built-in AI assistant. You ask in Bangla, Banglish or English and it finds the right files in your own Drive.</dd></div><div><dt>See it</dt><dd>It runs live on the web, and I wrote up how I built it and what I learned.</dd></div></dl><p class="sw-links"><a class="btn btn-primary" href="https://mimai.onrender.com/" target="_blank" rel="noopener">Open MimAI ↗</a><a class="btn btn-ghost" href="/thoughts/building-mimai-with-claude-code/">How I built it</a></p></div></article><article class="sw-card"><a class="sw-shot" href="/work/proyojon-shop/" tabindex="-1" aria-hidden="true"><img src="assets/work/proyojon-shop.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></a><div class="sw-body"><p class="mono sw-k">02 · Own venture · Retail and import · E-commerce</p><h3>Proyojon Shop</h3><dl class="sw-facts"><div><dt>Problem</dt><dd>An import business lives or dies on its numbers: a product that looks cheap at the factory can lose money after shipping, duties and delivery.</dd></div><div><dt>My role</dt><dd>Founder: business model, pricing logic, category strategy, product content and creative.</dd></div><div><dt>What I built</dt><dd>Factory-to-shelf costing for every product, categories organised the way Bangladeshi shoppers look, and the online store proyojon.shop.</dd></div><div><dt>See it</dt><dd>The store is live, with cash on delivery across 64 districts.</dd></div></dl><p class="sw-links"><a class="btn btn-primary" href="/work/proyojon-shop/">Read the case study</a><a class="btn btn-ghost" href="https://proyojon.shop/" target="_blank" rel="noopener">Visit proyojon.shop ↗</a></p></div></article><article class="sw-card"><a class="sw-shot" href="/work/cap-on-head/" tabindex="-1" aria-hidden="true"><img src="assets/work/cap-on-head.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></a><div class="sw-body"><p class="mono sw-k">03 · Content · Product photography · Website</p><h3>CAP ON HEAD</h3><dl class="sw-facts"><div><dt>Problem</dt><dd>Caps are bought with the eyes: the photo and a few lines of text have to do a shop assistant’s job.</dd></div><div><dt>My role</dt><dd>Content, product photography and product presentation lead (not the owner).</dd></div><div><dt>What I built</dt><dd>Product-led photography, product descriptions and website merchandising for social media and caponhead.com.</dd></div><div><dt>See it</dt><dd>The photos and product pages are live on caponhead.com.</dd></div></dl><p class="sw-links"><a class="btn btn-primary" href="/work/cap-on-head/">Read the case study</a><a class="btn btn-ghost" href="https://caponhead.com/" target="_blank" rel="noopener">Visit caponhead.com ↗</a></p></div></article></div>
-    <p class="sw-more"><a href="#shipped">More live work ↓</a> · <a href="#projects">All projects ↓</a> · <a href="#contact">Start a project →</a></p>
+    <p class="sw-more"><a href="#shipped">More live work ↓</a> · <a href="#projects">More projects ↓</a> · <a href="#contact">Start a project →</a></p>
   </section>
-  <section class="brands" id="brands" aria-label="Brands Rapar Rubel has built and grown">
+  <section class="brands" id="brands" data-scene="Brands" aria-label="Brands Rapar Rubel has built and grown">
     <i class="rr-stop" data-stop="brands" aria-hidden="true"></i>
     <p class="mono br-k">Brands I’ve built &amp; grown <a class="br-world" href="/world/">Fly through all of it <span aria-hidden="true">→</span></a></p>
     <div class="marq"><ul class="marq-t"><li>Proyojon Shop</li><li>CAP ON HEAD</li><li>Myook</li><li>Cha Khaben?</li><li>Proyojon Vromon</li><li>Proyojon Abashon</li><li>MimAI</li><li>Korkosh</li><li>Paloan</li><li>The AB Wardrobe</li><li>Gaan Banai</li></ul><ul class="marq-t" aria-hidden="true"><li>Proyojon Shop</li><li>CAP ON HEAD</li><li>Myook</li><li>Cha Khaben?</li><li>Proyojon Vromon</li><li>Proyojon Abashon</li><li>MimAI</li><li>Korkosh</li><li>Paloan</li><li>The AB Wardrobe</li><li>Gaan Banai</li></ul></div>
   </section>
 
-  <!-- Portrait -->
-  <section class="scene" id="portrait" data-scene="The founder">
-    <div class="stick"><i class="rr-stop" data-stop="portrait" aria-hidden="true"></i>
-      <figure class="frame"><img class="blur" src="assets/portrait-blur.webp" alt="" aria-hidden="true" width="1000" height="1250" loading="lazy" decoding="async"><img class="full" data-same alt="" aria-hidden="true" width="1000" height="1250" loading="lazy" decoding="async"><img class="main" id="portraitImg" src="assets/portrait.webp" srcset="assets/portrait-600.webp 600w, assets/portrait.webp 1000w" sizes="100vw" width="1000" height="1250" loading="lazy" decoding="async" alt="Rapar Rubel (Rubel Miah) laughing in a grey beanie and white-and-mustard hoodie, surrounded by five tiny cartoon versions of himself"></figure>
-      <div class="p-side mono"><span>Still · Dhaka</span><span>The founder</span></div>
-      <div class="pcap">
-        <p class="mono" data-scramble>Starring</p>
-        <p class="pname">Rapar Rubel</p>
-        <p class="aka mono">Rubel Miah · AI expert & AI workflow builder · Content strategist</p>
-        <p>I move between business strategy, product building, AI workflows, marketing, content and operations—connecting the pieces so an idea can become something people can actually use.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SC 02 -->
-  <section class="scene" id="manifesto" data-scene="Manifesto">
-    <div class="stick"><i class="rr-stop" data-stop="manifesto" aria-hidden="true"></i>
-      <p class="mono" data-scramble>The story so far</p>
-      <p class="say" id="say">Retail that moves. Brands that speak locally. Travel stories people remember. Property decisions buyers can trust. Software that removes friction. AI that works in Bangla, Banglish and English. Different industries, same instinct: understand the need, then build the system.</p>
-    </div>
-  </section>
-
-
-  <!-- Services -->
-  <section class="services" id="services" data-scene="What I do"><i class="rr-stop" data-stop="services" aria-hidden="true"></i>
-    <p class="mono" data-scramble>What I do</p>
-    <h2 class="formula" id="formula"><span>AI</span> <i>×</i> <span>Strategy</span> <i>×</i> <span>Content</span> <i>×</i> <span>Product</span> <i>×</i> <span>Business</span></h2>
-    <p class="s-lede">I help founders, SMEs and teams in Bangladesh go from idea to execution with AI, strategy, product and content—every method tested first in my own ventures.</p>
-    <div class="svc-grid">
-      <article class="reveal svc"><p class="mono k">Strategy</p><h3>Business models that add up</h3><p>Business models, pricing, offers and operating plans that make sense before you scale.</p><p class="proof mono">Proof · Proyojon Shop, Proyojon 360</p></article>
-      <article class="reveal svc"><p class="mono k">AI</p><h3>AI that does real work</h3><p>AI agents, workflow automation and team training in Bangla and English—useful output, not hype.</p><p class="proof mono">Proof · MimAI, AI Power User, video & content workflows</p><p class="proof mono"><a href="/services/ai-workflow-automation-bangladesh/">AI workflow automation in Bangladesh →</a></p></article>
-      <article class="reveal svc"><p class="mono k">Product</p><h3>Web products, shipped</h3><p>Websites, web apps and internal tools, from brief to launch.</p><p class="proof mono">Proof · MimAI, Gaan Banai, Proyojon digital products</p></article>
-      <article class="reveal svc"><p class="mono k">Content</p><h3>Content that reads the audience</h3><p>Audience research, brand psychology and Bangla/Banglish content built on what people say, fear and share.</p><p class="proof mono">Proof · The AB Wardrobe, CAP ON HEAD, Myook, Proyojon Vromon, buyer-awareness series</p></article>
-      <article class="reveal svc"><p class="mono k">Business</p><h3>Operations, day to day</h3><p>Hands-on coordination of teams, vendors, content and delivery.</p><p class="proof mono">Proof · retail, property & tech ventures</p></article>
-      <article class="reveal svc svc-cta"><p class="mono k">Work with me</p><h3>Have a need?</h3><p>Tell me what you’re building. I’ll reply with how I’d approach it.</p><a class="go" href="#contact">Start a conversation →</a></article>
-    </div>
-  </section>
-
-  <!-- How I think -->
-  <section class="approach" id="approach" data-scene="How I think"><i class="rr-stop" data-stop="approach" aria-hidden="true"></i>
-    <p class="mono" data-scramble>How I think · Content & audience psychology</p>
-    <h2>Content starts in the audience’s head, not on the brand’s page.</h2>
-    <p class="s-lede">I first learn how the audience thinks—their words, worries and triggers—then build content for that mind in Bangla, Banglish or English.</p>
-
-    <div class="mind reveal">
-      <div class="mind-head">
-        <p class="mono">Audience mind map · how I’d read it</p>
-        <div class="tabs" role="tablist" aria-label="Audience examples">
-          <button type="button" role="tab" aria-selected="true" data-m="0">Property buyer</button>
-          <button type="button" role="tab" aria-selected="false" data-m="1">Fashion shopper</button>
-          <button type="button" role="tab" aria-selected="false" data-m="2">Traveller</button>
-        </div>
-      </div>
-      <div class="mind-grid" id="mind-grid" role="tabpanel" aria-live="polite">
-        <div class="cell"><span class="mono">They say</span><p data-k="says"></p></div>
-        <div class="cell"><span class="mono">They mean</span><p data-k="means"></p></div>
-        <div class="cell"><span class="mono">They fear</span><p data-k="fears"></p></div>
-        <div class="cell"><span class="mono">They share</span><p data-k="shares"></p></div>
-      </div>
-      <div class="mind-out"><span class="mono">So the content becomes</span><p data-k="out"></p><span class="mono proof-tag" data-k="proof"></span></div>
-    </div>
-
-    <ol class="steps">
-      <li class="reveal"><span class="mono">01</span><h3>Listen</h3><p>Collect the exact words people use: comments, inboxes, reviews, searches.</p></li>
-      <li class="reveal"><span class="mono">02</span><h3>Decode</h3><p>Find the fear and hope under every request.</p></li>
-      <li class="reveal"><span class="mono">03</span><h3>Frame</h3><p>One angle, one emotion: the brand as the answer to a need.</p></li>
-      <li class="reveal"><span class="mono">04</span><h3>Create</h3><p>Native content: Banglish captions, Bangla explainers, short AI video.</p></li>
-      <li class="reveal"><span class="mono">05</span><h3>Test & systemise</h3><p>Keep what drives saves, shares, replies and sales; make it a system.</p></li>
-    </ol>
-  </section>
-
-  <div class="ticker" aria-hidden="true"><div class="tick-track"><span>Speak their language—literally</span><i>✦</i><span>Trust before the sale</span><i>✦</i><span>One post, one idea</span><i>✦</i><span>Need beats luxury</span><i>✦</i><span>Show, don’t claim</span><i>✦</i><span>Systems over one-off posts</span><i>✦</i><span>Bangla · Banglish · English</span><i>✦</i><span>Speak their language—literally</span><i>✦</i><span>Trust before the sale</span><i>✦</i><span>One post, one idea</span><i>✦</i><span>Need beats luxury</span><i>✦</i><span>Show, don’t claim</span><i>✦</i><span>Systems over one-off posts</span><i>✦</i><span>Bangla · Banglish · English</span><i>✦</i></div></div>
-
-  <section class="paloan-sec" id="paloan" data-scene="Paloan"><i class="rr-stop" data-stop="paloan" aria-hidden="true"></i>
-    <div class="paloan reveal">
-      <div class="pa-orb" aria-hidden="true"><i></i><i></i><i></i><b>P</b></div>
-      <div class="pa-copy">
-        <p class="mono">Meet my AI co-pilot</p>
-        <h2>Paloan</h2>
-        <p>Paloan is my personal AI agent—the assistant I’m building to work alongside me. It helps me research audiences, draft content in Bangla, Banglish and English, plan launches and run repeatable workflows, so more of my time goes into thinking and less into busywork.</p>
-        <ul class="chips"><li>Audience research</li><li>Content drafts</li><li>Planning</li><li>Workflows</li></ul>
-        <p class="pa-note">A guide version of Paloan lives on this site. Ask it anything about my work, or read <a href="/thoughts/why-i-built-paloan-personal-ai-agent/">what Paloan is and why I’m building it</a>.</p>
-        <div class="pa-actions"><button type="button" class="btn btn-primary" data-open-paloan>Ask Paloan →</button><a class="btn btn-ghost" href="#voice" data-call-paloan><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call Paloan</a></div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="voice-sec" id="voice" data-scene="Voice">
-    <div class="vo reveal">
-      <div class="vo-copy">
-        <p class="mono vo-eye"><span class="vo-dot" aria-hidden="true"></span>Paloan · live voice agent · বাংলা + English</p>
-        <h2>Don’t just read about me. <em>Call Paloan.</em></h2>
-        <p>Paloan is my personal AI agent, and this is its voice. Paloan speaks Bangla and English in real time, knows my ventures (Myook, Cha Khaben?, Proyojon, Odotrmg) and talks about marketing the way I do. Press call, allow the microphone and talk to Paloan.</p>
-        <ul class="chips"><li>Real-time voice</li><li>Bangla + English</li><li>Paloan by Rubel</li></ul>
-        <div class="vo-ctl">
-          <button type="button" class="btn btn-primary vo-call" data-vo-call aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call Paloan</span></button>
-        </div>
-        <p class="vo-note mono">Uses your microphone. Headphones work best.</p>
-      </div>
-      <figure class="vo-stage">
-        <canvas class="vo-cv" aria-hidden="true"></canvas>
-        <i class="rr-stop" data-stop="voice" aria-hidden="true"></i>
-        <svg class="vo-badge rr-badge" viewBox="0 0 200 200" aria-hidden="true"><use href="#rr-badge"/></svg>
-        <p class="vo-state mono" role="status">Tap to talk to Paloan</p>
-        <figcaption class="vo-sub" aria-live="polite"><span class="vo-line">“Assalamu alaikum! আমি Paloan।”</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- SC 03 -->
-  <section class="scene" id="reel" data-scene="The work">
-    <div class="stick">
-      <div class="track" id="track">
-
-        <article class="panel p-shop">
-          <div class="ghost" aria-hidden="true">SHOP</div>
-          <div class="p-in">
-            <p class="kind mono">Retail · Import</p>
-            <h2>Proyojon Shop</h2>
-            <p class="desc">Toys, stationery, bags and accessories, sourced in China and sold across Bangladesh. Every product is costed and tracked from the factory price to the shelf.</p>
-            <ul class="chips"><li>Toys</li><li>Stationery</li><li>Bags</li><li>Accessories</li></ul>
-            <a class="go" href="https://proyojon.shop" target="_blank" rel="noopener">proyojon.shop ↗</a>
-          </div>
-          <div class="art" aria-hidden="true">
-            <span class="ptag" style="--x:8%;--y:12%;--d:-140;--r:-8deg">Toys</span>
-            <span class="ptag alt" style="--x:46%;--y:26%;--d:90;--r:6deg">Stationery</span>
-            <span class="ptag alt" style="--x:14%;--y:50%;--d:200;--r:4deg">Bags</span>
-            <span class="ptag" style="--x:50%;--y:64%;--d:-60;--r:-5deg">Accessories</span>
-            <div class="lane mono"><span>China</span><span>→</span><span>Bangladesh</span></div>
-          </div>
-        </article>
-
-        <article class="panel p-ab">
-          <div class="ghost" aria-hidden="true">WARDROBE</div>
-          <div class="p-in">
-            <p class="kind mono">Fashion · Women’s wear</p>
-            <p class="wordmark">KURTI · TWO-PIECE SETS</p>
-            <h2>The AB Wardrobe</h2>
-            <p class="desc">A women’s clothing label selling kurtis and kurti-and-pant sets. The ads are written in Banglish, the way customers actually talk.</p>
-            <ul class="chips"><li>Kurti</li><li>2-piece sets</li><li>Banglish ads</li></ul>
-          </div>
-          <div class="art" aria-hidden="true">
-            <svg class="thread" viewBox="0 0 400 400">
-              <path pathLength="1" d="M20 60 C120 0, 160 140, 220 80 S330 20, 360 120 S220 220, 160 200 S40 260, 90 320 S300 380, 380 300"/>
-              <path class="stitch" pathLength="1" d="M30 360 L370 360"/>
-            </svg>
-            <div class="swatches"><i style="--c:#B5636F;--k:40"></i><i style="--c:#5B3A2E;--k:80"></i><i style="--c:#D9A9A0;--k:120"></i><i style="--c:#8C5A4A;--k:160"></i></div>
-          </div>
-        </article>
-
-        <article class="panel p-vromon">
-          <div class="ghost" aria-hidden="true">VROMON</div>
-          <div class="p-in">
-            <p class="kind mono">Travel</p>
-            <h2>Proyojon Vromon</h2>
-            <p class="tag" lang="bn">ভ্রমণ হোক প্রয়োজন</p>
-            <p class="desc">A travel brand and booking site for Bangla-reading travellers: travel stories, hotels, tickets and a travel shop, built on the idea that a trip is a need, not a luxury.</p>
-            <ul class="chips"><li>Travel stories</li><li>Hotels</li><li>Tickets</li><li>Travel shop</li></ul>
-            <a class="go" href="https://proyojonvromon.com/" target="_blank" rel="noopener">proyojonvromon.com ↗</a>
-          </div>
-          <div class="art" aria-hidden="true">
-            <svg class="route" viewBox="0 0 400 400">
-              <path class="contour" d="M0 120 C100 90, 200 160, 400 110"/><path class="contour" d="M0 180 C120 150, 230 220, 400 170"/>
-              <path class="contour" d="M0 250 C90 220, 260 290, 400 240"/><path class="contour" d="M0 320 C140 290, 240 350, 400 310"/>
-              <path class="ghosttrail" pathLength="1" d="M50 340 C90 260, 170 300, 190 220 S120 120, 210 90 S330 120, 350 50"/>
-              <path class="trail" pathLength="1" d="M50 340 C90 260, 170 300, 190 220 S120 120, 210 90 S330 120, 350 50"/>
-              <circle cx="50" cy="340" r="7"/><circle cx="190" cy="220" r="5"/><circle cx="350" cy="50" r="9"/>
-            </svg>
-          </div>
-        </article>
-
-        <article class="panel p-abashon">
-          <div class="ghost" aria-hidden="true">ABASHON</div>
-          <div class="p-in">
-            <p class="kind mono">Property · Land share</p>
-            <h2>Proyojon Abashon</h2>
-            <p class="tag" lang="bn">আগামীর নিশ্চিত ঠিকানা</p>
-            <p class="desc">A land share and property management platform for Dhaka. It also runs ক্রেতা সুরক্ষা, a buyer-awareness series on deeds, DAP and home loans.</p>
-            <ul class="chips"><li>Land share</li><li>Property management</li><li>Buyer awareness</li></ul>
-            <a class="go" href="https://www.proyojonabashon.com" target="_blank" rel="noopener">proyojonabashon.com ↗</a>
-          </div>
-          <div class="art" aria-hidden="true">
-            <div class="plots" id="plots"></div>
-            <div class="compass mono">N<br>↑</div>
-          </div>
-        </article>
-
-        <article class="panel p-mimai">
-          <div class="ghost" aria-hidden="true">MIMAI</div>
-          <div class="p-in">
-            <p class="kind mono">App · AI</p>
-            <h2>Mimai <span class="bn" style="font-weight:400">মিমাই</span></h2>
-            <p class="desc">A file hub with an AI assistant built in. I designed it and built it with Claude Code.</p>
-            <ul class="chips"><li>File hub</li><li>AI assistant</li><li>Built with Claude Code</li></ul>
-            <a class="go" href="https://mimai.onrender.com" target="_blank" rel="noopener">mimai.onrender.com ↗</a>
-          </div>
-          <div class="art" aria-hidden="true">
-            <div class="win">
-              <div class="bar"><b></b><b></b><b></b><span>mimai.onrender.com</span></div>
-              <div class="body">
-                <div class="ln"><b>›</b> open my files</div>
-                <div class="ln"><b>›</b> everything in one place</div>
-                <div class="ln"><b>›</b> ask the assistant</div>
-                <div class="ln"><b>›</b> built with Claude Code <span class="caret"></span></div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-
-
-        <article class="panel p-prozukti">
-          <div class="ghost" aria-hidden="true">PROZUKTI</div>
-          <div class="p-in">
-            <p class="kind mono">Technology · Growth</p>
-            <h2>Proyojon Prozukti</h2>
-            <p class="tag">Business. Technology. Growth.</p>
-            <p class="desc">An integrated technology, digital marketing, creative and business-solutions brand for Bangladeshi startups, SMEs and growing teams.</p>
-            <ul class="chips"><li>Web & software</li><li>Marketing</li><li>AI automation</li><li>Branding</li></ul>
-          </div>
-          <div class="art" aria-hidden="true"><div class="stack-art">
-            <div class="stack-card" style="--x:65"><b>BUILD</b>Websites · Apps · CRM/ERP · Dashboards</div>
-            <div class="stack-card" style="--x:-45"><b>GROW</b>Performance marketing · SEO · Lead generation</div>
-            <div class="stack-card" style="--x:35"><b>AUTOMATE</b>AI agents · Chatbots · Workflow systems</div>
-          </div></div>
-        </article>
-
-        <article class="panel p-solutions">
-          <div class="ghost" aria-hidden="true">SOLUTIONS</div>
-          <div class="p-in">
-            <p class="kind mono">Legal-tech · Advisory</p>
-            <h2>Proyojon Solutions</h2>
-            <p class="tag">Professional Advice · Practical Solutions.</p>
-            <p class="desc">An online-first legal and business advisory concept combining structured intake, document workflows and professional consultation for corporate, compliance and property matters.</p>
-            <ul class="chips"><li>AI legal intake</li><li>Document AI</li><li>Corporate</li><li>Property advisory</li></ul>
-          </div>
-          <div class="art" aria-hidden="true"><div class="stack-art">
-            <div class="stack-card" style="--x:-50"><b>01 · INTAKE</b>Problem → context → documents</div>
-            <div class="stack-card" style="--x:55"><b>02 · CLASSIFY</b>Matter type → urgency → required files</div>
-            <div class="stack-card" style="--x:-30"><b>03 · ADVISE</b>Pay → upload → professional assigned</div>
-          </div></div>
-        </article>
-
-        <article class="panel p-gaan">
-          <div class="ghost" aria-hidden="true">GAAN</div>
-          <div class="p-in">
-            <p class="kind mono">Creative AI · Music product</p>
-            <h2>Gaan Banai — MusicDirector</h2>
-            <p class="tag" lang="bn">আইডিয়া থেকে গানের দিকনির্দেশনা</p>
-            <p class="desc">A creative AI product concept that structures music-making decisions into a faster, more understandable workflow—built as a contest-ready interactive web experience.</p>
-            <ul class="chips"><li>Creative AI</li><li>Music workflow</li><li>Interactive UX</li><li>Rapid prototyping</li></ul>
-          </div>
-          <div class="art" aria-hidden="true"><div class="signal">
-            <i style="--h:22"></i><i style="--h:62"></i><i style="--h:40"></i><i style="--h:78"></i><i style="--h:52"></i>
-          </div></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
+  <!-- Shipped: the 3D tour -->
     <section class="shipped" id="shipped" data-scene="Shipped" aria-labelledby="shipped-h">
     <div class="sh-stick">
       <div class="sh-track" tabindex="0" role="region" aria-label="Live projects, scroll sideways">
@@ -2144,7 +1874,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
           <img class="sh-phone" src="assets/work/cap-on-head-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async">
           <span class="stamp" aria-hidden="true">SHIPPED.</span>
         </a>
-        <div class="sh-meta"><h3><a href="https://caponhead.com/" target="_blank" rel="noopener">CAP ON HEAD</a></h3><p class="mono">E-commerce · Photography · Content</p><p>Product photography, content and presentation for a Bangladesh cap brand.</p></div>
+        <div class="sh-meta"><h3><a href="https://caponhead.com/" target="_blank" rel="noopener">CAP ON HEAD</a></h3><p class="mono">E-commerce · Photography · Content</p><p>Product photography, content and presentation for a Bangladesh cap brand. <a class="st-open" href="/work/cap-on-head/">Case study →</a></p></div>
       </article>
       <article class="sh-card">
         <a class="sh-shot" href="https://myook.web.app/" target="_blank" rel="noopener">
@@ -2181,32 +1911,251 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
   (()=>{const x=document.getElementById('shipped'),g=document.getElementById('tour');
    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.WebGL2RenderingContext||(navigator.deviceMemory||4)<3||/[?&]list\b/.test(location.search))return;
    x.classList.add('tour');const off=e=>{console.warn('tour',e);x.classList.remove('tour');g.replaceChildren();};
-   const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();import('/assets/tour.js?v=3').then(m=>m.start(x,g)).then(t=>{window.projectTour=t;}).catch(off);},{rootMargin:'250% 0px'});io.observe(x);})();
+   const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();import('/assets/tour.js?v=4').then(m=>m.start(x,g)).then(t=>{window.projectTour=t;}).catch(off);},{rootMargin:innerWidth<=820?'120% 0px':'200% 0px'});io.observe(x);})();
   </script>
   </section>
 
-  <section class="project-index" id="projects" data-scene="Selected projects"><i class="rr-stop" data-stop="projects" aria-hidden="true"></i>
-    <p class="mono" data-scramble>Selected projects · beyond the reel</p>
-    <h2>Building across categories, not inside one box.</h2>
-    <div class="pfilter" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All<span class="ct"></span></button><button type="button" data-f="content" aria-pressed="false">Content<span class="ct"></span></button><button type="button" data-f="ai" aria-pressed="false">AI<span class="ct"></span></button><button type="button" data-f="commerce" aria-pressed="false">Commerce<span class="ct"></span></button><button type="button" data-f="web" aria-pressed="false">Websites<span class="ct"></span></button><button type="button" data-f="property" aria-pressed="false">Property<span class="ct"></span></button></div>
-    <div class="project-grid" id="pgrid">
-      <article class="reveal project-card" data-cat="property content"><span class="num mono">01 · Real estate</span><h3>Proyojon Green Vista</h3><p>Land-share visualization and buyer-facing structure for a G+9 lake-view development.</p><p class="mini mono">Property storytelling · visualization · sales structure</p></article>
-      <article class="reveal project-card" data-cat="ai web"><span class="num mono">02 · AI assistant</span><h3>MimAI</h3><p>AI file assistant for your own Google Drive, in Bangla, Banglish and English.</p><p class="mini mono">Product concept · UX · AI workflow · web/app</p><a class="go" href="https://mimai.onrender.com" target="_blank" rel="noopener">mimai.onrender.com ↗</a></article>
-      <article class="reveal project-card" data-cat="commerce web content"><span class="num mono">03 · E-commerce website</span><h3>Proyojon.shop</h3><p>Online store: category strategy, product content, pricing and campaigns.</p><p class="mini mono">Retail · merchandising · website · creative systems</p><a class="go" href="/work/proyojon-shop/">Case study →</a> <a class="go" href="https://proyojon.shop" target="_blank" rel="noopener">proyojon.shop ↗</a></article>
-      <article class="reveal project-card" data-cat="content web"><span class="num mono">04 · Travel website</span><h3>Proyojon Vromon</h3><p>Travel content and a booking site for hotels, tickets and travel products.</p><p class="mini mono">Travel content · website · Bangla storytelling</p><a class="go" href="https://proyojonvromon.com/" target="_blank" rel="noopener">proyojonvromon.com ↗</a></article>
-      <article class="reveal project-card" data-cat="commerce content"><span class="num mono">05 · Caps · content & photography</span><h3>CAP ON HEAD</h3><p>Content, product photography and presentation for a Bangladesh cap brand.</p><p class="mini mono">Product photography · social content · website merchandising</p><a class="go" href="/work/cap-on-head/">Case study →</a> <a class="go" href="https://caponhead.com/" target="_blank" rel="noopener">caponhead.com ↗</a></article>
-      <article class="reveal project-card" data-cat="commerce content web"><span class="num mono">06 · Founder · clothing brand</span><h3>Myook</h3><p>The clothing brand I founded: creatives, social media and website.</p><p class="mini mono">Social media · website · creative direction</p><a class="go" href="https://www.facebook.com/myookclothing" target="_blank" rel="noopener">Myook on Facebook ↗</a></article>
-      <article class="reveal project-card" data-cat="ai content"><span class="num mono">07 · AI video</span><h3>Character & Story Systems</h3><p>Character sheets and prompt systems for consistent AI video.</p><p class="mini mono">Character design · prompt systems · AI video direction</p></article>
-      <article class="reveal project-card" data-cat="web"><span class="num mono">08 · Digital ecosystem</span><h3>3D City / Human-Necessity Ecosystem</h3><p>An interactive 3D city where essential services become explorable buildings.</p><p class="mini mono">3D web concept · interaction · product storytelling</p></article>
-      <article class="reveal project-card" data-cat="ai"><span class="num mono">09 · Personal AI agent</span><h3>Paloan</h3><p>My personal AI agent; a guide version answers your questions right here.</p><p class="mini mono">AI agent · workflows · in development</p><a class="go" href="#paloan">Meet Paloan →</a></article>
-      <article class="reveal project-card" data-cat="ai web"><span class="num mono">10 · Lab · hand-tracking</span><h3>Hand-Controlled 3D Particles</h3><p>A universe of 12,000 particles you steer with your bare hand through the webcam: fingers change the shape, a pinch expands it.</p><p class="mini mono">THREE.JS · MEDIAPIPE HANDS · COMPUTER VISION</p><a class="go" href="#hand-lab">Try it live ↓</a></article>
-      <article class="reveal project-card" data-cat="ai content commerce"><span class="num mono">11 · AI tool · women’s fashion</span><h3>Virtual Women’s Clothing Creative Studio</h3><p>Turns a plain product photo into an elegant, social-ready fashion image: styled set, light and a post-ready crop.</p><p class="mini mono">Gemini app · AI image workflow · fashion commerce</p><a class="go" href="/studio/#women" data-studio="women">Open the studio ↗</a></article>
-      <article class="reveal project-card" data-cat="ai content commerce"><span class="num mono">12 · AI tool · men’s fashion</span><h3>Virtual Men’s Clothing Creative Studio</h3><p>Shirts, panjabis and jackets from a plain photo to a sharp menswear shot, ready to post.</p><p class="mini mono">Gemini app · AI image workflow · menswear</p><a class="go" href="/studio/#men" data-studio="men">Open the studio ↗</a></article>
-      <article class="reveal project-card" data-cat="web"><span class="num mono">13 · Public service · blood donation</span><h3>BloodConnect</h3><p>Free, real-time blood donor matching for Bangladesh: NID-verified donors within 5 km, alerted by GPS. “Give 1, Take 2.”</p><p class="mini mono">Web app · GPS matching · open for everyone</p><a class="go" href="/work/blood-connect/">Case study →</a> <a class="go" href="https://blood-connect-d3289.web.app/" target="_blank" rel="noopener">Find a donor ↗</a></article>
-      <article class="reveal project-card" data-cat="ai content"><span class="num mono">14 · AI app · food</span><h3>DeshiChef AI</h3><p>An AI kitchen helper for Bangladeshi home cooking: tell it what you have, get a deshi recipe step by step in Bangla.</p><p class="mini mono">Gemini app · free to try</p><a class="go" href="#shipped" data-studio="chef">Open the app ↗</a></article>
-      <article class="reveal project-card" data-cat="ai content web"><span class="num mono">15 · Free audio tool · voice &amp; music</span><h3>Korkosh (কর্কশ)</h3><p>Free voice cleaner and song mastering in the browser: softens a harsh voice, removes noise and hum, masters songs to −14 LUFS.</p><p class="mini mono">Web Audio · RNNoise · open for everyone</p><a class="go" href="#korkosh">How it works ↓</a> <a class="go" href="https://korkosh.vercel.app/" target="_blank" rel="noopener">korkosh.vercel.app ↗</a></article>
+  <!-- Portrait -->
+  <section class="scene" id="portrait" data-scene="The founder">
+    <div class="stick"><i class="rr-stop" data-stop="portrait" aria-hidden="true"></i>
+      <figure class="frame"><img class="blur" src="assets/portrait-blur.webp" alt="" aria-hidden="true" width="1000" height="1250" loading="lazy" decoding="async"><img class="full" data-same alt="" aria-hidden="true" width="1000" height="1250" loading="lazy" decoding="async"><img class="main" id="portraitImg" src="assets/portrait.webp" srcset="assets/portrait-600.webp 600w, assets/portrait.webp 1000w" sizes="100vw" width="1000" height="1250" loading="lazy" decoding="async" alt="Rapar Rubel (Rubel Miah) laughing in a grey beanie and white-and-mustard hoodie, surrounded by five tiny cartoon versions of himself"></figure>
+      <div class="p-side mono"><span>Still · Dhaka</span><span>The founder</span></div>
+      <div class="pcap">
+        <p class="mono" data-scramble>Starring</p>
+        <p class="pname">Rapar Rubel</p>
+        <p class="aka mono">Rubel Miah · AI expert & AI workflow builder · Content strategist</p>
+        <p>I move between business strategy, product building, AI workflows, marketing, content and operations—connecting the pieces so an idea can become something people can actually use.</p>
+      </div>
     </div>
   </section>
+
+  <!-- SC 02 -->
+  <section class="scene" id="manifesto" data-scene="Manifesto">
+    <div class="stick"><i class="rr-stop" data-stop="manifesto" aria-hidden="true"></i>
+      <p class="mono" data-scramble>The story so far</p>
+      <p class="say" id="say">Retail that moves. Brands that speak locally. Travel stories people remember. Property decisions buyers can trust. Software that removes friction. AI that works in Bangla, Banglish and English. Different industries, same instinct: understand the need, then build the system.</p>
+    </div>
+  </section>
+
+
+  <!-- Services -->
+  <section class="services" id="services" data-scene="What I do"><i class="rr-stop" data-stop="services" aria-hidden="true"></i>
+    <p class="mono" data-scramble>What I do</p>
+    <h2 class="formula" id="formula"><span>AI</span> <i>×</i> <span>Strategy</span> <i>×</i> <span>Content</span> <i>×</i> <span>Product</span> <i>×</i> <span>Business</span></h2>
+    <p class="s-lede">I help founders, SMEs and teams in Bangladesh go from idea to execution with AI, strategy, product and content—every method tested first in my own ventures.</p>
+    <div class="svc-grid">
+      <article class="reveal svc"><p class="mono k">Strategy</p><h3>Business models that add up</h3><p>Business models, pricing, offers and operating plans that make sense before you scale.</p><p class="proof mono">Proof · Proyojon Shop, Proyojon 360</p></article>
+      <article class="reveal svc"><p class="mono k">AI</p><h3>AI that does real work</h3><p>AI agents, workflow automation and team training in Bangla and English—useful output, not hype.</p><p class="proof mono">Proof · MimAI, AI Power User, video & content workflows</p><p class="proof mono"><a href="/services/ai-workflow-automation-bangladesh/">AI workflow automation in Bangladesh →</a></p></article>
+      <article class="reveal svc"><p class="mono k">Product</p><h3>Web products, shipped</h3><p>Websites, web apps and internal tools, from brief to launch.</p><p class="proof mono">Proof · MimAI, Gaan Banai, Proyojon digital products</p></article>
+      <article class="reveal svc"><p class="mono k">Content</p><h3>Content that reads the audience</h3><p>Audience research, brand psychology and Bangla/Banglish content built on what people say, fear and share.</p><p class="proof mono">Proof · The AB Wardrobe, CAP ON HEAD, Myook, Proyojon Vromon, buyer-awareness series</p></article>
+      <article class="reveal svc"><p class="mono k">Business</p><h3>Operations, day to day</h3><p>Hands-on coordination of teams, vendors, content and delivery.</p><p class="proof mono">Proof · retail, property & tech ventures</p></article>
+      <article class="reveal svc svc-cta"><p class="mono k">Work with me</p><h3>Have a need?</h3><p>Tell me what you’re building. I’ll reply with how I’d approach it.</p><a class="go" href="#contact">Start a conversation →</a></article>
+    </div>
+  </section>
+
+  <!-- How I think -->
+  <section class="approach" id="approach" data-scene="How I think"><i class="rr-stop" data-stop="approach" aria-hidden="true"></i>
+    <p class="mono" data-scramble>How I think · Content & audience psychology</p>
+    <h2>Content starts in the audience’s head, not on the brand’s page.</h2>
+    <p class="s-lede">I first learn how the audience thinks—their words, worries and triggers—then build content for that mind in Bangla, Banglish or English.</p>
+
+    <div class="mind reveal">
+      <div class="mind-head">
+        <p class="mono">Audience mind map · how I’d read it</p>
+        <div class="tabs" role="tablist" aria-label="Audience examples">
+          <button type="button" role="tab" aria-selected="true" data-m="0">Property buyer</button>
+          <button type="button" role="tab" aria-selected="false" data-m="1">Fashion shopper</button>
+          <button type="button" role="tab" aria-selected="false" data-m="2">Traveller</button>
+        </div>
+      </div>
+      <div class="mind-grid" id="mind-grid" role="tabpanel" aria-live="polite">
+        <div class="cell"><span class="mono">They say</span><p data-k="says"></p></div>
+        <div class="cell"><span class="mono">They mean</span><p data-k="means"></p></div>
+        <div class="cell"><span class="mono">They fear</span><p data-k="fears"></p></div>
+        <div class="cell"><span class="mono">They share</span><p data-k="shares"></p></div>
+      </div>
+      <div class="mind-out"><span class="mono">So the content becomes</span><p data-k="out"></p><span class="mono proof-tag" data-k="proof"></span></div>
+    </div>
+
+    <ol class="steps">
+      <li class="reveal"><span class="mono">01</span><h3>Listen</h3><p>Collect the exact words people use: comments, inboxes, reviews, searches.</p></li>
+      <li class="reveal"><span class="mono">02</span><h3>Decode</h3><p>Find the fear and hope under every request.</p></li>
+      <li class="reveal"><span class="mono">03</span><h3>Frame</h3><p>One angle, one emotion: the brand as the answer to a need.</p></li>
+      <li class="reveal"><span class="mono">04</span><h3>Create</h3><p>Native content: Banglish captions, Bangla explainers, short AI video.</p></li>
+      <li class="reveal"><span class="mono">05</span><h3>Test & systemise</h3><p>Keep what drives saves, shares, replies and sales; make it a system.</p></li>
+    </ol>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="tick-track"><span>Speak their language—literally</span><i>✦</i><span>Trust before the sale</span><i>✦</i><span>One post, one idea</span><i>✦</i><span>Need beats luxury</span><i>✦</i><span>Show, don’t claim</span><i>✦</i><span>Systems over one-off posts</span><i>✦</i><span>Bangla · Banglish · English</span><i>✦</i><span>Speak their language—literally</span><i>✦</i><span>Trust before the sale</span><i>✦</i><span>One post, one idea</span><i>✦</i><span>Need beats luxury</span><i>✦</i><span>Show, don’t claim</span><i>✦</i><span>Systems over one-off posts</span><i>✦</i><span>Bangla · Banglish · English</span><i>✦</i></div></div>
+
+
+
+
+  <!-- Paloan: one place to meet, call and ask -->
+  <section class="voice-sec" id="paloan" data-scene="Paloan">
+    <div class="vo reveal" id="voice">
+      <div class="vo-copy">
+        <p class="mono vo-eye"><span class="vo-dot" aria-hidden="true"></span>My AI co-pilot · বাংলা + English</p>
+        <h2>Paloan</h2>
+        <p>Paloan is my personal AI agent, the assistant I’m building to work alongside me. It researches audiences, drafts content in Bangla, Banglish and English, plans launches and runs repeatable workflows. Call it to talk, or type a question about my work.</p>
+        <ul class="chips"><li>Audience research</li><li>Content drafts</li><li>Planning</li><li>Workflows</li><li>Real-time voice</li></ul>
+        <div class="vo-ctl">
+          <button type="button" class="btn btn-primary vo-call" data-vo-call aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call Paloan</span></button>
+          <button type="button" class="btn btn-ghost" data-open-paloan>Ask in chat →</button>
+        </div>
+        <p class="vo-note">Read <a href="/thoughts/why-i-built-paloan-personal-ai-agent/">what Paloan is and why I’m building it</a>.</p>
+      </div>
+      <figure class="vo-stage">
+        <canvas class="vo-cv" aria-hidden="true"></canvas>
+        <div class="pa-orb" aria-hidden="true"><i></i><i></i><i></i><b>P</b></div>
+        <p class="vo-state mono" role="status">Tap Paloan to call</p>
+        <figcaption class="vo-sub" aria-live="polite"><span class="vo-line">“Assalamu alaikum! আমি Paloan।”</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SC 03 -->
+  <section class="project-index pj-head" id="projects" data-scene="More projects">
+    <p class="mono" data-scramble>More projects · beyond the live tour</p>
+    <h2>Building across categories, not inside one box.</h2>
+  </section>
+  <section class="scene" id="reel" data-scene="More projects">
+    <div class="stick">
+      <div class="track" id="track">
+
+        <article class="panel p-myook">
+          <div class="ghost" aria-hidden="true">MYOOK</div>
+          <div class="p-in">
+            <p class="kind mono">Clothing · Founder</p>
+            <h2>Myook</h2>
+            <p class="desc">The clothing brand I founded. I run its creatives, social media and website.</p>
+            <ul class="chips"><li>Creative direction</li><li>Social media</li><li>Website</li></ul>
+            <a class="go" href="https://www.facebook.com/myookclothing" target="_blank" rel="noopener">Myook on Facebook ↗</a>
+          </div>
+          <div class="art" aria-hidden="true">
+            <span class="ptag" style="--x:8%;--y:14%;--d:-140;--r:-8deg">Clothing</span>
+            <span class="ptag alt" style="--x:44%;--y:30%;--d:90;--r:6deg">Creatives</span>
+            <span class="ptag alt" style="--x:10%;--y:52%;--d:200;--r:4deg">Social media</span>
+            <span class="ptag" style="--x:48%;--y:68%;--d:-60;--r:-5deg">Website</span>
+          </div>
+        </article>
+
+        <article class="panel p-ab">
+          <div class="ghost" aria-hidden="true">WARDROBE</div>
+          <div class="p-in">
+            <p class="kind mono">Fashion · Women’s wear</p>
+            <p class="wordmark">KURTI · TWO-PIECE SETS</p>
+            <h2>The AB Wardrobe</h2>
+            <p class="desc">A women’s clothing label selling kurtis and kurti-and-pant sets. The ads are written in Banglish, the way customers actually talk.</p>
+            <ul class="chips"><li>Kurti</li><li>2-piece sets</li><li>Banglish ads</li></ul>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg class="thread" viewBox="0 0 400 400">
+              <path pathLength="1" d="M20 60 C120 0, 160 140, 220 80 S330 20, 360 120 S220 220, 160 200 S40 260, 90 320 S300 380, 380 300"/>
+              <path class="stitch" pathLength="1" d="M30 360 L370 360"/>
+            </svg>
+            <div class="swatches"><i style="--c:#B5636F;--k:40"></i><i style="--c:#5B3A2E;--k:80"></i><i style="--c:#D9A9A0;--k:120"></i><i style="--c:#8C5A4A;--k:160"></i></div>
+          </div>
+        </article>
+
+        <article class="panel p-vista">
+          <div class="ghost" aria-hidden="true">VISTA</div>
+          <div class="p-in">
+            <p class="kind mono">Property · Land share</p>
+            <h2>Proyojon Green Vista</h2>
+            <p class="desc">Land-share visualisation, property storytelling and a buyer-facing sales structure for a G+9 lake-view development.</p>
+            <ul class="chips"><li>Property storytelling</li><li>Visualisation</li><li>Sales structure</li></ul>
+          </div>
+          <div class="art" aria-hidden="true">
+            <div class="plots" id="plots"></div>
+            <div class="compass mono">N<br>↑</div>
+          </div>
+        </article>
+
+        <article class="panel p-prozukti">
+          <div class="ghost" aria-hidden="true">PROZUKTI</div>
+          <div class="p-in">
+            <p class="kind mono">Technology · Growth</p>
+            <h2>Proyojon Prozukti</h2>
+            <p class="tag">Business. Technology. Growth.</p>
+            <p class="desc">An integrated technology, digital marketing, creative and business-solutions brand for Bangladeshi startups, SMEs and growing teams.</p>
+            <ul class="chips"><li>Web & software</li><li>Marketing</li><li>AI automation</li><li>Branding</li></ul>
+          </div>
+          <div class="art" aria-hidden="true"><div class="stack-art">
+            <div class="stack-card" style="--x:65"><b>BUILD</b>Websites · Apps · CRM/ERP · Dashboards</div>
+            <div class="stack-card" style="--x:-45"><b>GROW</b>Performance marketing · SEO · Lead generation</div>
+            <div class="stack-card" style="--x:35"><b>AUTOMATE</b>AI agents · Chatbots · Workflow systems</div>
+          </div></div>
+        </article>
+
+        <article class="panel p-city">
+          <div class="ghost" aria-hidden="true">CITY</div>
+          <div class="p-in">
+            <p class="kind mono">3D web · Concept</p>
+            <h2>3D City</h2>
+            <p class="desc">A concept for an interactive 3D city where essential services become buildings you can explore.</p>
+            <ul class="chips"><li>3D web concept</li><li>Interaction</li><li>Product storytelling</li></ul>
+          </div>
+          <div class="art" aria-hidden="true">
+            <div class="city"><i style="--h:70"></i><i style="--h:120"></i><i style="--h:46"></i><i style="--h:92"></i><i style="--h:54"></i><i style="--h:150"></i><i style="--h:88"></i><i style="--h:62"></i><i style="--h:104"></i><i style="--h:40"></i><i style="--h:132"></i><i style="--h:74"></i><i style="--h:58"></i><i style="--h:96"></i><i style="--h:66"></i><i style="--h:112"></i></div>
+          </div>
+        </article>
+
+        <article class="panel p-solutions">
+          <div class="ghost" aria-hidden="true">SOLUTIONS</div>
+          <div class="p-in">
+            <p class="kind mono">Legal-tech · Advisory</p>
+            <h2>Proyojon Solutions</h2>
+            <p class="tag">Professional Advice · Practical Solutions.</p>
+            <p class="desc">An online-first legal and business advisory concept combining structured intake, document workflows and professional consultation for corporate, compliance and property matters.</p>
+            <ul class="chips"><li>AI legal intake</li><li>Document AI</li><li>Corporate</li><li>Property advisory</li></ul>
+          </div>
+          <div class="art" aria-hidden="true"><div class="stack-art">
+            <div class="stack-card" style="--x:-50"><b>01 · INTAKE</b>Problem → context → documents</div>
+            <div class="stack-card" style="--x:55"><b>02 · CLASSIFY</b>Matter type → urgency → required files</div>
+            <div class="stack-card" style="--x:-30"><b>03 · ADVISE</b>Pay → upload → professional assigned</div>
+          </div></div>
+        </article>
+
+        <article class="panel p-story">
+          <div class="ghost" aria-hidden="true">STORY</div>
+          <div class="p-in">
+            <p class="kind mono">AI video</p>
+            <h2>Character &amp; Story Systems</h2>
+            <p class="desc">Character sheets and prompt systems that keep an AI video consistent from one shot to the next.</p>
+            <ul class="chips"><li>Character design</li><li>Prompt systems</li><li>AI video direction</li></ul>
+          </div>
+          <div class="art" aria-hidden="true">
+            <div class="win">
+              <div class="bar"><b></b><b></b><b></b><span>story system</span></div>
+              <div class="body">
+                <div class="ln"><b>1</b> character sheet</div>
+                <div class="ln"><b>2</b> prompt system</div>
+                <div class="ln"><b>3</b> shot by shot</div>
+                <div class="ln"><b>4</b> same character, every shot <span class="caret"></span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel p-gaan">
+          <div class="ghost" aria-hidden="true">GAAN</div>
+          <div class="p-in">
+            <p class="kind mono">Creative AI · Music product</p>
+            <h2>Gaan Banai — MusicDirector</h2>
+            <p class="tag" lang="bn">আইডিয়া থেকে গানের দিকনির্দেশনা</p>
+            <p class="desc">A creative AI product concept that structures music-making decisions into a faster, more understandable workflow—built as a contest-ready interactive web experience.</p>
+            <ul class="chips"><li>Creative AI</li><li>Music workflow</li><li>Interactive UX</li><li>Rapid prototyping</li></ul>
+          </div>
+          <div class="art" aria-hidden="true"><div class="signal">
+            <i style="--h:22"></i><i style="--h:62"></i><i style="--h:40"></i><i style="--h:78"></i><i style="--h:52"></i>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
 
   <section class="project-index hand-lab" id="hand-lab" data-scene="Lab">
     <p class="mono" data-scramble>Lab · something I built</p>
@@ -2308,19 +2257,15 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       <div class="roll">
         <p class="pres mono">A Rapar Rubel production</p>
         <img class="cmono" loading="lazy" src="assets/mark.png" alt="" aria-hidden="true" width="97" height="74"><h3>Rapar Rubel</h3>
-        <div class="credit"><span class="r">Retail</span><span class="dot"></span><span class="n">Proyojon Shop</span></div>
-        <div class="credit"><span class="r">Fashion</span><span class="dot"></span><span class="n">The AB Wardrobe</span></div>
-        <div class="credit"><span class="r">Travel</span><span class="dot"></span><span class="n">Proyojon Vromon</span></div>
-        <div class="credit"><span class="r">Property</span><span class="dot"></span><span class="n">Proyojon Abashon</span></div>
-        <div class="credit"><span class="r">Caps</span><span class="dot"></span><span class="n">CAP ON HEAD</span></div>
-        <div class="credit"><span class="r">Clothing</span><span class="dot"></span><span class="n">Myook</span></div>
-        <div class="credit"><span class="r">Tea</span><span class="dot"></span><span class="n">Cha Khaben?</span></div>
-        <div class="credit"><span class="r">App</span><span class="dot"></span><span class="n">MimAI</span></div>
-        <div class="credit"><span class="r">Technology</span><span class="dot"></span><span class="n">Proyojon Prozukti</span></div>
-        <div class="credit"><span class="r">Legal-tech</span><span class="dot"></span><span class="n">Proyojon Solutions</span></div>
-        <div class="credit"><span class="r">Creative AI</span><span class="dot"></span><span class="n">Gaan Banai</span></div>
-        <div class="credit"><span class="r">AI agent</span><span class="dot"></span><span class="n">Paloan</span></div>
-        <div class="credit"><span class="r">Teaching</span><span class="dot"></span><span class="n">AI Power User</span></div>
+        <div class="credit"><span class="r">AI co-pilot</span><span class="dot"></span><span class="n">Paloan</span></div>
+        <div class="credit"><span class="r">Engineering partner</span><span class="dot"></span><span class="n">Claude Code</span></div>
+        <div class="credit"><span class="r">Voice</span><span class="dot"></span><span class="n">ElevenLabs</span></div>
+        <div class="credit"><span class="r">Studio apps</span><span class="dot"></span><span class="n">Gemini</span></div>
+        <div class="credit"><span class="r">3D</span><span class="dot"></span><span class="n">three.js</span></div>
+        <div class="credit"><span class="r">Hand tracking</span><span class="dot"></span><span class="n">MediaPipe</span></div>
+        <div class="credit"><span class="r">Noise removal</span><span class="dot"></span><span class="n">RNNoise</span></div>
+        <div class="credit"><span class="r">Stages</span><span class="dot"></span><span class="n">Firebase · Render · Netlify</span></div>
+        <div class="credit"><span class="r">Tested by</span><span class="dot"></span><span class="n">My own businesses</span></div>
         <p class="pres mono">Filmed on location in Dhaka</p>
       </div>
     </div>
@@ -2394,7 +2339,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       <details class="qa reveal"><summary><h3>What is the AI Power User course?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>AI Power User is a practical AI course taught in Bangla for Bangladeshi learners and teams: 10 classes, 18 to 20 hours, about 70% hands-on practice, from beginner to intermediate. Every module ends with something built, tested or automated.</p></div></details>
       <details class="qa reveal"><summary><h3>What is Korkosh?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Korkosh (কর্কশ) is a free, in-browser voice cleaner and song mastering tool built by Rapar Rubel at korkosh.vercel.app. It softens harsh voices, removes sharp “s” sounds, background noise and 50/60 Hz hum, and masters songs to −14 LUFS. Audio never leaves your browser. <a href="/work/korkosh/">Read the case study</a>.</p></div></details>
       <details class="qa reveal"><summary><h3>How can I hire or contact Rapar Rubel?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Email rubel.public@gmail.com, call or WhatsApp +880 1676-464807, or use the brief form on this page to send a ready-made message. He is based in Dhaka, Bangladesh (GMT+6).</p></div></details>
-      <details class="qa reveal"><summary><h3>Where can I download Rapar Rubel&#x27;s CV?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Use the Download CV button on this page to get a one-page PDF resume of Rubel Miah (Rapar Rubel), or open the online version at rubelpublic.github.io/cv/.</p></div></details>
+      <details class="qa reveal"><summary><h3>Where can I download Rapar Rubel&#x27;s CV?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Use the Download CV button on this page to get the PDF resume of Rubel Miah (Rapar Rubel), or open the online version at rubelpublic.github.io/cv/.</p></div></details>
       <details class="qa reveal"><summary><h3>Where can I follow Rapar Rubel online?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Facebook at facebook.com/rapar.rubel, Instagram at instagram.com/rapar.rubel, X at x.com/raparrubel1, LinkedIn at linkedin.com/in/rubel-miah-a16706134, YouTube at youtube.com/@raparrubel1156, Behance at behance.net/raparrubel, Dribbble at dribbble.com/RubelMiah, Fiverr at fiverr.com/raparrubel and GitHub at github.com/rubelpublic.</p></div></details>
     </div>
   </section>
@@ -2533,17 +2478,18 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
   function setText(el,t){if(el.textContent!==t)el.textContent=t;}
   const progOf=(r,H)=>{const total=r.height-H;return total>0?clamp(-r.top/total):(r.top<0?1:0);};
 
+  let spots=null;
+  function survey(flat){const y=scrollY,m=new Map();for(const el of [...scenes,services,...(flat?panels:[])]){const r=el.getBoundingClientRect();m.set(el,{t:r.top+y,h:r.height});}
+    return {at:m,track:flat?0:track.scrollWidth,end:document.documentElement.scrollHeight};}
   function tick(){
     ticking=false;
     const flat=root.classList.contains('flat'),still=root.classList.contains('still');
     const H=innerHeight,W=innerWidth;
     // ---- read phase: every layout measurement happens before any write ----
-    const rOpen=opening.getBoundingClientRect(),rPort=portrait.getBoundingClientRect(),rServ=services.getBoundingClientRect(),
-          rMan=manifesto.getBoundingClientRect(),rReel=reel.getBoundingClientRect(),rCourse=course.getBoundingClientRect(),rCred=credits.getBoundingClientRect(),rBts=bts?bts.getBoundingClientRect():null;
-    const trackW=flat?0:track.scrollWidth;
-    const panelRects=flat?panels.map(p=>p.getBoundingClientRect()):null;
-    const sceneRects=scenes.map(sc=>sc.getBoundingClientRect());
-    const maxScroll=document.documentElement.scrollHeight-H,sy=scrollY;
+    const sy=scrollY;if(!spots)spots=survey(flat);
+    const at=el=>{const q=spots.at.get(el);return {top:q.t-sy,bottom:q.t+q.h-sy,height:q.h};};
+    const rOpen=at(opening),rPort=at(portrait),rServ=at(services),rMan=at(manifesto),rReel=at(reel),rCourse=at(course),rCred=at(credits),rBts=bts?at(bts):null;
+    const trackW=spots.track,panelRects=flat?panels.map(at):null,sceneRects=scenes.map(at),maxScroll=spots.end-H;
     // ---- write phase ----
     // SC 01
     const po=still?0:(rOpen.height<=H*1.1?clamp(-rOpen.top/Math.max(1,rOpen.height)):progOf(rOpen,H));
@@ -2565,8 +2511,8 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       const vis=still?1:clamp(1-Math.abs(lp)*1.25);
       setVar(p,'--lp',still?'0':clamp(lp,-1.5,1.5).toFixed(4));
       setVar(p,'--vis',vis.toFixed(4));
-      if(p.classList.contains('p-abashon')){const n=Math.round(vis*plots.length);plots.forEach((el,k)=>el.classList.toggle('on',rank[k]<n));}
-      if(p.classList.contains('p-mimai')){mimaiLines.forEach((l,k)=>setVar(l,'--t',clamp(vis*mimaiLines.length*1.1-k).toFixed(3)));}
+      if(p.classList.contains('p-vista')){const n=Math.round(vis*plots.length);plots.forEach((el,k)=>el.classList.toggle('on',rank[k]<n));}
+      if(p.classList.contains('p-story')){mimaiLines.forEach((l,k)=>setVar(l,'--t',clamp(vis*mimaiLines.length*1.1-k).toFixed(3)));}
     });
     // SC 04
     const step=still?spine.length:Math.floor(clamp(progOf(rCourse,H)*1.1)*spine.length);
@@ -2579,6 +2525,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
     // HUD
     const f=maxScroll>0?clamp(sy/maxScroll):0;
     setVar(progressEl,'--f',f.toFixed(4));
+    if(W<=760)return;
     const secs=f*150;const fr=Math.floor((secs%1)*24);
     setText(tc,'00:'+pad(Math.floor(secs/60))+':'+pad(Math.floor(secs%60))+':'+pad(fr));
     const mid=H/2;let cur=0;
@@ -2588,6 +2535,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
   let ticking=false;
   function queue(){if(!ticking){ticking=true;requestAnimationFrame(tick);}}
   addEventListener('scroll',queue,{passive:true});
+  new ResizeObserver(()=>{spots=null;queue();}).observe(document.getElementById('main'));addEventListener('resize',()=>{spots=null;queue();});
   addEventListener('resize',queue);
   tick();
 
@@ -2673,7 +2621,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
     {k:/project|work|built|venture|portfolio|business|company|kaj|proyojon|cap on head|caponhead|\bcaps?\b|photograph|myook|website|shop|vromon|travel/i,a:()=>'<p>Highlights:</p><ul><li><b>MimAI</b>: AI file assistant</li><li><b>Proyojon Abashon</b>: land share and property in Dhaka</li><li><b>Proyojon Prozukti</b>: tech, marketing and growth</li><li><b>Proyojon Solutions</b>: legal-tech advisory</li><li><b>Proyojon Shop</b>: retail and import</li><li><b>The AB Wardrobe</b>: women’s fashion</li><li><b>Proyojon Vromon</b>: travel</li><li><b>Gaan Banai</b>: creative-AI music concept</li><li><b>CAP ON HEAD</b>: content, product photography and website for a cap brand ('+L('https://caponhead.com/','caponhead.com')+')</li><li><b>Myook</b>: social media and website for a clothing brand ('+L('https://www.facebook.com/myookclothing','Facebook')+')</li><li>Websites: '+L('https://proyojon.shop','proyojon.shop')+' and '+L('https://proyojonvromon.com/','proyojonvromon.com')+'</li></ul><p>Scroll the '+L('#reel','work reel')+' for the full story.</p>'},
     {k:/service|hire|help|offer|do you do|what does he do|consult|work with/i,a:()=>'<p>Rubel helps founders, SMEs and teams with:</p><ul><li>Business strategy, pricing and offers</li><li>Content strategy and audience psychology</li><li>AI agents and workflow automation</li><li>Websites, web apps and product direction</li><li>Brand and creative systems, AI video</li></ul><p>The quickest start is the '+L('#brief','brief form')+'.</p>'},
     {k:/price|cost|rate|fee|budget|charge|dam|koto taka/i,a:()=>'<p>It depends on the scope, so Rubel quotes per project. Send a short brief with what you need and your timeline: '+L('#brief','write your brief')+', or message him on '+L('https://wa.me/8801676464807','WhatsApp')+'.</p>'},
-    {k:/\bcv\b|resume|résumé|biodata/i,a:()=>'<p>Here’s Rubel’s one-page CV: '+L('Rubel-Miah-Rapar-Rubel-CV.pdf','download the PDF')+' or '+L('cv/','view it online')+'.</p>'},
+    {k:/\bcv\b|resume|résumé|biodata/i,a:()=>'<p>Here’s Rubel’s CV: '+L('Rubel-Miah-Rapar-Rubel-CV.pdf','download the PDF')+' or '+L('cv/','view it online')+'.</p>'},
     {k:/contact|email|mail|phone|number|call|whatsapp|reach|talk|meet|book/i,a:()=>'<p>You can reach Rubel here:</p><ul><li>Email: '+L('mailto:rubel.public@gmail.com','rubel.public@gmail.com')+'</li><li>Phone: '+L('tel:+8801676464807','+880 1676-464807')+'</li><li>'+L('https://wa.me/8801676464807','WhatsApp')+'</li></ul><p>Or '+L('#brief','send a brief')+' and he’ll reply with how he’d approach it.</p>'},
     {k:/facebook|instagram|twitter|\bx\b|social|follow|github|insta|fb/i,a:()=>'<p>Follow Rapar Rubel on '+L('https://www.facebook.com/rapar.rubel','Facebook')+', '+L('https://www.instagram.com/rapar.rubel/','Instagram')+' and '+L('https://x.com/raparrubel1','X')+'. His code is on '+L('https://github.com/rubelpublic','GitHub')+'.</p>'},
     {k:/where|location|based|dhaka|bangladesh|time ?zone|country/i,a:()=>'<p>Rubel is based in <b>Dhaka, Bangladesh</b> (GMT+6).</p>'},
@@ -2712,18 +2660,11 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
   paForm.addEventListener('submit',e=>{e.preventDefault();ask(paIn.value);paIn.value='';});
   paLog.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&innerWidth<=520)closePa();});
 
-  // project filters: dim non-matching cards so the grid never collapses into gaps
-  const pf=document.querySelector('.pfilter'),pcards=[...document.querySelectorAll('#pgrid .project-card')];
-  if(pf){
-    pf.querySelectorAll('button').forEach(b=>{const f=b.dataset.f;b.querySelector('.ct').textContent=f==='all'?pcards.length:pcards.filter(c=>c.dataset.cat.split(' ').includes(f)).length;
-      b.addEventListener('click',()=>{pf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-        pcards.forEach(c=>{const on=f==='all'||c.dataset.cat.split(' ').includes(f);c.classList.toggle('dim',!on);c.setAttribute('aria-hidden',String(!on));});});});
-  }
 
   // pause looping animations that are off screen
   if('IntersectionObserver' in window){
     const loopIO=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('paused',!en.isIntersecting)));
-    document.querySelectorAll('.ticker,.paloan,.p-mimai,#opening .cue').forEach(el=>loopIO.observe(el));
+    document.querySelectorAll('.ticker,.vo,.p-story,#opening .cue').forEach(el=>loopIO.observe(el));
   }
 
   // ---- decode effect: section labels scramble, then lock into the real text ----
@@ -2746,7 +2687,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
     var AGENT='agent_2501k8pkk04gfjrbc2wfasens6fr', SDK='https://esm.sh/@elevenlabs/client@1.39.1';
     var FALLBACK='https://elevenlabs.io/app/talk-to?agent_id='+AGENT;
     var btn=root.querySelector('[data-vo-call]'), label=btn.querySelector('span'), stateEl=root.querySelector('.vo-state'),
-        line=root.querySelector('.vo-line'), badge=root.querySelector('.vo-badge'),
+        line=root.querySelector('.vo-line'), badge=root.querySelector('.pa-orb'),
         cv=root.querySelector('.vo-cv'), ctx=cv.getContext('2d');
     var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var heard=false, conv=null, mode='idle', t0=0, tick=0, raf=0, inView=false, N=84, bars=new Float32Array(N), last=0;
@@ -2757,7 +2698,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
     function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);draw(performance.now(),true);}
     function col(v){return getComputedStyle(root).getPropertyValue(v).trim()||'#F0A830';}
     function draw(now,force){
-      var W=cv.width,H=cv.height,cx=W/2,cy=H/2,br=badge.getBoundingClientRect().width*(W/cv.getBoundingClientRect().width||1)/2;
+      var W=cv.width,H=cv.height,cx=W/2,cy=H/2,br=W*.22;
       var r0=br+W*.035, maxL=Math.min(W,H)/2-r0-W*.02, s=now/1000, src=null, vin=0;
       if(conv&&mode==='speaking'){try{src=conv.getOutputByteFrequencyData()}catch(_){}}
       if(conv&&mode==='listening'){try{vin=conv.getInputVolume()}catch(_){}}
@@ -2766,6 +2707,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
         var k=i<N/2?i:N-1-i, target;
         if(src&&src.length){var bin=Math.floor(4+k/(N/2)*Math.min(96,src.length-5));target=Math.pow(src[bin]/255,1.4);}
         else if(mode==='listening'){target=.05+Math.min(1,vin*2.2)*(.45+.55*Math.abs(Math.sin(i*1.7+s*6)));}
+        else if(mode==='speaking'&&!conv){var u=s*9;target=calm?.3:Math.min(1,(.12+.88*Math.abs(Math.sin(u*.9)*Math.sin(u*.37+1)))*(.35+.65*Math.abs(Math.sin(k*.55+u*.8)*Math.cos(k*.21-u*.5))));}
         else if(mode==='connecting'){var a=((i/N)-s*.8)%1;a=a<0?a+1:a;target=.04+.5*Math.pow(1-a,6);}
         else{target=calm?.08:.06+.05*(1+Math.sin(s*1.3+i*.3))*(1+Math.sin(s*.7-i*.11));}
         bars[i]+=(target-bars[i])*(force?1:.28); loud+=bars[i];
@@ -2804,7 +2746,13 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
     function busy(){setState('idle','Line busy');line.textContent='Paloan is busy right now. ';line.classList.remove('you');
       var a=document.createElement('a');a.href=FALLBACK;a.target='_blank';a.rel='noopener';a.textContent='Talk to Paloan here ↗';a.style.color='inherit';line.appendChild(a);}
     async function stop(){var c=conv;conv=null;if(c){try{await c.endSession()}catch(_){}}t0=0;setState('idle','Call ended');}
-    btn.addEventListener('click',function(){if(mode==='idle')start();else if(mode!=='connecting')stop();});
+    // Live calls are paused: the phone rings, Paloan lights up, then says it is busy. Set LIVE to true to take real calls again.
+    var LIVE=false, ring=0;
+    function hush(){clearTimeout(ring);ring=0;setState('idle','Tap Paloan to call');}
+    function ringOut(){setState('connecting','Ringing…');say('');ring=setTimeout(function(){setState('speaking','Paloan is busy');
+      say('Paloan এই মুহূর্তে ব্যস্ত আছে · Busy right now');ring=setTimeout(hush,4200);},2600);}
+    btn.addEventListener('click',function(){if(!LIVE){ring?hush():ringOut();return;}if(mode==='idle')start();else if(mode!=='connecting')stop();});
+    badge.addEventListener('click',function(){btn.click();});
     addEventListener('pagehide',function(){if(conv)try{conv.endSession()}catch(_){}});
   })();
   const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+/<>=';
@@ -2852,24 +2800,15 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
 
 <div class="rr-fly" aria-hidden="true"><div class="rr-3d"><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg></div></div>
 <button type="button" class="guide" id="guide" aria-label="Ask Paloan, Rapar Rubel's AI agent"><span class="g-bub" id="g-bub" aria-hidden="true"></span><span class="g-bob"><img id="g-img" src="assets/me/welcome.webp" alt="" width="260" height="240" decoding="async"></span></button>
-<script src="assets/motion.js?v=21" defer></script>
+<script src="assets/motion.js?v=22" defer></script>
 <script src="assets/polish.js?v=1" defer></script>
-<script src="assets/scenes.js?v=1" defer></script>
+<script src="assets/scenes.js?v=2" defer></script>
 
 
 <script>
 // Shipped carousel: arrow buttons scroll one card at a time
 (()=>{const t=document.querySelector('#shipped .sh-track');if(!t)return;
  document.querySelectorAll('#shipped .sh-btn').forEach(b=>b.addEventListener('click',()=>{const c=t.querySelector('.sh-card');const step=c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||40):t.clientWidth*.8;t.scrollBy({left:step*(+b.dataset.sh),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}));})();
-</script>
-<script>
-// Call Paloan is paused for now: the buttons stay, a tap shows a "busy right now" notice instead of starting a call.
-(()=>{let t,box;function show(){if(!box){box=document.createElement('div');box.className='busy-toast';box.setAttribute('role','status');box.setAttribute('aria-live','polite');
-  box.innerHTML='<span class="dot" aria-hidden="true"></span><p><b lang="bn">Paloan এই মুহূর্তে ব্যস্ত আছে</b>Busy right now. Please try again later, or chat instead.</p><button type="button">Chat</button>';
-  box.querySelector('button').addEventListener('click',()=>{box.classList.remove('show');const o=document.querySelector('[data-open-paloan]');if(o)o.click();});document.body.appendChild(box);}
-  box.classList.add('show');clearTimeout(t);t=setTimeout(()=>box.classList.remove('show'),5000);}
- document.addEventListener('click',e=>{const a=e.target.closest('[data-call-paloan],[data-vo-call]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();show();},true);
-})();
 </script>
 <script>
 // On phones, keep the Ask Paloan button from covering the hero buttons while they are on screen.
@@ -2900,7 +2839,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
  clips.forEach((c,i)=>c.style.setProperty('--o',(-(i*0.53)%4.8).toFixed(2)+'s'));
  const reel=document.getElementById('mu-reel');if(!reel)return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let visible=false;new IntersectionObserver(e=>{visible=e[0].isIntersecting;reel.classList.toggle('idle',!visible)},{rootMargin:'100px'}).observe(reel);
+ let visible=false,run=0,tick=()=>{},last=0;new IntersectionObserver(e=>{visible=e[0].isIntersecting;reel.classList.toggle('idle',!visible);if(visible&&!run){last=performance.now();run=requestAnimationFrame(tick)}},{rootMargin:'100px'}).observe(reel);
  // hover preview: a muted, silent cut of the video itself (desktop only)
  if(matchMedia('(hover:hover) and (pointer:fine)').matches){let t;
   clips.forEach(c=>{c.addEventListener('mouseenter',()=>{clearTimeout(t);t=setTimeout(()=>{if(c.querySelector('iframe'))return;const v=c.dataset.v,st=Math.round((+c.dataset.len||200)*.4);
@@ -2913,13 +2852,13 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
  rows.forEach(r=>{r.el.parentElement.addEventListener('mouseenter',()=>r.hold=true);r.el.parentElement.addEventListener('mouseleave',()=>r.hold=false);
   r.el.addEventListener('focusin',()=>r.hold=true);r.el.addEventListener('focusout',()=>r.hold=false);});
  const measure=()=>rows.forEach(r=>{r.w=r.el.scrollWidth/2;if(r.dir<0&&!r.x)r.x=-r.w*.5});addEventListener('resize',()=>rows.forEach(r=>r.w=0));
- let lastY=scrollY,vel=0,sign=1,last=performance.now();
+ let lastY=scrollY,vel=0,sign=1;
  addEventListener('scroll',()=>{const d=scrollY-lastY;lastY=scrollY;vel+=d;if(d)sign=d>0?1:-1},{passive:true});
- (function tick(now){const dt=Math.min(64,now-last);last=now;vel*=.9;
+ tick=now=>{run=0;const dt=Math.min(64,now-last);last=now;vel*=.9;
   if(visible){if(!rows[0].w)measure();const boost=Math.min(14,Math.abs(vel)*.08);
    rows.forEach(r=>{if(!r.w)return;const sp=r.hold?0:(.035+boost*.035)*dt*r.dir*sign;r.x-=sp;
     if(r.x<=-r.w)r.x+=r.w;if(r.x>0)r.x-=r.w;r.el.style.transform='translate3d('+r.x.toFixed(2)+'px,0,0)';});}
-  requestAnimationFrame(tick);})(last);
+  if(visible)run=requestAnimationFrame(tick);};if(visible&&!run)run=requestAnimationFrame(tick);
 })();
 </script>
 

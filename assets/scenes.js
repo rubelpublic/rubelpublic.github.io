@@ -25,17 +25,15 @@
   add($$('#approach .mind'), (it, q) => set(it.el, '0 0', 'none', (1 - 0.1 * q).toFixed(3), (1 - q).toFixed(3)), { to: 0.7 });
   add($$('#approach .mind .cell'), (it, q) => set(it.el, `${px((it.i % 2 ? 1 : -1) * (small ? 40 : 170) * q)} ${px((it.i < 2 ? -1 : 1) * 70 * q)}`, `${((it.i % 2 ? 1 : -1) * (it.i < 2 ? 1 : -1) * 16 * q).toFixed(2)}deg`, '1'), { ref: $('#mind-grid'), to: 0.42 });
   add($$('#approach .steps li'), (it, q) => set(it.el, '0 0', `${((small ? -9 : -64) * q).toFixed(1)}deg`, '1', clamp(1.3 - q * 1.3).toFixed(3)), { to: 0.6, lag: it => (small ? 0 : it.i * 0.055) });
-  // Paloan: an iris opens from the orb
-  add($$('#paloan .paloan'), (it, q) => { it.el.style.opacity = '1'; it.el.style.clipPath = q < 0.004 ? '' : `circle(${(150 - 138 * q).toFixed(1)}% at ${small ? '50% 18%' : '22% 50%'})`; }, { from: 0.95, to: 0.3 });
-  add($$('#paloan .pa-orb'), (it, q) => set(it.el, '0 0', `${(-200 * q).toFixed(1)}deg`, (1 + 0.5 * q).toFixed(3)), { ref: $('#paloan .paloan'), from: 0.95, to: 0.3 });
-  add($$('#paloan .chips li'), (it, q) => set(it.el, `${px(-50 * q)} 0`, 'none', (1 - q).toFixed(3)), { from: 0.9, to: 0.62, lag: it => it.i * 0.03 });
-  // Voice: every line swings in on a sound wave that dies down
-  add($$('#voice .vo-copy > *'), (it, q) => set(it.el, `${px(Math.sin(q * 11 + it.i * 0.9) * (small ? 26 : 90) * q)} 0`, 'none', '1', clamp(1.2 - q * 1.2).toFixed(3)), { to: 0.56 });
-  add($$('#voice .vo-stage'), (it, q) => set(it.el, '0 0', 'none', (1 - 0.45 * q).toFixed(3), (1 - q).toFixed(3)), { to: 0.45 });
-
-  // Projects: each row is dealt from one stack in the middle, like cards
-  add($$('#pgrid .project-card'), (it, q) => { const side = small ? (it.i % 2 ? 1 : -1) : (it.x + it.w / 2 - W / 2) / W * 2.4;
-    set(it.el, `${px(small ? side * W * 0.16 * q : (W / 2 - it.x - it.w / 2) * q)} ${px(q * (small ? 40 : 90))}`, `${(side * (small ? 7 : 15) * q).toFixed(2)}deg`, (1 - 0.1 * q).toFixed(3)); }, { from: 1.04, to: 0.46 });
+  // Paloan: an iris opens from the glowing P; the words swing in on a sound wave that dies down
+  add($$('#paloan .vo'), (it, q) => { it.el.style.opacity = '1'; it.el.style.clipPath = q < 0.004 ? '' : `circle(${(150 - 138 * q).toFixed(1)}% at ${small ? '50% 24%' : '76% 50%'})`; }, { from: 0.95, to: 0.3 });
+  add($$('#paloan .vo-copy > *'), (it, q) => set(it.el, `${px(Math.sin(q * 11 + it.i * 0.9) * (small ? 26 : 90) * q)} 0`, 'none', '1', clamp(1.2 - q * 1.2).toFixed(3)), { to: 0.56 });
+  add($$('#paloan .vo-stage'), (it, q) => set(it.el, '0 0', `${(-120 * q).toFixed(1)}deg`, (1 - 0.45 * q).toFixed(3)), { ref: $('#paloan .vo'), from: 0.95, to: 0.3 });
+  // Selected work: each case opens like a laptop, the screenshot is the lid; then its facts are laid down one by one
+  add($$('.sw-card'), (it, q) => set(it.el, `0 ${px(q * (small ? 50 : 110))}`, small ? 'none' : `${((it.i - 1) * 5 * q).toFixed(2)}deg`, '1', clamp(1.6 - q * 1.6).toFixed(3)), { from: 1.02, to: 0.62, lag: it => col(it) * 0.1 });
+  $$('.sw-card').forEach((card, n) => { const lag = () => (small ? 0 : n * 0.1);
+    add($$('.sw-shot', card), (it, q) => set(it.el, '0 0', `x ${((small ? -58 : -84) * q).toFixed(1)}deg`, '1'), { ref: card, from: 0.94, to: 0.34, lag });
+    add($$('.sw-facts > div', card), (it, q) => set(it.el, `${px((it.i % 2 ? 1 : -1) * (small ? 24 : 44) * q)} 0`, 'none', '1', clamp(1.2 - q * 1.2).toFixed(3)), { from: 1, to: 0.84, lag: () => lag() * 0.5 }); });
   // Lab: the stage stands up from the floor, the finger keys pop up one after another
   add($$('#hl-stage'), (it, q) => set(it.el, `0 ${px(q * 60)}`, `x ${(56 * q).toFixed(2)}deg`, (1 - 0.18 * q).toFixed(3)), { from: 1.05, to: 0.42 });
   add($$('.hl-keys li'), (it, q) => set(it.el, `0 ${px(q * 34)}`, `${(q * -14).toFixed(1)}deg`, (1 - 0.6 * q).toFixed(3), (1 - q).toFixed(3)), { to: 0.8, lag: it => it.i * 0.022 });
@@ -81,7 +79,7 @@
     for (const it of items) {
       const lag = it.lag(it) * H, a = Math.min(it.top - it.from * H + lag, maxY - (it.from - it.to) * H), p = clamp((y - a) / ((it.from - it.to) * H));
       if (p === it.p) continue; it.p = p; const mv = p > 0 && p < 1; if (mv !== it.mv) { it.mv = mv; it.el.style.willChange = mv ? 'transform, opacity' : ''; } // its own layer only while it moves
-      if (p === 1 && it.el !== shot && it.el !== mp && !it.el.classList.contains('paloan')) rest(it.el); else it.draw(it, 1 - ease(p));
+      if (p === 1 && it.el !== shot && it.el !== mp && it.el.id !== 'voice') rest(it.el); else it.draw(it, 1 - ease(p));
     }
     const b = boxes[4]; if (y + H > b.top && y < b.top + b.h) { const pb = clamp((y - b.top) / Math.max(1, b.h - H));
       cards.forEach((c, i) => { c.style.translate = `0 ${px((i - pb * 5.5) * cardH * 0.2)}`; }); }
@@ -99,7 +97,7 @@
     beams.forEach((b, j) => { b.width = 160; b.height = 160; const c = b.getContext('2d'), im = c.createImageData(160, 160), [r, g, bl, al] = cols[j]; for (let v = 0; v < 160; v++) for (let u = 0; u < 160; u++) { const a = Math.atan2(u - 79.5, v + 4), e = clamp(1 - Math.abs(a) / 0.24), f = clamp(1.12 - v / 140) * clamp(v / 14 + 0.3), i = (v * 160 + u) * 4; im.data[i] = r; im.data[i + 1] = g; im.data[i + 2] = bl; im.data[i + 3] = 255 * al * e * e * (3 - 2 * e) * f; } c.putImageData(im, 0, 0); }); };
   beams.forEach((b, i) => { b.className = 'th-beam b' + i; b.setAttribute('aria-hidden', 'true'); document.body.appendChild(b); }); paintBeams(); new MutationObserver(paintBeams).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   const AIM = [[-16, 22], [24, 6], [-30, 30], [10, -34], [-9, 9], [0, 0], [32, -20], [-22, 26], [14, 34], [-34, -8]]; let lit = false;
-  function lamps() { const f = boxes[0].top, on = clamp((y + H - f) / (H * 0.6)); if (!on && !lit) return; lit = on > 0;
+  function lamps() { if (small) { if (lit !== null) { beams.forEach(b => { b.style.visibility = 'hidden'; }); lit = null; } return; } const f = boxes[0].top, on = clamp((y + H - f) / (H * 0.6)); if (!on && !lit) return; lit = on > 0;
     let i = 0; while (i < boxes.length - 1 && boxes[i + 1].top < y + H * 0.5) i++; const nx = boxes[i + 1], m = nx ? clamp((y + H * 0.95 - nx.top) / (H * 0.45)) : 0, k = m * m * (3 - 2 * m), A = AIM[i], B = AIM[Math.min(i + 1, AIM.length - 1)];
     beams.forEach((b, j) => { b.style.rotate = (A[j] + (B[j] - A[j]) * k).toFixed(2) + 'deg'; b.style.opacity = on.toFixed(3); b.style.visibility = on ? 'visible' : 'hidden'; }); }
 
@@ -107,7 +105,7 @@
   let raf = 0, lastT = 0;
   function frame(now) {
     raf = 0; const dt = Math.min(50, now - (lastT || now)); lastT = now;
-    const goal = scrollY; y += (goal - y) * (1 - Math.exp(-dt / 55)); if (Math.abs(goal - y) < 0.4 || Math.abs(goal - y) > H * 2.5) y = goal;
+    const goal = scrollY; y += (goal - y) * (1 - Math.exp(-dt / (small ? 34 : 55))); if (Math.abs(goal - y) < 0.4 || Math.abs(goal - y) > H * 2.5) y = goal;
     content(); lamps(); if (y !== goal) wake(); else lastT = 0;
   }
   function wake() { if (!raf) raf = requestAnimationFrame(frame); }

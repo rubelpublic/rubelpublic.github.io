@@ -12,7 +12,7 @@ const NOISE = `
 const QUAD = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 
 // height, slope x, slope z, fine grain; repeats without a seam
-export function erosionMap(gl, size) {
+export async function erosionMap(gl, size) {
   const rt = new T.WebGLRenderTarget(size, size, { generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, depthBuffer: false, anisotropy: Math.min(8, gl.capabilities.getMaxAnisotropy()) });
   const m = new T.ShaderMaterial({ vertexShader: QUAD, depthTest: false, toneMapped: false, uniforms: { px: { value: 1 / size } }, fragmentShader: NOISE + `
     varying vec2 vUv; uniform float px;
@@ -23,7 +23,7 @@ export function erosionMap(gl, size) {
       for (int i = 0; i < 3; i++) { vec3 g = gully(p, dir, n); e += a * g.x * slope; dir += vec2(-g.z, g.y) * .55; a *= .5; p *= 2.; n *= 2.; }
       float grain = nd(vUv * 96., 96.).x + .5 * nd(vUv * 192., 192.).x, h = s + e; vec2 g = vec2(dFdx(h), dFdy(h)) / px * .055;
       gl_FragColor = vec4(clamp(h * .9 + .5, 0., 1.), clamp(g * .5 + .5, 0., 1.), clamp(grain * .6 + .5, 0., 1.)); }` });
-  const scene = new T.Scene(), q = new T.Mesh(new T.PlaneGeometry(2, 2), m); q.frustumCulled = false; scene.add(q); gl.setRenderTarget(rt); gl.render(scene, new T.Camera()); gl.setRenderTarget(null); m.dispose(); q.geometry.dispose(); return rt.texture;
+  const scene = new T.Scene(), q = new T.Mesh(new T.PlaneGeometry(2, 2), m); q.frustumCulled = false; scene.add(q); const eye = new T.Camera(); gl.setRenderTarget(rt); await gl.compileAsync(scene, eye).catch(() => {}); /* the shader gets ready beside the page, not in front of it */ gl.setRenderTarget(rt); gl.render(scene, eye); gl.setRenderTarget(null); m.dispose(); q.geometry.dispose(); return rt.texture;
 }
 
 export function floors(rooms, map) {

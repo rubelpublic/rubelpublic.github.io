@@ -83,14 +83,17 @@
         [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); return t; };
       const put = (buf, loc, data) => { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0); };
       const load = async () => {
-        const get = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(() => ok(i), no); i.onerror = no; i.src = u; });
+        // the poses wait as small files and are unpacked away from the page's own thread, one at a time, so nothing stalls on phones
+        const get = u => fetch(u).then(r => r.ok ? r.blob() : Promise.reject());
+        const open = async b => { try { return await createImageBitmap(b, { premultiplyAlpha: 'premultiply' }); } catch (_) { const i = new Image(); i.src = URL.createObjectURL(b); await i.decode(); URL.revokeObjectURL(i.src); return i; } };
+        const upload = async b => { const i = await open(b), t = tex(i); if (i.close) i.close(); return t; };
         try {
           await calmHero();
           const jobs = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c <= MAXC; c++) jobs.push(get(url(r, c)));
           const [w, body, ...imgs] = await Promise.all([fetch('assets/hero/look2/warp.bin').then(r => r.ok ? r.arrayBuffer() : Promise.reject()), get('assets/hero/rubel2.webp'), ...jobs]);
           warp = new Int8Array(w); if (warp.length !== ROWS * COLS * GX * GY * 2 || (await calmHero(), !setup())) return;
-          frames.body = tex(body);
-          for (let k = 0; k < imgs.length; k++) { await calmHero(); frames[k] = tex(imgs[k]); await new Promise(requestAnimationFrame); } // one upload per frame: no stall
+          frames.body = await upload(body);
+          for (let k = 0; k < imgs.length; k++) { await calmHero(); frames[k] = await upload(imgs[k]); await new Promise(requestAnimationFrame); } // one upload per frame: no stall
         } catch (_) { return; } // anything missing: the still photo stays
         face.parentNode.appendChild(cv); on = true; wakeFace();
       };
@@ -280,15 +283,15 @@
     opening: ['welcome', 'Hi, I’m Rubel 👋 Scroll, I’ll show you around.'], brands: ['tea', 'Brands I’ve built and grown. Cha khaben? ☕'],
     portrait: ['proud', 'That’s me: Rubel Miah.'], manifesto: ['chat', 'Brands that talk the way customers talk.'],
     services: ['gears', 'This is what I build for businesses.'], paloan: ['robot', 'Meet Paloan, my AI agent.'],
-    shipped: ['megaphone', 'These are live. Click one!'], projects: ['checklist', 'Every project, in one list.'],
+    shipped: ['megaphone', 'These are live. Click one!'], projects: ['checklist', 'And there is more. Keep going!'],
     'hand-lab': ['down', 'Try this one with your hand ✋'], course: ['test', 'My AI course in Bangla. First 3 lessons free!'],
-    bts: ['camera', 'Behind the camera.'], credits: ['cv', 'Roles I play.'], music: ['ukulele', 'Yes, I sing too 🎵'],
+    bts: ['camera', 'Behind the camera.'], credits: ['cv', 'Made with a little help.'], music: ['ukulele', 'Yes, I sing too 🎵'],
     thoughts: ['write', 'I write down how I think.'], faq: ['question', 'Quick answers, right here.'], contact: ['call', 'Let’s talk. Call or WhatsApp me.'],
   };
   const STEPS = [['listen', 'Step 1: I listen.'], ['decode', 'Step 2: I decode the real need.'], ['frame', 'Step 3: I frame the idea.'], ['design', 'Step 4: Create.'], ['test', 'Step 5: Test, keep the winner.']];
-  const PANELS = { 'p-shop': ['shop', 'Proyojon Shop: China to Bangladesh.'], 'p-ab': ['fashion', 'The AB Wardrobe: kurtis, sold in Banglish.'],
-    'p-vromon': ['travel', 'Proyojon Vromon: travel, hotels, tickets.'], 'p-abashon': ['property', 'Proyojon Abashon: property, built on trust.'],
-    'p-mimai': ['chip', 'MimAI finds your files in any language.'], 'p-prozukti': ['design', 'Proyojon Prozukti: digital products.'],
+  const PANELS = { 'p-myook': ['shop', 'Myook: the clothing brand I founded.'], 'p-ab': ['fashion', 'The AB Wardrobe: kurtis, sold in Banglish.'],
+    'p-city': ['gears', 'A city you can explore. Still a concept.'], 'p-vista': ['property', 'Green Vista: land share you can picture.'],
+    'p-story': ['camera', 'One character, the same in every shot.'], 'p-prozukti': ['design', 'Proyojon Prozukti: digital products.'],
     'p-solutions': ['meeting', 'Proyojon Solutions: advice with an AI intake.'], 'p-gaan': ['ukulele', 'Gaan Banai: making songs with AI.'] };
   const secs = guide ? Object.keys(POSE).concat(['approach', 'reel']).map(id => document.getElementById(id)).filter(Boolean) : [];
   const panels = $$('#reel .panel');
