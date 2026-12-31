@@ -1616,6 +1616,7 @@ img,svg,video{max-width:100%}
 /* prints: paper border, thrown in by scroll, then yours to move */
 .th .prints{position:relative;width:min(100%,1240px);height:100%;display:block}
 .th .rc{--pw:240px;position:absolute;left:50%;top:50%;width:var(--pw);margin:calc(var(--pw)*-.7) 0 0 calc(var(--pw)*-.5);aspect-ratio:auto;padding:calc(var(--pw)*.04) calc(var(--pw)*.04) 0;border-radius:5px;overflow:visible;background:#F7F2E8;box-shadow:0 1px 2px rgba(0,0,0,.35),0 22px 44px -16px rgba(0,0,0,.6);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.th .prints.fly .rc{will-change:transform}
 .th .rc.held{cursor:grabbing;box-shadow:0 2px 4px rgba(0,0,0,.3),0 46px 80px -20px rgba(0,0,0,.75)}
 .th .rc img{height:auto;aspect-ratio:4/5;border-radius:2px;pointer-events:none}
 .th .rc::after,.th .rc .shade{display:none}

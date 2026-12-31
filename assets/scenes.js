@@ -71,7 +71,7 @@
 
   // where each print lands: [x, y, turn] as a share of the table
   const LAND = [[-0.37, -0.06, -7], [-0.23, 0.09, 4], [-0.075, -0.07, -3], [0.08, 0.08, 6], [0.23, -0.06, -5], [0.37, 0.07, 8]], LANDS = [[-0.2, -0.25, -7], [0.2, -0.21, 5], [-0.17, 0.0, 4], [0.21, 0.04, -6], [-0.19, 0.25, -4], [0.18, 0.28, 7]];
-  const own = cards.map(() => ({ x: 0, y: 0, up: 0 })); let topZ = 10, thrown = -1;
+  const own = cards.map(() => ({ x: 0, y: 0, up: 0 })); let topZ = 10, thrown = -1, flying = false, ready = false;
   function lay(i) { const c = cards[i], o = own[i], [lx, ly, turn] = (small ? LANDS : LAND)[i], q = 1 - clamp((thrown - i * 0.135) / 0.3), f = q * q * q, side = i % 2 ? 1 : -1;
     c.style.visibility = q === 1 ? 'hidden' : ''; c.style.translate = `${px(lx * stW + side * W * 0.75 * f + o.x)} ${px(ly * stH + H * 0.55 * f + o.y)}`; c.style.rotate = ((turn + side * 70 * f) * (1 - o.up)).toFixed(2) + 'deg'; c.style.scale = (1 + 0.35 * f + 0.22 * o.up).toFixed(3); }
   cards.forEach((c, i) => { let sx, sy, bx, by, moved, vx = 0, vy = 0, lt = 0, on = false; const o = own[i];
@@ -109,7 +109,8 @@
       if (p === it.p) continue; it.p = p; const mv = p > 0 && p < 1; if (mv !== it.mv) { it.mv = mv; it.el.style.willChange = mv ? 'transform, opacity' : ''; } // its own layer only while it moves
       if (p === 1 && it.el !== shot && it.el !== mp && it.el.id !== 'voice') rest(it.el); else it.draw(it, 1 - ease(p));
     }
-    const b = boxes[0]; if (y + H > b.top && y < b.top + b.h) { const t = clamp((y - b.top + H * 0.45) / Math.max(1, b.h - H * 0.55 - H * 0.12)); if (t !== thrown) { thrown = t; cards.forEach((c, i) => lay(i)); } }
+    const b = boxes[0], fly = y + H * 1.8 > b.top && y < b.top + b.h && thrown < 1; if (fly !== flying) { flying = fly; const t = $('#prints'); t.classList.toggle('fly', fly); if (fly && !ready) { ready = true; cards.forEach(c => { const m = $('img', c); m.loading = 'eager'; if (m.decode) m.decode().catch(() => {}); }); } }
+    if (y + H > b.top && y < b.top + b.h) { const t = clamp((y - b.top + H * 0.45) / Math.max(1, b.h - H * 0.55 - H * 0.12)); if (t !== thrown) { thrown = t; cards.forEach((c, i) => lay(i)); } }
     const c = boxes[1], near = y + H * 1.3 > c.top && y < c.top + c.h; if (near !== cloudOn) { cloudOn = near; cloud.classList.toggle('on', near); }
     if (lines.length && y + H > c.top && y < c.top + c.h) {
       const p = clamp((y - c.top + H * 0.55) / Math.max(1, c.h - H * 0.45)), R = H * 0.42, off = p * (rollH + H * 0.3) - H * 0.3; let g = -1; groups.forEach((i, j) => { if (lineY[i] <= off + 70) g = j; }); if (g !== nowG) { nowG = g; [...rail.children].forEach((b, j) => b.classList.toggle('on', j === g)); }
