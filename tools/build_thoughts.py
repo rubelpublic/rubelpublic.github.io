@@ -291,7 +291,7 @@ def build_home_strip(posts):
     cards = ''.join(f'''
       <article class="reveal project-card"><span class="num mono">{nice_date(q["date"])} · {q["minutes"]} min read</span><h3><a href="/thoughts/{q["slug"]}/">{esc(q["title"])}</a></h3><p>{esc(q["description"])}</p><a class="go" href="/thoughts/{q["slug"]}/">Read →</a></article>''' for q in posts)
     block = f'''
-  <section class="project-index" id="thoughts" data-scene="Thoughts">
+  <section class="project-index" id="thoughts" data-scene="Thoughts"><i class="rr-stop" data-stop="thoughts" aria-hidden="true"></i>
     <p class="mono" data-scramble>Thoughts · latest writing</p>
     <h2>How I think, written down.</h2>
     <div class="project-grid">{cards}

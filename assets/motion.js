@@ -178,7 +178,7 @@
   let lastScrollT = 0, idleT = 0; const IDLE = 1100; // scroll stops -> the badge rolls home to the header; scroll again -> it rolls back out
   addEventListener('scroll', () => { lastScrollT = performance.now(); clearTimeout(idleT); idleT = setTimeout(() => kick(), IDLE + 40); }, { passive: true });
   function dock() { S.on = false; S.parked = false; if (!wasUndocked) return; wasUndocked = false; fly.style.opacity = 0; home.style.opacity = ''; }
-  const stopSize = el => el.dataset.stop === 'brands' ? (lite ? Math.round(clamp(W * 0.36, 120, 170)) : Math.round(clamp(W * 0.15, 170, 240))) : lite ? 64 : Math.round(clamp(W * 0.1, 110, 160));
+  const stopSize = el => el.dataset.stop === 'brands' ? (lite ? Math.round(clamp(W * 0.36, 120, 170)) : Math.round(clamp(W * 0.15, 170, 240))) : lite ? 46 : Math.round(clamp(W * 0.1, 110, 160));
   function measureJourney() {
     if (!flyOn) return;
     const sec = el => el.closest('section') || el;
@@ -209,7 +209,7 @@
     const arc = Math.sin(e * Math.PI) * Math.min(len * 0.12, W * 0.08);
     let size = lerp(A.s, B.s, e) * (1 + 0.05 * Math.sin(e * Math.PI));
     const half = size * 0.62 + 8;
-    const x = clamp(lerp(A.x, B.x, e) + nx * arc, half, W - half), y = clamp(lerp(A.y, B.y, e) + ny * arc, half + 56, H - half - (W > 760 ? 200 : 170)); // rides along on screen, above the Paloan button
+    const x = clamp(lerp(A.x, B.x, e) + nx * arc, half, W - half), y = clamp(lerp(A.y, B.y, e) + ny * arc, half + (lite ? 44 : 56), H - half - (W > 760 ? 200 : 170)); // rides along on screen, above the Paloan button
     // a real wheel: rotation = distance rolled / radius, carried over from stop to stop (it never unwinds)
     const R = 58, legs = [head, ...pts, head];
     let rolled = 0; for (let i = 0; i < seg; i++) { const p0 = legs[i], p1 = legs[i + 1]; rolled += Math.hypot(p1.x - p0.x, p1.y - p0.y) * (p1.x >= p0.x ? 1 : -1); }
@@ -284,6 +284,7 @@
     portrait: ['proud', 'That’s me: Rubel Miah.'], manifesto: ['chat', 'Brands that talk the way customers talk.'],
     services: ['gears', 'This is what I build for businesses.'], paloan: ['robot', 'Meet Paloan, my AI agent.'],
     shipped: ['megaphone', 'These are live. Click one!'], projects: ['checklist', 'And there is more. Keep going!'],
+    about: ['welcome', 'Nice to meet you properly 👋'], how: ['decode', 'No magic. Let me show you.'], learn: ['tea', 'Take a tea break with me ☕'], talk: ['listen', 'Your turn. I’m listening.'],
     'hand-lab': ['down', 'Try this one with your hand ✋'], course: ['test', 'My AI course in Bangla. First 3 lessons free!'],
     bts: ['camera', 'Behind the camera.'], credits: ['cv', 'The right tool for each job.'], music: ['ukulele', 'Yes, I sing too 🎵'],
     thoughts: ['write', 'I write down how I think.'], faq: ['question', 'Quick answers, right here.'], contact: ['call', 'Let’s talk. Call or WhatsApp me.'],
