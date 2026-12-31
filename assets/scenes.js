@@ -60,9 +60,15 @@
   add($$('#contact .c-left > *'), (it, q) => set(it.el, `${px(-46 * q)} ${px(q * 30)}`, 'none', '1', clamp(1.15 - q * 1.15).toFixed(3)), { to: 0.78 });
   add($$('#brief'), (it, q) => set(it.el, `0 ${px(q * 20)}`, `x ${(-72 * q).toFixed(1)}deg`, '1'), { from: 1, to: 0.5 });
 
-  // Behind the scenes: the ring becomes a spiral staircase. Credits: the lines ride on a turning drum
-  const bts = secs[4], cards = $$('#ring .rc'), cred = secs[5], roll = $('.roll', cred), lines = roll ? [...roll.children] : [];
-  let lineY = [], rollH = 1, cardH = 300, boxes = [];
+  // Behind the scenes: six slim photo windows, scroll opens them one by one. Credits: the lines ride on a turning drum
+  const bts = secs[4], cards = $$('#strip .rc'), cred = secs[5], roll = $('.roll', cred), lines = roll ? [...roll.children] : [];
+  let lineY = [], rollH = 1, wide = 3, boxes = [];
+
+  cards.forEach((c, i) => c.addEventListener('click', () => scrollTo({ top: boxes[4].top + i / (cards.length - 1) * (boxes[4].h - H), behavior: 'smooth' })));
+  // tools: a short index beside the drum, it follows the scroll and jumps on click
+  const groups = lines.map((l, i) => l.classList.contains('cr-g') ? i : -1).filter(i => i >= 0), rail = document.createElement('nav'); let nowG = -1; rail.className = 'cr-rail'; rail.setAttribute('aria-label', 'Tools by job');
+  groups.forEach(i => { const b = document.createElement('button'); b.type = 'button'; b.textContent = lines[i].textContent; b.addEventListener('click', () => { const c = boxes[5], p = (lineY[i] + 60 + H * 0.3) / (rollH + H * 0.3); scrollTo({ top: c.top - H * 0.55 + p * (c.h - H * 0.45), behavior: 'smooth' }); }); rail.appendChild(b); });
+  if (groups.length) $('.stick', cred).appendChild(rail);
 
   // ---------- measuring: offsets only, so running animations never disturb the numbers ----------
   const place = el => { let t = 0, l = 0; for (let e = el; e; e = e.offsetParent) { if (!e.classList.contains('stick')) t += e.offsetTop; l += e.offsetLeft; } return [t, l]; };
@@ -71,7 +77,7 @@
     boxes = secs.map(s => ({ top: place(s)[0], h: s.offsetHeight }));
     items.forEach(it => { const [t, l] = place(it.ref); it.top = t; it.x = l; it.w = it.el.offsetWidth; it.p = -1;
       it.col = it.el.parentElement ? Math.round((it.el.offsetLeft - it.el.parentElement.firstElementChild.offsetLeft) / Math.max(1, it.w)) : 0; });
-    cardH = cards[0] ? cards[0].offsetHeight : 300;
+    const strip = $('#strip'); if (strip) { const T = strip.clientWidth, gap = parseFloat(getComputedStyle(strip).columnGap) || 0, n = cards.length, open = Math.min(strip.clientHeight * 0.8, T * 0.64); wide = open / Math.max(1, (T - open - gap * (n - 1)) / (n - 1)); strip.style.setProperty('--ow', open.toFixed(0) + 'px'); }
     lineY = lines.map(l => l.offsetTop - lines[0].offsetTop + l.offsetHeight / 2); rollH = lineY[lineY.length - 1] || 1;
     wake();
   }
@@ -82,9 +88,10 @@
       if (p === 1 && it.el !== shot && it.el !== mp && it.el.id !== 'voice') rest(it.el); else it.draw(it, 1 - ease(p));
     }
     const b = boxes[4]; if (y + H > b.top && y < b.top + b.h) { const pb = clamp((y - b.top) / Math.max(1, b.h - H));
-      cards.forEach((c, i) => { c.style.translate = `0 ${px((i - pb * 5.5) * cardH * 0.2)}`; }); }
+      const f = pb * (cards.length - 1), k0 = Math.floor(f), t = clamp((f - k0 - 0.25) / 0.5), at = k0 + t * t * (3 - 2 * t), come = 1 - ease(clamp((y + H - b.top) / H));
+      cards.forEach((c, i) => { const k = Math.max(0, 1 - Math.abs(i - at)), s = c.style; s.flexGrow = (1 + (wide - 1) * k).toFixed(3); s.setProperty('--k', k.toFixed(3)); s.translate = come ? `0 ${px((i % 2 ? 1 : -1) * H * 0.3 * come)}` : ''; }); }
     const c = boxes[5]; if (lines.length && y + H > c.top && y < c.top + c.h) {
-      const p = clamp((y - c.top + H * 0.55) / Math.max(1, c.h - H * 0.45)), R = H * 0.42, off = p * (rollH + H * 0.3) - H * 0.3;
+      const p = clamp((y - c.top + H * 0.55) / Math.max(1, c.h - H * 0.45)), R = H * 0.42, off = p * (rollH + H * 0.3) - H * 0.3; let g = -1; groups.forEach((i, j) => { if (lineY[i] <= off + 70) g = j; }); if (g !== nowG) { nowG = g; [...rail.children].forEach((b, j) => b.classList.toggle('on', j === g)); }
       lines.forEach((l, i) => { const a = (lineY[i] - off) / R, on = Math.abs(a) < 1.5, s = l.style;
         s.visibility = on ? '' : 'hidden'; if (!on) return;
         s.translate = `0 ${px(R * Math.sin(a) - lineY[i])} ${px(R * Math.cos(a) - R)}`; s.rotate = `x ${(-a * 57.3).toFixed(1)}deg`; s.opacity = Math.pow(Math.max(0, Math.cos(a)), 1.3).toFixed(3); }); }

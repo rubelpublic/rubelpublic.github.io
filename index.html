@@ -1189,7 +1189,7 @@ html{scroll-behavior:smooth}
 @media (max-width:560px){.svc-grid{grid-template-columns:1fr}}
 
 /* ---------- SC 03 Reel ---------- */
-#reel{height:290vh}
+#reel{height:370vh}
 #reel .stick{display:block}
 .track{display:flex;height:100%;will-change:transform}
 .panel{--vis:1;--lp:0;flex:0 0 100vw;height:100%;position:relative;overflow:hidden;background:var(--bg);color:var(--fg);
@@ -1254,6 +1254,21 @@ html{scroll-behavior:smooth}
 .win .ln{--t:1;white-space:nowrap;overflow:hidden;clip-path:inset(0 calc((1 - var(--t)) * 100%) 0 0)}
 .win .ln b{color:#B9A6FF;font-weight:500}
 .caret{display:inline-block;width:8px;height:1.1em;vertical-align:-3px;background:#B9A6FF;animation:blink 1s steps(2) infinite}
+
+/* Panel: the lab wall */
+.p-lab{--bg:#101A1F;--fg:#EDE6D8;--ac:#F2A93B;--ghost:rgba(242,169,59,.1);--chip:rgba(242,169,59,.4);grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}
+.p-lab .p-in h2{font-size:clamp(34px,min(4.6vw,9vh),68px)}
+.art.labwall{height:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px);place-items:stretch}
+.lw{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;align-content:start;color:inherit;text-decoration:none;opacity:clamp(0,calc(var(--vis)*2.4 - var(--n)*.09),1);translate:0 calc((1 - var(--vis))*(30px + var(--n)*9px));transition:scale .25s}
+.lw img{width:100%;height:auto;aspect-ratio:16/10;max-height:15vh;object-fit:cover;object-position:top;border-radius:9px;box-shadow:0 0 0 1px rgba(237,230,216,.14);margin-bottom:6px}
+.lw b{font-family:var(--display);font-weight:600;font-size:clamp(13px,1.15vw,16px);line-height:1.2}.lw span{font-size:12px;opacity:.7}
+.lw:hover b,.lw:focus-visible b{color:var(--ac)}.lw:hover{scale:1.04}
+.flat .p-lab{grid-template-columns:minmax(0,1fr)}.flat #reel .labwall,.flat .labwall{height:auto!important;min-height:0}.flat .lw img{max-height:none}
+@media (max-width:760px){.art.labwall{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
+/* Panel: the world, frames flying toward you */
+.p-world{--bg:#0C1D2B;--fg:#EAF2F7;--ac:#8FD0E8;--ghost:rgba(143,208,232,.13);--chip:rgba(143,208,232,.4)}
+.wf{position:relative;width:min(100%,560px);aspect-ratio:16/9}
+.wf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;box-shadow:0 18px 50px -14px rgba(0,0,0,.7);transform:translate(calc((var(--n) - 1.5)*(4% + var(--vis)*7%)),calc((var(--n) - 1.5)*(3% + var(--vis)*13%))) scale(calc(.5 + var(--n)*.07)) rotate(calc((1 - var(--vis))*(var(--n) - 1.5)*9deg))}
 
 /* ---------- SC 04 Course ---------- */
 #course{height:112vh;--p:0}
@@ -1587,31 +1602,31 @@ img,svg,video{max-width:100%}
   .btn{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s,translate .35s cubic-bezier(.2,.8,.2,1)}
   .social a,.theme-btn,.nav .nav-cta,.tabs button{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,color .3s,background .3s,translate .35s cubic-bezier(.2,.8,.2,1)}
 }
-/* ---- Behind the scenes: 3D photo reel turned by scroll ---- */
+/* ---- Behind the scenes: six photo windows opened by scroll ---- */
 #bts{height:138vh;--p:0}
 #bts .stick{display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;gap:6px;padding:calc(7vh * var(--lb,0) + 76px) var(--gut) 28px}
 .bts-head{text-align:center;display:grid;gap:8px;max-width:760px;justify-items:center}
 .bts-head .mono{margin:0;color:var(--marigold)}
 .bts-head h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(30px,min(5vw,7.5vh),72px);line-height:1;letter-spacing:-.035em}
 .bts-head .bts-sub{margin:0;color:var(--muted);font-size:clamp(14px,1.3vw,17px)}
-.ring-stage{width:100%;height:100%;min-height:0;display:grid;place-items:center;perspective:1700px;perspective-origin:50% 35%}
-.ring{--w:clamp(140px,min(21vw,36vh),300px);--r:calc(var(--w) * 1.08);position:relative;width:var(--w);aspect-ratio:4/5;transform-style:preserve-3d;
-  transform:translateZ(calc(var(--r) * -1)) rotateX(-7deg) rotateY(calc(var(--p) * -330deg + 8deg));will-change:transform}
-.rc{position:absolute;inset:0;margin:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;transform:rotateY(calc(var(--i) * 60deg)) translateZ(var(--r));
-  box-shadow:0 40px 70px -30px rgba(0,0,0,.7);background:var(--ink-2)}
+.strip{width:min(100%,980px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rc{position:relative;margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--ink-2)}
 .rc img{width:100%;height:100%;object-fit:cover;display:block}
+/* six slim windows; scroll opens one at a time */
+.th .strip{width:min(100%,1240px);height:min(100%,600px);display:flex;gap:clamp(5px,.8vw,12px)}
+.th .rc{flex:1 1 0;min-width:0;aspect-ratio:auto;contain:strict;cursor:pointer}
+.th .rc img{position:absolute;left:50%;top:0;width:var(--ow,400px);max-width:none;min-width:100%;translate:-50% 0}
+.th .rc figcaption{right:auto;width:calc(var(--ow,400px) - 28px);opacity:var(--k,0)}
+.th .rc::before{content:attr(data-t);position:absolute;z-index:2;left:50%;bottom:18px;writing-mode:vertical-rl;translate:-50% 0;rotate:180deg;color:#EDE6D8;font-family:var(--display);font-weight:600;font-size:clamp(14px,1.3vw,18px);white-space:nowrap;opacity:calc(1 - var(--k,0)*2.5)}
+@media (max-width:760px){.th .rc::before{content:none}.th .rc{border-radius:12px}}
 .rc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,10,12,.8),transparent 46%);pointer-events:none}
-.rc .shade{position:absolute;inset:0;background:#05090b;opacity:calc(.72 - var(--face,1) * .72);pointer-events:none;z-index:1}
+.rc .shade{position:absolute;inset:0;background:#05090b;opacity:calc(.5 - var(--k,1)*.5);pointer-events:none;z-index:1}
 .rc figcaption{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;color:#EDE6D8;display:grid;gap:2px}
 .rc figcaption b{font-family:var(--display);font-weight:600;font-size:clamp(14px,1.3vw,18px);letter-spacing:-.01em}
-.rc figcaption span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--marigold)}
-.ring-floor{position:absolute;width:calc(var(--w) * 3.1);height:calc(var(--w) * 3.1);left:50%;top:100%;transform:translate(-50%,-50%) rotateX(90deg);
-  background:radial-gradient(closest-side,color-mix(in srgb,var(--marigold) 22%,transparent),transparent);pointer-events:none}
+.rc figcaption span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#F2A93B}
 .still #bts{height:auto}
-.still .ring{transform:none;width:100%;max-width:980px;aspect-ratio:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.still .rc{position:relative;transform:none;aspect-ratio:4/5;backface-visibility:visible}
-.still .rc .shade,.still .ring-floor{display:none}
-@media (max-width:760px){.still .ring{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html:not(.th) .rc .shade{display:none}
+@media (max-width:760px){html:not(.th) .strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ---- decode text ---- */
 [data-scramble]{font-variant-ligatures:none}
 /* ---- cursor glow + magnetic buttons (desktop) ---- */
@@ -1723,11 +1738,18 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
 .kk-veil i{flex:1;height:101%;margin-inline:-.5px;background:var(--ink);transform:scaleY(clamp(0,calc(var(--q,0) * 1.9 * var(--k)),1))}
 .th .mu-side{perspective:1200px}.th .mu-album{transform-origin:100% 50%}
 .th #contact{perspective:1600px}.th #brief{transform-origin:50% 0}
-.th #bts{height:170vh}.th .bts-head{position:relative;z-index:3}
-.th #credits{height:190vh}
+.th #bts{height:250vh}.th .bts-head{position:relative;z-index:3}
+.th #credits{height:330vh}
 .th #credits .stick{perspective:900px}
+.cr-l{margin:-14px 0 6px;color:var(--muted);font-size:clamp(15px,1.3vw,18px)}
+.cr-g{margin:26px 0 0;font-family:var(--display);font-weight:700;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.02em;color:var(--marigold)}
+html:not(.th) #credits{height:auto}html:not(.th) #credits .stick{position:static;height:auto;padding-block:96px}html:not(.th) .roll{transform:none}
+.cr-rail{display:none}
+@media (min-width:1080px){.th .cr-rail{position:absolute;z-index:2;left:var(--gut);top:50%;translate:0 -50%;display:grid;gap:4px;justify-items:start}
+.cr-rail button{all:unset;cursor:pointer;padding:6px 0;font-size:14px;color:var(--muted);transition:color .25s,translate .25s}
+.cr-rail button:hover,.cr-rail button.on{color:var(--paper)}.cr-rail button.on{translate:12px 0;color:var(--marigold)}.cr-rail button:focus-visible{outline:2px solid var(--marigold);outline-offset:4px;border-radius:4px}}
 .th .roll{position:absolute;inset:50% 0 auto;transform:none;transform-style:preserve-3d}
-@media (max-width:760px){.th #bts{height:150vh}.th #credits{height:170vh}}
+@media (max-width:760px){.th #bts{height:230vh}.th #credits{height:310vh}}
 </style>
 </head>
 <body>
@@ -2023,6 +2045,28 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
     <div class="stick">
       <div class="track" id="track">
 
+        <article class="panel p-lab">
+          <div class="ghost" aria-hidden="true">LAB</div>
+          <div class="p-in">
+            <p class="kind mono">From my lab · open any of them</p>
+            <h2>Everything I’ve built.</h2>
+            <p class="desc">Twelve things that started as “what if” and now open in your browser.</p>
+          </div>
+          <div class="art labwall"><a class="lw" style="--n:0" href="/lab/hand-particles/" target="_blank" rel="noopener"><img src="assets/lab/hand.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>Hand Particles</b><span>Lab · hand tracking</span></a><a class="lw" style="--n:1" href="https://korkosh.vercel.app/" target="_blank" rel="noopener"><img src="assets/lab/korkosh.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>Korkosh</b><span>Voice &amp; song tool</span></a><a class="lw" style="--n:2" href="/world/" target="_blank" rel="noopener"><img src="assets/lab/world.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>The World I Build</b><span>Scroll film</span></a><a class="lw" style="--n:3" href="#shipped"><img src="assets/lab/tour.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>Walk-in 3D Studio</b><span>three.js</span></a><a class="lw" style="--n:4" href="https://rubelpublic.github.io/paloan-jewelry-cad/" target="_blank" rel="noopener"><img src="assets/lab/cad.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>Paloan Jewelry CAD</b><span>Open-source CAD</span></a><a class="lw" style="--n:5" href="https://mimai.onrender.com/" target="_blank" rel="noopener"><img src="assets/lab/mimai.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>MimAI</b><span>AI file assistant</span></a><a class="lw" style="--n:6" href="https://blood-connect-d3289.web.app/" target="_blank" rel="noopener"><img src="assets/lab/blood.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>BloodConnect</b><span>Public service</span></a><a class="lw" style="--n:7" href="https://myook.web.app/" target="_blank" rel="noopener"><img src="assets/lab/myook.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>MYOOK Business</b><span>Shop app</span></a><a class="lw" style="--n:8" href="/studio/#women" data-studio="women"><img src="assets/lab/women.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>Women’s Studio</b><span>AI product photos</span></a><a class="lw" style="--n:9" href="/studio/#men" data-studio="men"><img src="assets/lab/men.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>Men’s Studio</b><span>AI product photos</span></a><a class="lw" style="--n:10" href="https://share.gemini.google/JwUKwuxbEID3" target="_blank" rel="noopener"><img src="assets/lab/chef.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>DeshiChef AI</b><span>Bangla recipes</span></a><a class="lw" style="--n:11" href="https://paloan-academy.netlify.app/" target="_blank" rel="noopener"><img src="assets/lab/academy.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>Paloan Academy</b><span>AI lessons</span></a></div>
+        </article>
+
+        <article class="panel p-world">
+          <div class="ghost" aria-hidden="true">WORLD</div>
+          <div class="p-in">
+            <p class="kind mono">Scroll film · AI images and video</p>
+            <h2>The World I Build</h2>
+            <p class="desc">My projects as one flight. You scroll, the camera flies from place to place.</p>
+            <ul class="chips"><li>ChatGPT images</li><li>Google Flow</li><li>Canvas</li></ul>
+            <a class="go" href="/world/">Take the flight →</a>
+          </div>
+          <div class="art" aria-hidden="true"><div class="wf"><img src="assets/lab/w8.webp" style="--n:0" alt="" width="800" height="450" loading="lazy" decoding="async"><img src="assets/lab/w5.webp" style="--n:1" alt="" width="800" height="450" loading="lazy" decoding="async"><img src="assets/lab/w3.webp" style="--n:2" alt="" width="800" height="450" loading="lazy" decoding="async"><img src="assets/lab/w1.webp" style="--n:3" alt="" width="800" height="450" loading="lazy" decoding="async"></div></div>
+        </article>
+
         <article class="panel p-myook">
           <div class="ghost" aria-hidden="true">MYOOK</div>
           <div class="p-in">
@@ -2235,18 +2279,15 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       <div class="bts-head">
         <p class="mono" data-scramble>Behind the scenes</p>
         <h2>The person behind the work.</h2>
-        <p class="bts-sub">On stage, in the studio, out in the city. Keep scrolling to turn the reel.</p>
+        <p class="bts-sub">On stage, in the studio, out in the city. Scroll to open each photo, or tap one.</p>
       </div>
-      <div class="ring-stage">
-        <div class="ring" id="ring">
-          <figure class="rc" style="--i:0"><img src="assets/bts/stage.webp" alt="Rapar Rubel speaking at a podium in a dark suit" width="640" height="800" loading="lazy" decoding="async"><span class="shade"></span><figcaption><span>Sharing what works</span><b>On stage</b></figcaption></figure>
-          <figure class="rc" style="--i:1"><img src="assets/bts/studio.webp" alt="Rapar Rubel in a studio wearing glasses and a black fleece" width="640" height="800" loading="lazy" decoding="async"><span class="shade"></span><figcaption><span>Making AI lessons in Bangla</span><b>In the studio</b></figcaption></figure>
-          <figure class="rc" style="--i:2"><img src="assets/bts/night.webp" alt="Rapar Rubel at night in a city street wearing a cap and sunglasses" width="640" height="800" loading="lazy" decoding="async"><span class="shade"></span><figcaption><span>Where ideas show up</span><b>City nights</b></figcaption></figure>
-          <figure class="rc" style="--i:3"><img src="assets/bts/offduty.webp" alt="Rapar Rubel smiling in a white T-shirt and flat cap" width="640" height="800" loading="lazy" decoding="async"><span class="shade"></span><figcaption><span>Same curiosity</span><b>Off duty</b></figcaption></figure>
-          <figure class="rc" style="--i:4"><img src="assets/bts/neon.webp" alt="Rapar Rubel posing under neon city lights" width="640" height="800" loading="lazy" decoding="async"><span class="shade"></span><figcaption><span>Always looking up</span><b>In the neon</b></figcaption></figure>
-          <figure class="rc" style="--i:5"><img src="assets/bts/homies.webp" alt="Rapar Rubel seen from behind in a sweatshirt that reads The Homies, knowledge can change" width="640" height="800" loading="lazy" decoding="async"><span class="shade"></span><figcaption><span>Back to the people</span><b>Knowledge can change</b></figcaption></figure>
-          <div class="ring-floor" aria-hidden="true"></div>
-        </div>
+      <div class="strip" id="strip">
+        <figure class="rc" data-t="On stage"><img src="assets/bts/stage.webp" alt="Rapar Rubel speaking at a podium in a dark suit" width="640" height="800" loading="lazy" decoding="async"><span class="shade"></span><figcaption><span>Sharing what works</span><b>On stage</b></figcaption></figure>
+        <figure class="rc" data-t="In the studio"><img src="assets/bts/studio.webp" alt="Rapar Rubel in a studio wearing glasses and a black fleece" width="640" height="800" loading="lazy" decoding="async"><span class="shade"></span><figcaption><span>Making AI lessons in Bangla</span><b>In the studio</b></figcaption></figure>
+        <figure class="rc" data-t="City nights"><img src="assets/bts/night.webp" alt="Rapar Rubel at night in a city street wearing a cap and sunglasses" width="640" height="800" loading="lazy" decoding="async"><span class="shade"></span><figcaption><span>Where ideas show up</span><b>City nights</b></figcaption></figure>
+        <figure class="rc" data-t="Off duty"><img src="assets/bts/offduty.webp" alt="Rapar Rubel smiling in a white T-shirt and flat cap" width="640" height="800" loading="lazy" decoding="async"><span class="shade"></span><figcaption><span>Same curiosity</span><b>Off duty</b></figcaption></figure>
+        <figure class="rc" data-t="In the neon"><img src="assets/bts/neon.webp" alt="Rapar Rubel posing under neon city lights" width="640" height="800" loading="lazy" decoding="async"><span class="shade"></span><figcaption><span>Always looking up</span><b>In the neon</b></figcaption></figure>
+        <figure class="rc" data-t="Knowledge can change"><img src="assets/bts/homies.webp" alt="Rapar Rubel seen from behind in a sweatshirt that reads The Homies, knowledge can change" width="640" height="800" loading="lazy" decoding="async"><span class="shade"></span><figcaption><span>Back to the people</span><b>Knowledge can change</b></figcaption></figure>
       </div>
     </div>
   </section>
@@ -2257,14 +2298,42 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
       <div class="roll">
         <p class="pres mono">A Rapar Rubel production</p>
         <img class="cmono" loading="lazy" src="assets/mark.png" alt="" aria-hidden="true" width="97" height="74"><h3>Rapar Rubel</h3>
+        <p class="cr-l">The tools I use, and what I use each one for.</p>
+        <h4 class="cr-g" id="tk-0">Thinking and planning</h4>
         <div class="credit"><span class="r">AI co-pilot</span><span class="dot"></span><span class="n">Paloan</span></div>
+        <div class="credit"><span class="r">Plans and long thinking</span><span class="dot"></span><span class="n">Claude</span></div>
+        <div class="credit"><span class="r">Ideas and second opinions</span><span class="dot"></span><span class="n">ChatGPT</span></div>
+        <div class="credit"><span class="r">Research and quick answers</span><span class="dot"></span><span class="n">Gemini</span></div>
+        <h4 class="cr-g" id="tk-1">Building apps and websites</h4>
         <div class="credit"><span class="r">Engineering partner</span><span class="dot"></span><span class="n">Claude Code</span></div>
-        <div class="credit"><span class="r">Voice</span><span class="dot"></span><span class="n">ElevenLabs</span></div>
-        <div class="credit"><span class="r">Studio apps</span><span class="dot"></span><span class="n">Gemini</span></div>
-        <div class="credit"><span class="r">3D</span><span class="dot"></span><span class="n">three.js</span></div>
-        <div class="credit"><span class="r">Hand tracking</span><span class="dot"></span><span class="n">MediaPipe</span></div>
+        <div class="credit"><span class="r">Second coding desk</span><span class="dot"></span><span class="n">Antigravity</span></div>
+        <div class="credit"><span class="r">Code editor</span><span class="dot"></span><span class="n">VS Code</span></div>
+        <div class="credit"><span class="r">Versions and publishing</span><span class="dot"></span><span class="n">GitHub</span></div>
+        <div class="credit"><span class="r">Mini AI apps</span><span class="dot"></span><span class="n">Gemini apps</span></div>
+        <h4 class="cr-g" id="tk-2">Images and design</h4>
+        <div class="credit"><span class="r">AI images</span><span class="dot"></span><span class="n">ChatGPT · Nano Banana</span></div>
+        <div class="credit"><span class="r">Photo editing</span><span class="dot"></span><span class="n">Photoshop</span></div>
+        <div class="credit"><span class="r">Logos and print</span><span class="dot"></span><span class="n">Illustrator</span></div>
+        <h4 class="cr-g" id="tk-3">Video and motion</h4>
+        <div class="credit"><span class="r">AI video</span><span class="dot"></span><span class="n">Google Flow · Veo</span></div>
+        <div class="credit"><span class="r">Cutting reels</span><span class="dot"></span><span class="n">CapCut</span></div>
+        <div class="credit"><span class="r">Making a portrait move</span><span class="dot"></span><span class="n">LivePortrait</span></div>
+        <h4 class="cr-g" id="tk-4">Voice, music and typing</h4>
+        <div class="credit"><span class="r">Voice agent</span><span class="dot"></span><span class="n">ElevenLabs</span></div>
+        <div class="credit"><span class="r">Cleaning voice, mastering songs</span><span class="dot"></span><span class="n">Korkosh</span></div>
         <div class="credit"><span class="r">Noise removal</span><span class="dot"></span><span class="n">RNNoise</span></div>
-        <div class="credit"><span class="r">Stages</span><span class="dot"></span><span class="n">Firebase · Render · Netlify</span></div>
+        <div class="credit"><span class="r">Typing by voice</span><span class="dot"></span><span class="n">Wispr Flow</span></div>
+        <div class="credit"><span class="r">Typing in Bangla</span><span class="dot"></span><span class="n">Avro Keyboard</span></div>
+        <h4 class="cr-g" id="tk-5">3D and interaction</h4>
+        <div class="credit"><span class="r">3D scenes</span><span class="dot"></span><span class="n">three.js</span></div>
+        <div class="credit"><span class="r">Hand tracking</span><span class="dot"></span><span class="n">MediaPipe</span></div>
+        <h4 class="cr-g" id="tk-6">Automation</h4>
+        <div class="credit"><span class="r">Workflows between apps</span><span class="dot"></span><span class="n">n8n · Make</span></div>
+        <h4 class="cr-g" id="tk-7">Launching and growing</h4>
+        <div class="credit"><span class="r">Putting apps online</span><span class="dot"></span><span class="n">Firebase · Render</span></div>
+        <div class="credit"><span class="r">Putting websites online</span><span class="dot"></span><span class="n">GitHub Pages · Netlify · Vercel</span></div>
+        <div class="credit"><span class="r">Being found on Google</span><span class="dot"></span><span class="n">Search Console</span></div>
+        <div class="credit"><span class="r">Files and teamwork</span><span class="dot"></span><span class="n">Google Workspace</span></div>
         <div class="credit"><span class="r">Tested by</span><span class="dot"></span><span class="n">My own businesses</span></div>
         <p class="pres mono">Filmed on location in Dhaka</p>
       </div>
@@ -2462,7 +2531,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
   const opening=document.getElementById('opening'),manifesto=document.getElementById('manifesto'),reel=document.getElementById('reel'),
         track=document.getElementById('track'),course=document.getElementById('course'),credits=document.getElementById('credits');
   const panels=[...track.querySelectorAll('.panel')];
-  const bts=document.getElementById('bts'),ringCards=[...document.querySelectorAll('#ring .rc')];
+  
   const spine=[...document.querySelectorAll('#spine li')];
   const mimaiLines=[...document.querySelectorAll('.win .ln')];
   const scenes=[...document.querySelectorAll('[data-scene]')];
@@ -2488,7 +2557,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
     // ---- read phase: every layout measurement happens before any write ----
     const sy=scrollY;if(!spots)spots=survey(flat);
     const at=el=>{const q=spots.at.get(el);return {top:q.t-sy,bottom:q.t+q.h-sy,height:q.h};};
-    const rOpen=at(opening),rPort=at(portrait),rServ=at(services),rMan=at(manifesto),rReel=at(reel),rCourse=at(course),rCred=at(credits),rBts=bts?at(bts):null;
+    const rOpen=at(opening),rPort=at(portrait),rServ=at(services),rMan=at(manifesto),rReel=at(reel),rCourse=at(course),rCred=at(credits);
     const trackW=spots.track,panelRects=flat?panels.map(at):null,sceneRects=scenes.map(at),maxScroll=spots.end-H;
     // ---- write phase ----
     // SC 01
@@ -2519,9 +2588,6 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
     spine.forEach((li,i)=>{li.classList.toggle('on',i<step);li.classList.toggle('now',!still&&i===step-1&&!li.classList.contains('cap'));});
     // SC 05
     setVar(credits,'--p',still?'0':progOf(rCred,H).toFixed(4));
-    // Behind the scenes: 3D reel angle + per-card lighting
-    if(bts){const pb=still?0:progOf(rBts,H);setVar(bts,'--p',pb.toFixed(4));
-      const base=-pb*330+8;ringCards.forEach((c,i)=>{const a=(i*60+base)*Math.PI/180;setVar(c,'--face',((Math.cos(a)+1)/2).toFixed(3));});}
     // HUD
     const f=maxScroll>0?clamp(sy/maxScroll):0;
     setVar(progressEl,'--f',f.toFixed(4));
@@ -2616,6 +2682,7 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
     {k:/paloan|who are you|your name|tumi ke|you an ai|are you real/i,a:()=>'<p>I’m <b>Paloan</b>, Rapar Rubel’s personal AI agent. He’s building me to help with audience research, content drafts in Bangla, Banglish and English, planning and workflows.</p><p>On this site I run in guide mode: I answer from Rubel’s own portfolio notes.</p>'},
     {k:/same person|rubel public|real name|rubel miah|also known|identity|names?\b/i,a:()=>'<p>Yes, they’re all one person. <b>Rubel Miah</b> is his real name, <b>Rapar Rubel</b> is his online and creative name, and <b>Rubel Public</b> is another public identity (this site and his GitHub).</p>'},
     {k:/content|brand|psycholog|audience|copy|caption|social|marketing|creative|post|banglish/i,a:()=>'<p>Content is where Rubel is strongest. He starts in the audience’s head, not on the brand’s page:</p><ul><li><b>Listen:</b> the exact words people use</li><li><b>Decode:</b> the fear and hope underneath</li><li><b>Frame:</b> one angle, one emotion</li><li><b>Create:</b> native content in Bangla, Banglish or English</li><li><b>Test:</b> keep what works and turn it into a system</li></ul><p>See it live in the '+L('#approach','audience mind map')+'.</p>'},
+    {k:/\btools?\b|software|tech stack|which app|টুল/i,a:()=>'<p>Rubel uses a different tool for each job:</p><ul><li><b>Building:</b> Claude Code, GitHub, VS Code</li><li><b>Images:</b> ChatGPT, Nano Banana, Photoshop, Illustrator</li><li><b>Video:</b> Google Flow, CapCut</li><li><b>Voice:</b> ElevenLabs, Korkosh</li></ul><p>The full list is in '+L('#credits','the credits')+'.</p>'},
     {k:/\bai\b|mimai|automation|agent|chatbot|prompt|gpt|claude/i,a:()=>'<p>Rubel builds practical AI that does real work, in Bangla, Banglish and English: agents, prompt systems, automation and content workflows.</p><p>Example: '+L('https://mimai.onrender.com','MimAI')+', a file hub with a built-in AI assistant that he designed and built with Claude Code. He also teaches the <b>AI Power User</b> course.</p>'},
     {k:/course|teach|class|learn|training|power user|shikh/i,a:()=>'<p><b>AI Power User</b> is Rubel’s practical AI course, taught in Bangla: 10 classes, 18–20 hours, about 70% hands-on. It goes Understand → Use → Create → Automate → Think with AI, and the capstone is your own personal AI operating system.</p>'},
     {k:/project|work|built|venture|portfolio|business|company|kaj|proyojon|cap on head|caponhead|\bcaps?\b|photograph|myook|website|shop|vromon|travel/i,a:()=>'<p>Highlights:</p><ul><li><b>MimAI</b>: AI file assistant</li><li><b>Proyojon Abashon</b>: land share and property in Dhaka</li><li><b>Proyojon Prozukti</b>: tech, marketing and growth</li><li><b>Proyojon Solutions</b>: legal-tech advisory</li><li><b>Proyojon Shop</b>: retail and import</li><li><b>The AB Wardrobe</b>: women’s fashion</li><li><b>Proyojon Vromon</b>: travel</li><li><b>Gaan Banai</b>: creative-AI music concept</li><li><b>CAP ON HEAD</b>: content, product photography and website for a cap brand ('+L('https://caponhead.com/','caponhead.com')+')</li><li><b>Myook</b>: social media and website for a clothing brand ('+L('https://www.facebook.com/myookclothing','Facebook')+')</li><li>Websites: '+L('https://proyojon.shop','proyojon.shop')+' and '+L('https://proyojonvromon.com/','proyojonvromon.com')+'</li></ul><p>Scroll the '+L('#reel','work reel')+' for the full story.</p>'},
@@ -2800,9 +2867,9 @@ html:not(.flat).th .panel .p-in{translate:calc(var(--lp) * var(--mx,0px)) calc(v
 
 <div class="rr-fly" aria-hidden="true"><div class="rr-3d"><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg><svg class="lyr" viewBox="0 0 200 200"><use href="#rr-badge"/></svg></div></div>
 <button type="button" class="guide" id="guide" aria-label="Ask Paloan, Rapar Rubel's AI agent"><span class="g-bub" id="g-bub" aria-hidden="true"></span><span class="g-bob"><img id="g-img" src="assets/me/welcome.webp" alt="" width="260" height="240" decoding="async"></span></button>
-<script src="assets/motion.js?v=22" defer></script>
+<script src="assets/motion.js?v=23" defer></script>
 <script src="assets/polish.js?v=1" defer></script>
-<script src="assets/scenes.js?v=2" defer></script>
+<script src="assets/scenes.js?v=3" defer></script>
 
 
 <script>

@@ -285,11 +285,11 @@
     services: ['gears', 'This is what I build for businesses.'], paloan: ['robot', 'Meet Paloan, my AI agent.'],
     shipped: ['megaphone', 'These are live. Click one!'], projects: ['checklist', 'And there is more. Keep going!'],
     'hand-lab': ['down', 'Try this one with your hand ✋'], course: ['test', 'My AI course in Bangla. First 3 lessons free!'],
-    bts: ['camera', 'Behind the camera.'], credits: ['cv', 'Made with a little help.'], music: ['ukulele', 'Yes, I sing too 🎵'],
+    bts: ['camera', 'Behind the camera.'], credits: ['cv', 'The right tool for each job.'], music: ['ukulele', 'Yes, I sing too 🎵'],
     thoughts: ['write', 'I write down how I think.'], faq: ['question', 'Quick answers, right here.'], contact: ['call', 'Let’s talk. Call or WhatsApp me.'],
   };
   const STEPS = [['listen', 'Step 1: I listen.'], ['decode', 'Step 2: I decode the real need.'], ['frame', 'Step 3: I frame the idea.'], ['design', 'Step 4: Create.'], ['test', 'Step 5: Test, keep the winner.']];
-  const PANELS = { 'p-myook': ['shop', 'Myook: the clothing brand I founded.'], 'p-ab': ['fashion', 'The AB Wardrobe: kurtis, sold in Banglish.'],
+  const PANELS = { 'p-lab': ['proud', 'All of this came out of my lab. Open one!'], 'p-world': ['video', 'Scroll and fly through my world.'], 'p-myook': ['shop', 'Myook: the clothing brand I founded.'], 'p-ab': ['fashion', 'The AB Wardrobe: kurtis, sold in Banglish.'],
     'p-city': ['gears', 'A city you can explore. Still a concept.'], 'p-vista': ['property', 'Green Vista: land share you can picture.'],
     'p-story': ['camera', 'One character, the same in every shot.'], 'p-prozukti': ['design', 'Proyojon Prozukti: digital products.'],
     'p-solutions': ['meeting', 'Proyojon Solutions: advice with an AI intake.'], 'p-gaan': ['ukulele', 'Gaan Banai: making songs with AI.'] };
